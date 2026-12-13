@@ -111,13 +111,4 @@ For large batches or cost-sensitive runs, start with a compact working set and d
 
 ## Audit Boundary
 
-In the final idea plan, distinguish:
-
-```text
-Source-supported:
-Optimizer inference:
-User constraint:
-Unknown / needs search:
-```
-
-Return the scientific explanation, relevant source links, and unresolved facts. Keep lineage labels and source-status fields in internal records unless the user requests them. Do not reveal hidden chain-of-thought.
+Preserve the distinction between source findings, a new proposal and the user's constraints through attribution and the scientific argument: explain what inspected work establishes, what the proposed operation changes and which question remains open. Return relevant source links where they support the comparison. Keep lineage, source-status fields and other bookkeeping in existing internal records unless requested; do not render an audit-field table as the default idea explanation or disclose hidden chain-of-thought.

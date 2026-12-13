@@ -194,6 +194,8 @@ python ccf-common/scripts/preferences.py serve --project "path/to/paper"
 
 ## 从 idea 到投稿
 
+讨论 idea 时，先把研究问题和改动讲清楚，再沿着论证展开必要的定义、公式与推导。内部的状态标签和分析卡片留给任务整理；用户要求研究计划、对比表或正式评审时，继续使用对应结构。具体例子依据已有材料展开，尚未确定的任务设定作为假设说明。见 [idea 表达规则](ccf-idea-optimizer/SKILL.md#output-contract)。
+
 ![默认科研工作流](assets/ccfa-skills-workflow.zh-CN.svg)
 
 你可以带着一个尚未成形的想法而来，也可以只带来一张难以解释的结果表、一段总被误解的方法，或一份即将提交的 PDF。CCFA-Skills 从当前问题进入，沿用已经完成的工作，再补齐真正影响结果的环节。
@@ -497,6 +499,7 @@ CCFA-Skills/
 
 | 日期 | 变更摘要 | 使用入口 |
 | --- | --- | --- |
+| 2026-12-13 | 主分支更新：按用途规划实验产物，贯通保存与收尾；idea 表达保留理论深度并减少内部标签 | [实验文件管理](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) · [idea 表达](ccf-idea-optimizer/SKILL.md#output-contract) |
 | 2026-11-28 | 六类独立合成数据演示，规格与成图同步维护 | [数据分析图](#数据分析图) |
 | 2026-11-27 | 更新数据分析成图，合并重复文档并整理阅读路径 | 本页目录 |
 | 2026-11-26 | 精简技能前置，打通范例提炼、外部个人库与默认选择 | [写作范例](#写作范例怎样真正用起来) |

@@ -12,6 +12,8 @@ metadata:
 
 # CCF Idea Reviewer
 
+Retain the requested review structure and conceptual rigor. Within each section, explain the specific scientific relation behind the judgment; internal labels and approval vocabulary do not substitute for a reason. Humanization applies to review prose without changing scores or turning review into idea development.
+
 ## Shared Files And Preflight
 
 Reuse one established task directory, default `ccfa-workfiles/<purpose>/<artifact-id>/`; preserve inputs, update in place, and check UTF-8/Chinese text. Apply [ccf-humanization](../ccf-humanization/SKILL.md) first, then [ccf-common](../ccf-common/SKILL.md) before every task. Reuse applicable active rules; refresh changed or lost ones. Common's artifact and **PARTIAL** handoff contracts govern naming, cleanup and necessary contributions under one owner. Preserve the metadata controls; do not duplicate intake or reports.

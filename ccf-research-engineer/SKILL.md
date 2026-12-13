@@ -18,6 +18,8 @@ Reuse one established task directory, default `ccfa-workfiles/<purpose>/<artifac
 
 Keep codebase, implementation, and training decisions under one engineering owner when they depend on the same evolving code. A skill contribution does not require a separate agent.
 
+For experiment-producing work, apply Common's [experiment artifact lifecycle](../ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts): plan output uses with the designer, configure the actual producer, and reconcile disposable products after execution. Preserve the project's scientific records and native run layout.
+
 ## Invocation Controls
 
 **CCFA Handoff Mode: PARTIAL (Recommended).** Follow `metadata.ccf_skill_controls.handoff_question_mode`, `../ccf-common/references/handoff-modes.md`, and `../ccf-common/references/task-modes.md`. A requested implementation or repair authorizes its necessary local engineering steps within the user's scope and resource allowance. Selection-only and plan-only requests do not authorize training. Preserve explicit limits on downloads, environment changes, compute, and external services.

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Experiment artifacts and idea explanations · 2026-12-13
+
+- Plan experiment outputs by their actual use before launch. Keep proposed comparisons in the current plan, reuse shared inputs, and carry the same artifact references across design, engineering and coordination.
+- Preserve continuation state, selected models, scientific measurements and active readers when managing replaceable products. Account for external checkpoint references, immutable best/last objects, asynchronous/sharded completion, training-end rotation and real restart segments.
+- Explain ideas in connected scientific language while keeping internal status cards out of ordinary responses. Preserve formal derivations, legitimate technical terms and requested formats; do not invent concrete task details to simplify an explanation.
+- Validate existing filesystem and research helpers with isolated regression tests, checkpoint-retention source tests and a small development comparison. These checks do not establish a general quality gain or long-term training-storage saving. Keep version 0.13.0, the 18 public skills, existing settings and runtime APIs.
+
 <a id="v0130"></a>
 
 ## v0.13.0 - 2026-11-27

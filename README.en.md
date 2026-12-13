@@ -192,6 +192,8 @@ After downloading the repository, you can also open the [static configuration pa
 
 ## From idea to submission
 
+Idea discussions explain the research question and proposed change, with the definitions, equations and derivations needed to follow the argument. Internal status labels and analysis cards stay in working records; requested plans, comparison tables and formal reviews retain their structure. Concrete examples use supplied facts, and unresolved settings remain hypotheses. See the [idea output contract](ccf-idea-optimizer/SKILL.md#output-contract).
+
 ![Default research journey](assets/ccfa-skills-workflow.svg)
 
 You can enter with a rough idea, a difficult result table, a method that needs clearer explanation, or a nearly finished manuscript. CCFA-Skills starts from the current question and uses the prerequisites needed to complete it.
@@ -469,6 +471,7 @@ Chinese output uses explicit UTF-8 I/O with optional BOM support on input. Shell
 
 Current version: **0.13.0**. Detailed usage lives with each capability above; dated changes are kept in the [changelog](CHANGELOG.md#v0130).
 
+- **2026-12-13, main branch:** Plan [experiment artifacts](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) by their actual uses, connect saving with stage closeout, and improve [idea explanations](ccf-idea-optimizer/SKILL.md#output-contract) while preserving mathematical depth and requested formats.
 - **2026-11-28:** Six independently synthetic examples with saved specifications; see [data-analysis figures](#data-analysis-figures).
 - **2026-11-27:** Analysis previews refreshed and functional guidance consolidated by topic, with version history kept in [CHANGELOG](CHANGELOG.md#v0130).
 - **2026-11-26:** Shorter shared entrypoints and connected [personal writing exemplars](#make-writing-exemplars-reusable), including scoped cards, metadata queries and explicit project/user defaults.

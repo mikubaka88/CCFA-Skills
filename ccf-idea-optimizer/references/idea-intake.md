@@ -36,7 +36,7 @@ If a field is unknown, infer it from the method and venue names. If the target v
 
 ## Normalized Idea Card
 
-Recover the relevant parts of the idea from the supplied material. Use this card only when it helps compare or develop the ideas; do not turn a short request into a compulsory intake form:
+Recover the relevant parts of the idea from the supplied material. Use this card internally when it helps development, or visibly when the user requests cards or a comparison that benefits from one. Ordinary idea discussion follows the entrypoint's connected scientific explanation; do not turn a short request into an intake form:
 
 ```text
 Task:
@@ -57,7 +57,7 @@ Hard rule: if the root challenge is only "existing methods perform poorly", refi
 
 For a fuzzy direction, consider different explanations of the difficulty before choosing a mechanism. Preserve requested breadth; neither a fixed number of cards nor a single early winner is required.
 
-For early directions, attach a development label instead of a verdict:
+For early directions, use a development label only in an existing machine record or handoff that needs it; do not attach status labels to ordinary user-facing ideas. Describe the actual unresolved question when the user asks what remains to be developed:
 
 - `seed`: a question or observation whose explanation or mechanism is still open.
 - `salvageable`: the current formulation has a specific defect and useful ingredients that a revision could preserve.
@@ -67,7 +67,7 @@ For early directions, attach a development label instead of a verdict:
 
 ## Missing-Input Labels
 
-Use these labels instead of guessing:
+Use these labels in internal records instead of guessing. In a response, explain the specific missing relation or fact and its consequence in the field's normal language; a `needs-*` tag does not explain an idea:
 
 - `needs-literature-search`: closest work is unknown or likely fast-moving.
 - `needs-frontier-grounding`: the idea may be stale or crowded and needs current paper search.

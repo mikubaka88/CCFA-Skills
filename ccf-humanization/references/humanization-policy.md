@@ -12,6 +12,16 @@ Recover the scientific point, intended emphasis and relationship between sentenc
 
 Humanization preserves technical precision, equations, citation keys, terminology, numerical results, relevant assumptions, negative findings, reproducibility details, and mandatory disclosures. It is not detector-evasion or a license to strengthen evidence. A direct sentence can express uncertainty accurately.
 
+## Research Idea Discussions
+
+Ordinary idea development should read like a research colleague explaining a proposal. Connect the phenomenon or missing capability to the change being proposed and the reason it could help. Define a theoretical distinction, derive an implication or use a concrete example where the argument needs it. Keep the technical substance in this explanation rather than adding a separate compulsory plain-language paraphrase.
+
+The argument may start from a definition, formal question or derivation when that is the requested research object. Readability does not justify removing a necessary bound, assumption or logical step. Concrete details come from supplied material; introduce an illustrative case or an unresolved interpretation conditionally instead of silently adding a task modality, measurement definition or implementation choice.
+
+Internal terms such as gap status, mechanism primitive, protocol anchor and discriminator guide analysis; use the actual scientific relation when addressing the user. Likewise, `证据`, `信念`, `可验证` and `可实现` belong when they denote a defined scientific object or property, not when they merely certify an idea. Avoid repairing an abstract noun chain by substituting another abstract noun chain. Preserve established terminology and mathematical objects.
+
+Before delivery, check whether a reader in the field can tell what is missing, what changes and why the change matters from the explanation itself. Repair a missing link instead of appending more labels, defensive qualifications or generic promises. Source-backed findings and proposed effects retain their different status through accurate attribution and verbs. Explicit cards, formal reviews and user-selected schemas retain their structure; write their contents as actual explanations.
+
 ## Apply The Right Evidence Stage
 
 | Stage | Describe directly | Evidence boundary |

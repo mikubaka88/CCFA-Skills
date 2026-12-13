@@ -7,6 +7,78 @@ default_stale_after_days:
   background_method: 730
   local_reference: 365
 sources:
+  - id: experiment-artifacts-transformers-rotation
+    title: Transformers checkpoint sorting and rotation implementation
+    url: https://github.com/huggingface/transformers/blob/main/src/transformers/trainer_utils.py
+    source_type: background_method
+    used_by: [ccf-common, ccf-research-engineer]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Actual sort_checkpoints/rotate_checkpoints source inspected and extracted functions tested with isolated files. Native rotation protects best and latest but cannot see arbitrary paper/SWA references. trainer.py training-end cleanup was also inspected; protection must cover completion hooks, not only individual saves. No upstream implementation or dependency is copied into runtime skills.'
+  - id: experiment-artifacts-ray-manager
+    title: Ray Train checkpoint manager implementation
+    url: https://github.com/ray-project/ray/blob/master/python/ray/train/_internal/checkpoint_manager.py
+    source_type: background_method
+    used_by: [ccf-common, ccf-research-engineer]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Actual code inspected for latest checkpoint protection during score-based eviction. Used as a retention-role reference, not a general external-consumer pin guarantee or a new Ray dependency.'
+  - id: experiment-artifacts-pytorch-distributed-commit
+    title: PyTorch distributed checkpoint filesystem commit implementation
+    url: https://github.com/pytorch/pytorch/blob/main/torch/distributed/checkpoint/filesystem.py
+    source_type: background_method
+    used_by: [ccf-common, ccf-research-engineer]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Actual filesystem writer code inspected for collecting write results and publishing committed metadata. Motivates waiting for save completion and required shards before releasing a resume predecessor. This is source inspection, not GPU/distributed execution validation.'
+  - id: experiment-artifacts-optuna-shared-references
+    title: Optuna artifact ownership and copied-study references
+    url: https://github.com/optuna/optuna/blob/master/docs/source/faq.rst
+    source_type: background_method
+    used_by: [ccf-common, ccf-experiment-designer, ccf-research-engineer]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Official FAQ source inspected. add_trial/copy_study do not copy linked artifact files, so source objects may remain needed by copied metadata. No internal artifact-removal API or automatic whole-study deletion is adopted.'
+  - id: experiment-artifacts-dvc-gc
+    title: DVC garbage collection and shared-cache retention
+    url: https://doc.dvc.org/command-reference/gc
+    source_type: background_method
+    used_by: [ccf-common, ccf-experiment-designer, ccf-research-engineer, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Official documentation inspected. Reference scopes determine retained cache objects; shared caches require the union of other project references. Used to guide experiment artifact ownership and consumer-aware retention, not to add DVC or invoke global/remote garbage collection.'
+  - id: experiment-artifacts-lightning-checkpoints
+    title: Lightning ModelCheckpoint roles and saving controls
+    url: https://lightning.ai/docs/pytorch/stable/optional-api/api/lightning.pytorch.callbacks.ModelCheckpoint
+    source_type: background_method
+    used_by: [ccf-common, ccf-research-engineer]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Official API inspected: selected checkpoints, last checkpoint, cadence, and weights-only versus optimizer/scheduler state. Guides native producer configuration while preserving actual study requirements; no fixed top-k setting or framework dependency is imposed.'
+  - id: experiment-artifacts-mlflow-lifecycle
+    title: MLflow run lifecycle and garbage collection
+    url: https://mlflow.org/docs/latest/api_reference/cli.html
+    source_type: background_method
+    used_by: [ccf-common, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Official CLI inspected. Garbage collection of deleted runs permanently removes metadata and artifacts; ordinary lifecycle marking is distinct. CCFA preserves useful run records and manages replaceable heavy products separately; no tracker installation or blanket run deletion is introduced.'
+  - id: idea-prompt-research-explanation
+    title: AI Scientist idea-generation prompt implementation
+    url: https://github.com/SakanaAI/AI-Scientist/blob/main/ai_scientist/generate_ideas.py
+    source_type: background_method
+    used_by: [ccf-idea-optimizer, ccf-humanization]
+    recorded_at: '2026-12-13'
+    verified_at: '2026-12-13'
+    stale_after_days: 180
+    notes: 'Actual prompt inspected for motivation, design choices and prior-idea differences. Its parsed JSON, self-ratings, fixed reflection rounds and restriction to existing code/resources are not adopted as defaults for open-ended CCFA idea discussion. User-facing scientific explanation remains distinct from internal bookkeeping.'
   - id: imc-2027-author-policy
     title: IMC 2027 Official Author Policy
     url: https://conferences.sigcomm.org/imc/2027/submission-instructions/

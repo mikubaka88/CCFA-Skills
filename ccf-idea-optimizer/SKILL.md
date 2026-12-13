@@ -50,7 +50,11 @@ When contributing to explicitly requested autonomous research, use the current o
 
 ## Output Contract
 
-Return an idea card, options, mechanism blueprint, or roadmap as requested. A standard plan contains the problem, source-backed gap, insight, method, contribution type, evidence plan, closest-work difference, material assumptions, and next decision. Include candidate alternatives only when developed and useful. Keep branch bookkeeping, reviewer simulation, and generic checklist status out of publication prose.
+Use the user's requested format. Otherwise explain the idea to a research colleague in connected prose: begin with the actual phenomenon or difficulty, explain where the current approach loses what the task needs, describe the proposed change, and show why its effect follows. Integrate necessary definitions, equations, derivations and source comparisons into that explanation. Concrete examples can clarify a distinction; they do not replace theoretical reasoning. Choose structure and depth from the question rather than producing both a simplified version and a technical version by default.
+
+These explanatory relations are not a fixed four-step template. A theory request can begin with its formal object and derive the open question, necessary condition or bound. Retain the mathematical content needed to make the direction substantive. Use supplied facts for concrete detail; mark an invented illustration or alternative interpretation as hypothetical. When modality, metric definition or decision rule is unspecified, do not silently assume one to make the proposal sound concrete.
+
+A full plan still covers the problem, inspected prior-work difference, insight, method, contribution, relevant evidence plan, material assumptions and next decision. These are content to explain, not compulsory field names or headings. Cards, comparison tables and roadmaps remain available when they help the requested deliverable. Keep branch labels, gap-status codes, review simulation and internal readiness vocabulary out of ordinary user-facing idea discussion as well as publication prose. State an unresolved scientific question where it affects the argument, without adding a status table or a qualification to every sentence.
 
 Use necessary grounding and conceptual checks within development; do not turn their internal findings into an unrequested score report or manuscript. For a combined requested workflow, complete each deliverable with its owner under existing authorization.
 
