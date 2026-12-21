@@ -1,7 +1,26 @@
 {
   "name": "ccfa-skills",
   "version": "0.13.0",
-  "skills": "./",
+  "skills": [
+    "./ccf-common",
+    "./ccf-experiment-designer",
+    "./ccf-humanization",
+    "./ccf-idea-optimizer",
+    "./ccf-idea-reviewer",
+    "./ccf-integrity-auditor",
+    "./ccf-literature-monitor",
+    "./ccf-literature-searcher",
+    "./ccf-paper-reviewer",
+    "./ccf-paper-to-exemplar",
+    "./ccf-paper-writer",
+    "./ccf-pipeline-orchestrator",
+    "./ccf-project-scaffolder",
+    "./ccf-rebuttal-writer",
+    "./ccf-research-engineer",
+    "./ccf-skill-forger",
+    "./ccf-submission-checker",
+    "./ccf-visual-composer"
+  ],
   "description": "A coordinated skill family for CCF research papers.",
   "author": {
     "name": "CCFA Skills maintainers"

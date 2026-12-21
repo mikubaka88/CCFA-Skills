@@ -19,6 +19,30 @@ python -B "<lean-dir>/tools/install_release.py" --source "<lean-dir>" --target "
 
 这条路线保留 18 个技能、相邻模板、真实原文 Markdown 与绘图素材，完整范例 PDF 按需显式安装。更新保护个人改动和偏好，并清理所选范围内未改动的受管退役文件；见[更新说明](AUTO_UPDATE.md)。
 
+## Codex 插件市场
+
+使用支持 `codex plugin` 的 Codex CLI 和 Git，可以将全部 18 个技能安装为一个 `ccfa-skills` 插件。此方式下载完整仓库，包含 LaTeX 模板、绘图素材和范例 PDF。插件、lean 和 npx 三种安装方式任选其一，避免重复加载。
+
+```bash
+codex plugin marketplace add mikubaka88/CCFA-Skills
+codex plugin add ccfa-skills@ccfa
+codex plugin list --marketplace ccfa
+```
+
+确认 `ccfa-skills@ccfa` 已启用。在新会话中输入 `$`，搜索 `ccf-paper-reviewer`，或直接输入：
+
+```text
+使用 $ccfa-skills:ccf-paper-reviewer 检查这篇稿子的实验能否支撑结论，只列问题，不改写。
+```
+
+插件跟踪仓库默认分支。更新时运行以下命令，再开启新会话检查技能列表：
+
+```bash
+codex plugin marketplace upgrade ccfa
+```
+
+[市场清单](../../.agents/plugins/marketplace.json)指向仓库根目录，[插件清单](../../.codex-plugin/plugin.json)逐项列出技能目录。发布插件时请同步维护这些路径，参见 [Build plugins](https://learn.chatgpt.com/docs/build-plugins)。
+
 ## Git 与 npx 完整源码方案
 
 这条路线仍下载仓库中的完整 PDF；需要完整离线源码或自行维护时使用。
@@ -55,7 +79,7 @@ npx skills list --global --agent codex
 使用 CCFA Skills 检索这个方向的公开 benchmark，并设计主实验与消融；不要虚构结果。
 ```
 
-## 更新与自动更新
+## npx 更新与自动更新
 
 ```powershell
 npx skills update --global --yes
@@ -88,4 +112,4 @@ npx skills add . --global --agent codex --skill '*' --yes --copy
 
 不要只复制 `SKILL.md`；`references/`、`scripts/`、`resources/` 与 `ccf-common` 都是家族的一部分。部分模式还读取相邻 skill 的参考文件，以及仓库根目录的 `ccf-latex-templates/`。安装器若仅复制 skill 目录，须在实际安装根目录保留相同的相邻资源关系；只在源码 clone 中存在模板不足以保证安装副本可用。复制完成后执行[相邻资源补齐命令](../INSTALLATION_MATRIX.zh-CN.md#sibling-resources)。后续更新须先拉取仓库，再重新执行安装与资源复制；仅 `git pull` 不会更新 `--copy` 副本。
 
-路径需区分安装入口：本地核对的 `skills` CLI 1.5.22 将 Codex 项目安装放在 `.agents/skills`，全局安装放在 `$CODEX_HOME/skills`（未设置或为空时为 `~/.codex/skills`）。手动安装或其他客户端版本可使用不同的发现目录；以当前客户端说明及实际安装位置为准，不能把项目路径套用到所有全局安装。仓库的 Codex 插件清单通过 `skills: "./"` 指向现有根目录，保留全部家族和相邻模板；插件分发方式见 [Build plugins](https://learn.chatgpt.com/docs/build-plugins)。本次静态验证不等同于在每个客户端完成安装测试。
+路径需区分安装入口：本地核对的 `skills` CLI 1.5.22 将 Codex 项目安装放在 `.agents/skills`，全局安装放在 `$CODEX_HOME/skills`（未设置或为空时为 `~/.codex/skills`）。手动安装或其他客户端版本可使用不同的发现目录；以当前客户端说明及实际安装位置为准，不能把项目路径套用到所有全局安装。
