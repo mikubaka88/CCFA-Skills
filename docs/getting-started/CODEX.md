@@ -41,6 +41,15 @@ codex plugin list --marketplace ccfa
 codex plugin marketplace upgrade ccfa
 ```
 
+如果刷新市场时克隆超时，可改用本地 Git 市场。先准备一份干净的仓库副本（插件会复制整个目录），进入仓库根目录。若已添加同名远程市场，先用 `codex plugin marketplace remove ccfa` 移除该来源，再运行：
+
+```bash
+codex plugin marketplace add .
+codex plugin add ccfa-skills@ccfa
+```
+
+此后在该目录执行 `git pull --ff-only`，再执行 `codex plugin add ccfa-skills@ccfa` 刷新安装副本。
+
 [市场清单](../../.agents/plugins/marketplace.json)指向仓库根目录，[插件清单](../../.codex-plugin/plugin.json)逐项列出技能目录。发布插件时请同步维护这些路径，参见 [Build plugins](https://learn.chatgpt.com/docs/build-plugins)。
 
 ## Git 与 npx 完整源码方案
