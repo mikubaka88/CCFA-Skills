@@ -21,7 +21,11 @@ python -B "<lean-dir>/tools/install_release.py" --source "<lean-dir>" --target "
 
 ## Codex 插件市场
 
-使用支持 `codex plugin` 的 Codex CLI 和 Git，可以将全部 18 个技能安装为一个 `ccfa-skills` 插件。此方式下载完整仓库，包含 LaTeX 模板、绘图素材和范例 PDF。插件、lean 和 npx 三种安装方式任选其一，避免重复加载。
+安装以下任一方案都能在 Codex 中使用 18 个技能。请只启用一种来源。若同时启用插件和散装技能，同一默认提示可能加载两份指令。迁移前请先确认已有技能的位置和个人改动，再停用重复入口。
+
+### 直接从 GitHub 安装
+
+使用支持 `codex plugin` 的 Codex CLI 和 Git。远程市场跟踪仓库默认分支，会下载完整仓库（含范例 PDF）。
 
 ```bash
 codex plugin marketplace add mikubaka88/CCFA-Skills
@@ -29,26 +33,45 @@ codex plugin add ccfa-skills@ccfa
 codex plugin list --marketplace ccfa
 ```
 
-确认 `ccfa-skills@ccfa` 已启用。在新会话中输入 `$`，搜索 `ccf-paper-reviewer`，或直接输入：
+后续运行 `codex plugin marketplace upgrade ccfa`。如果网络较慢或刷新时克隆超时，可用下方轻量方案。
+
+### 轻量本地市场
+
+此方案需要 Python 3.10+。Git 只检出所需文件，跳过写作范例 PDF，保留原文 Markdown、模板和绘图素材。已有完整 Git 副本时，可直接从仓库根目录执行导出命令。
+
+```bash
+git clone --filter=blob:none --sparse --depth=1 https://github.com/mikubaka88/CCFA-Skills.git
+cd CCFA-Skills
+git sparse-checkout set --no-cone '/*' '!/ccf-paper-writer/**/*.pdf'
+python -B tools/export_codex_marketplace.py
+```
+
+导出成功后，若已添加同名远程市场，先运行 `codex plugin marketplace remove ccfa` 再切换来源。请保留本地仓库和导出目录。
+
+```bash
+codex plugin marketplace add ./ccfa-workfiles/codex-marketplace
+codex plugin add ccfa-skills@ccfa
+```
+
+更新时在仓库根目录依次执行以下命令。某一步失败时先处理错误，再继续。
+
+```bash
+git pull --ff-only
+python -B tools/export_codex_marketplace.py
+codex plugin add ccfa-skills@ccfa
+```
+
+Codex 会复制整个插件源目录，包括 Git 忽略的文件。请将本地市场指向导出目录，避免把含凭据或私人材料的工作区注册为市场。导出器从 `HEAD` 读取公开文件，排除 Git 元数据、未提交的修改和个人配置。请勿在导出目录中编辑或存放文件。发现额外文件或个人修改时，导出器会停止。
+
+### 验证调用
+
+安装或更新后开启新会话，输入 `$` 搜索 `ccf-paper-reviewer`。在插件模式下可直接输入：
 
 ```text
 使用 $ccfa-skills:ccf-paper-reviewer 检查这篇稿子的实验能否支撑结论，只列问题，不改写。
 ```
 
-插件跟踪仓库默认分支。更新时运行以下命令，再开启新会话检查技能列表：
-
-```bash
-codex plugin marketplace upgrade ccfa
-```
-
-如果刷新市场时克隆超时，可改用本地 Git 市场。先准备一份干净的仓库副本（插件会复制整个目录），进入仓库根目录。若已添加同名远程市场，先用 `codex plugin marketplace remove ccfa` 移除该来源，再运行：
-
-```bash
-codex plugin marketplace add .
-codex plugin add ccfa-skills@ccfa
-```
-
-此后在该目录执行 `git pull --ff-only`，再执行 `codex plugin add ccfa-skills@ccfa` 刷新安装副本。
+lean、手动复制或 npx 安装时使用 `$ccf-paper-reviewer`。默认提示同时列出两种名称，由 Codex 匹配当前安装的技能。插件和散装技能的单独调用名不能互换。
 
 [市场清单](../../.agents/plugins/marketplace.json)指向仓库根目录，[插件清单](../../.codex-plugin/plugin.json)逐项列出技能目录。发布插件时请同步维护这些路径，参见 [Build plugins](https://learn.chatgpt.com/docs/build-plugins)。
 
@@ -121,4 +144,4 @@ npx skills add . --global --agent codex --skill '*' --yes --copy
 
 不要只复制 `SKILL.md`；`references/`、`scripts/`、`resources/` 与 `ccf-common` 都是家族的一部分。部分模式还读取相邻 skill 的参考文件，以及仓库根目录的 `ccf-latex-templates/`。安装器若仅复制 skill 目录，须在实际安装根目录保留相同的相邻资源关系；只在源码 clone 中存在模板不足以保证安装副本可用。复制完成后执行[相邻资源补齐命令](../INSTALLATION_MATRIX.zh-CN.md#sibling-resources)。后续更新须先拉取仓库，再重新执行安装与资源复制；仅 `git pull` 不会更新 `--copy` 副本。
 
-路径需区分安装入口：本地核对的 `skills` CLI 1.5.22 将 Codex 项目安装放在 `.agents/skills`，全局安装放在 `$CODEX_HOME/skills`（未设置或为空时为 `~/.codex/skills`）。手动安装或其他客户端版本可使用不同的发现目录；以当前客户端说明及实际安装位置为准，不能把项目路径套用到所有全局安装。
+不同版本的 `skills` CLI 可能使用 `~/.agents/skills` 或 `$CODEX_HOME/skills` 等位置。请用 `npx skills list --global --agent codex` 核对实际安装目录。

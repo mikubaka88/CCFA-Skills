@@ -50,6 +50,28 @@ jobs:
       - run: node --check ccf-common/assets/configurator/app.js
       - run: node ccf-common/scripts/test_configurator.js
 
+  codex-marketplace:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "22"
+      - name: Test Codex skill loading against a local Responses fixture
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ccfa-cli" --ignore-scripts --no-audit --no-fund @openai/codex@0.179.0 skills@1.12.1
+          export PATH="$RUNNER_TEMP/ccfa-cli/node_modules/.bin:$PATH"
+          codex --version
+          python -B tools/test_codex_marketplace.py
+
   portable-smoke:
     strategy:
       fail-fast: false

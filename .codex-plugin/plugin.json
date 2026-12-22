@@ -53,6 +53,6 @@
       "experiment-discipline"
     ],
     "brandColor": "#1F6F8B",
-    "defaultPrompt": "Apply ccf-humanization, then ccf-common before the relevant CCFA specialist. Reuse active preflights, preserve evidence and terminology, and integrate necessary contributions within the requested scope."
+    "defaultPrompt": "Apply $ccfa-skills:ccf-humanization, then $ccfa-skills:ccf-common before the relevant CCFA specialist. Reuse active preflights, preserve evidence and terminology, and integrate necessary contributions within the requested scope."
   }
 }

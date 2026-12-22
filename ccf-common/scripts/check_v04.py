@@ -113,18 +113,19 @@ def check_skills(errors: list[str]) -> list[str]:
             if not target.exists():
                 fail(errors, f"{rel}: shared_controls target missing: {shared}")
         agent = directory / "agents" / "openai.yaml"
-        if agent.is_file():
+        if not agent.is_file():
+            fail(errors, f"{agent.relative_to(ROOT)}: missing Codex interface")
+        else:
             try:
                 config = yaml.safe_load(read(agent))
                 interface = config.get("interface", {}) if isinstance(config, dict) else {}
-                prompt = interface.get("default_prompt", "")
-                if not isinstance(prompt, str) or f"${name}" not in prompt:
-                    fail(errors, f"{agent.relative_to(ROOT)}: missing own skill in default_prompt")
-                if not isinstance(prompt, str) or not all(token in prompt for token in ("$ccf-humanization", "$ccf-common")):
-                    fail(errors, f"{agent.relative_to(ROOT)}: default_prompt must expose both family preflights")
-                for sibling in re.findall(r"\$(ccf-[a-z0-9-]+)", prompt if isinstance(prompt, str) else ""):
-                    if sibling not in EXPECTED_SKILLS:
-                        fail(errors, f"{agent.relative_to(ROOT)}: unknown skill {sibling}")
+                prompt = interface.get("default_prompt", "") if isinstance(interface, dict) else ""
+                # Mentioning another skill, even conditionally, loads it before routing.
+                expected = {name, "ccf-humanization", "ccf-common"}
+                required = {f"${prefix}{skill}" for prefix in ("", "ccfa-skills:") for skill in expected}
+                mentions = set(re.findall(r"\$[a-z0-9:-]+", prompt)) if isinstance(prompt, str) else set()
+                if mentions != required:
+                    fail(errors, f"{agent.relative_to(ROOT)}: check standalone and plugin mentions: {sorted(mentions ^ required)}")
             except yaml.YAMLError as exc:
                 fail(errors, f"{agent.relative_to(ROOT)}: invalid YAML: {exc}")
     if len(names) != len(set(names)):
@@ -400,6 +401,8 @@ def check_codex_marketplace(errors: list[str], plugin_name: str) -> None:
             fail(errors, f"{rel}: expected the documented plugin ID ccfa-skills@ccfa")
         if entry["policy"]["installation"] != "AVAILABLE":
             fail(errors, f"{rel}: ccfa-skills must be available for manual installation")
+        if entry["policy"]["authentication"] not in ("ON_INSTALL", "ON_USE"):
+            fail(errors, f"{rel}: authentication must be ON_INSTALL or ON_USE")
         if entry["source"] != {"source": "local", "path": "./"}:
             fail(errors, f"{rel}: the plugin must include the repository root and sibling resources")
     except (OSError, ValueError, KeyError, TypeError) as exc:
