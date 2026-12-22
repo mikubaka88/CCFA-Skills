@@ -426,6 +426,14 @@ def check_project_and_plugins(errors: list[str]) -> None:
             location = manifest.get(root_key)
             if root_key == "skills":
                 check_codex_marketplace(errors, manifest.get("name", ""))
+                servers = manifest.get("mcpServers")
+                server = servers.get("ccfa-research") if isinstance(servers, dict) else None
+                entry = "tools/codex_preflight.py"
+                if (not isinstance(server, dict) or server.get("cwd") != "."
+                        or server.get("command") != "python3"
+                        or server.get("args") != ["-I", "-B", "-S", entry]
+                        or not (ROOT / entry).is_file()):
+                    fail(errors, f"{rel}: missing or invalid local ccfa-research entry point")
                 # A bare "./" can install successfully while exposing no skills in Codex.
                 expected = sorted(f"./{name}" for name in EXPECTED_SKILLS)
                 if not isinstance(location, list) or sorted(location) != expected:

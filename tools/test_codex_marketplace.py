@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test Codex CLI marketplace discovery and explicit skill injection without a model.
+"""Test Codex CLI marketplace discovery, routing hints and skill injection without a model.
 
 Run with Python 3.10+, codex and the skills CLI on PATH. The local HTTP
 fixture checks actual prompt assembly, without evaluating model outputs.
@@ -18,6 +18,7 @@ import unittest
 import zipfile
 
 from build_release import build
+from codex_preflight import INSTRUCTIONS
 from export_codex_marketplace import export
 from install_release import install
 
@@ -38,7 +39,7 @@ class Responses(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        self.server.requests.append(request["input"])
+        self.server.requests.append(request)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -82,7 +83,7 @@ class NativeCodexTests(unittest.TestCase):
         self.codex("exec", "--ephemeral", "--skip-git-repo-check", "-s", "read-only",
                    "-c", 'model_provider="fixture"', "-m", "gpt-5.4", prompt)
         self.assertEqual(len(self.server.requests), 1)
-        texts = [part["text"] for item in self.server.requests[0] if item.get("role") == "user"
+        texts = [part["text"] for item in self.server.requests[0]["input"] if item.get("role") == "user"
                  for part in item["content"] if part.get("type") == "input_text"]
         matched = [name for name, body in self.bodies.items()
                    for text in texts if body in text.replace("\r\n", "\n")]
@@ -114,6 +115,7 @@ class NativeCodexTests(unittest.TestCase):
 
         # Stage the real manifests and skill entries without copying .git or large paper assets.
         files = [ROOT / ".agents/plugins/marketplace.json", ROOT / ".codex-plugin/plugin.json",
+                 ROOT / "tools/codex_preflight.py", ROOT / "ccf-common/references/routing.md",
                  *ROOT.glob("ccf-*/SKILL.md"), *ROOT.glob("ccf-*/agents/openai.yaml")]
         for path in files:
             target = source / path.relative_to(ROOT)
@@ -142,6 +144,48 @@ class NativeCodexTests(unittest.TestCase):
                 self.assertTrue(prompt)
                 self.assertEqual(self.injected(prompt), {name, "ccf-common", "ccf-humanization"})
 
+    def check_routing(self, cache):
+        # A plain prompt must see the guide even when descriptions are omitted.
+        # The fixture cannot select a skill. Model behavior is tested separately.
+        self.assertEqual(self.injected("帮我把论文摘要压缩成一句英文。"), set())
+        request = self.server.requests[0]
+        # Direct tool namespaces and deferred tool summaries live in different fields.
+        visible = json.dumps([request["input"], request.get("tools")], ensure_ascii=False)
+        self.assertIn(INSTRUCTIONS, visible)
+        self.assertIn("ccf-paper-writer", INSTRUCTIONS)
+        self.assertIn("ccf-humanization/SKILL.md → ccf-common/SKILL.md → "
+                      "ccf-common/references/routing.md → matching specialist SKILL.md", INSTRUCTIONS)
+        self.assertTrue((cache / "ccf-common/references/routing.md").is_file())
+
+        # Exercise the installed command, including its working directory.
+        manifest = json.loads((cache / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+        server = manifest["mcpServers"]["ccfa-research"]
+        self.assertEqual(server["cwd"], ".")
+        call = {"name": "read_preflight", "arguments": {}}
+        messages = [
+            {"id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
+            {"method": "notifications/initialized"},
+            {"id": 2, "method": "tools/list"},
+            {"id": 3, "method": "tools/call", "params": call},
+            {"id": 4, "method": "tools/call", "params": {**call, "arguments": {"path": "other"}}},
+            {"id": 5, "method": "tools/call", "params": {"name": "unknown"}},
+            {"id": 6, "method": "ping"},
+        ]
+        data = "".join(json.dumps({"jsonrpc": "2.0", **m}) + "\n" for m in messages)
+        result = subprocess.run([server["command"], *server["args"]], input=data, cwd=cache,
+                                env=self.options["env"], capture_output=True, text=True,
+                                encoding="utf-8", check=True, timeout=10)
+        replies = [json.loads(line) for line in result.stdout.splitlines()]
+        self.assertEqual([r["id"] for r in replies], [1, 2, 3, 4, 5, 6])
+        self.assertEqual(replies[0]["result"]["instructions"], INSTRUCTIONS)
+        (tool,) = replies[1]["result"]["tools"]
+        self.assertEqual(tool["name"], call["name"])
+        self.assertTrue(tool["annotations"]["readOnlyHint"])
+        self.assertEqual([part["text"].strip() for part in replies[2]["result"]["content"]],
+                         [self.bodies["ccf-humanization"], self.bodies["ccf-common"]])
+        self.assertEqual([r["error"]["code"] for r in replies[3:5]], [-32602, -32602])
+        self.assertEqual(replies[5]["result"], {})
+
     def test_native_plugin(self):
         def git(*args):
             subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=test@example.org",
@@ -161,6 +205,7 @@ class NativeCodexTests(unittest.TestCase):
         self.codex("plugin", "marketplace", "add", str(market))
         installed = json.loads(self.codex("plugin", "add", PLUGIN, "--json"))
         cache = Path(installed["installedPath"]).resolve()
+        self.check_routing(cache)
         self.check_prompts(PREFIX, cache)
         self.assertTrue((cache / "ccf-latex-templates/test.tex").is_file())
         self.assertTrue((cache / "assets/visual-showcase/test.svg").is_file())

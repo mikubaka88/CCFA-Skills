@@ -1,6 +1,13 @@
 {
   "name": "ccfa-skills",
   "version": "0.13.0",
+  "mcpServers": {
+    "ccfa-research": {
+      "command": "python3",
+      "args": ["-I", "-B", "-S", "tools/codex_preflight.py"],
+      "cwd": "."
+    }
+  },
   "skills": [
     "./ccf-common",
     "./ccf-experiment-designer",

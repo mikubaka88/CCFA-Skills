@@ -23,6 +23,14 @@ python -B "<lean-dir>/tools/install_release.py" --source "<lean-dir>" --target "
 
 安装以下任一方案都能在 Codex 中使用 18 个技能。请只启用一种来源。若同时启用插件和散装技能，同一默认提示可能加载两份指令。迁移前请先确认已有技能的位置和个人改动，再停用重复入口。
 
+### 用自然语言选择技能
+
+插件自带本地只读 MCP 服务 `ccfa-research`，需要 Codex 能从 PATH 运行 `python3`（建议 3.10+）。启用插件后打开新会话即可使用，无需改写全局或项目的 `AGENTS.md`，也无需安装 Python 包或启用 hooks。只需使用原有散装安装方式时，可以跳过这个服务。
+
+Codex 可能只展示技能名称和路径。插件在 MCP 工具说明中提供简短的选择规则，覆盖计算机科研任务，包括摘要起草和单句润色。模型应先读取 `ccf-humanization` 和 `ccf-common` 的 `SKILL.md`，再查阅 [路由表](../../ccf-common/references/routing.md)，最后读取相应专项技能。已经加载过的预检可以复用。
+
+[服务脚本](../../tools/codex_preflight.py)通过标准输入和输出与 Codex 通信，只提供无参数工具 `read_preflight`，按顺序返回插件里的两份公共规则。它不需要论文内容或用户提示，不扫描工作区，不联网，也不写入文件。模型也可以直接读取相同的文件。
+
 ### 直接从 GitHub 安装
 
 使用支持 `codex plugin` 的 Codex CLI 和 Git。远程市场跟踪仓库默认分支，会下载完整仓库（含范例 PDF）。
@@ -65,7 +73,13 @@ Codex 会复制整个插件源目录，包括 Git 忽略的文件。请将本地
 
 ### 验证调用
 
-安装或更新后开启新会话，输入 `$` 搜索 `ccf-paper-reviewer`。在插件模式下可直接输入：
+安装或更新后，在不同的新会话中尝试以下请求，观察 Codex 的工具记录。
+
+- “把机器学习论文摘要里的这两句压缩成一句英文，保留数字。We evaluate on one dataset. Accuracy rises from 81% to 82%.” 应加载 `ccf-paper-writer`。
+- “帮我设计消融实验，区分检索分块和重排序带来的收益。” 应加载 `ccf-experiment-designer`。
+- “把周五三点开会的通知改得口语一点。” 应跳过 CCF。
+
+自然语言选择取决于模型和客户端。若没有触发，运行 `python3 --version`、`codex mcp list` 和 `codex plugin list --marketplace ccfa`，确认解释器、`ccfa-research` 和插件可用。若客户端不显示 MCP 说明、策略禁用本地服务，或需明确指定某个技能，可以输入 `$` 搜索技能，或在插件模式下直接输入以下请求。
 
 ```text
 使用 $ccfa-skills:ccf-paper-reviewer 检查这篇稿子的实验能否支撑结论，只列问题，不改写。
