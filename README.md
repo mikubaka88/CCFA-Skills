@@ -14,22 +14,10 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-<details>
-<summary>关于科学与表达的两句话</summary>
-
-*“The structure of the prose becomes the structure of the scientific argument.”*<br>
-George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
-
-*“The very process of science is centered around communication.”*<br>
-Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
-
-[项目标志](assets/ccfaskills.png)
-
-</details>
-
 </div>
 
-## 目录
+<details>
+<summary>展开完整目录</summary>
 
 - [快速开始](#快速开始)
 - [为什么需要一个 skill 家族](#为什么需要一个-skill-家族)
@@ -46,6 +34,97 @@ Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.or
 - [最新更新](#latest-updates)
 - [Star 旅程](#star-旅程)
 
+</details>
+
+## 快速开始
+
+[Codex 安装](docs/getting-started/CODEX.md) · [Claude Code 安装](docs/getting-started/CLAUDE_CODE.md) · [Cursor 安装](docs/getting-started/CURSOR.md) · [Gemini CLI 安装](docs/getting-started/GEMINI_CLI.md) · [其他 Agent](docs/getting-started/OTHER_AGENTS.md) · [自动更新](docs/getting-started/AUTO_UPDATE.md)
+
+**推荐安装**　下载[轻量包（65 MB）](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/ccfa-skills-0.27.0-lean.zip)和 [SHA256SUMS](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/SHA256SUMS)，按[安装指南](docs/INSTALLATION_MATRIX.zh-CN.md)校验、解压并预览改动。安装器只需 Python 3.10+。18 项技能、论文原文片段、绘图库和 LaTeX 模板都在包里。如需离线阅读完整的写作范例，再下载[可选 PDF 包](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/ccfa-skills-0.27.0-papers.zip)。
+
+<details>
+<summary>通过源码安装或只选择部分技能</summary>
+
+已经用 Codex 插件安装过？保留一个安装来源即可，[这里有更新和迁移说明](docs/getting-started/CODEX.md#codex-插件市场)。
+
+下面的命令会从完整仓库复制 18 个技能，并下载论文资源。使用内置 LaTeX 模板或只安装部分技能时，按[安装矩阵](docs/INSTALLATION_MATRIX.zh-CN.md)补齐所需的相邻资源。
+
+```bash
+npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes --copy
+```
+
+使用 `--copy` 时，拉取更新后还要[刷新安装副本](docs/getting-started/AUTO_UPDATE.md)。
+
+</details>
+
+### 先试一个问题
+
+安装后，把下面这段发给助手。用给定的时长就能排出计划，无需论文、数据集或真实显卡。
+
+```text
+两张 GPU 可以并行工作。
+新方法用一张卡跑 75 分钟。
+对照用另一张卡跑 50 分钟。
+两项结束后，用两张卡评测 20 分钟。
+最早何时结束？共用多少 GPU 分钟？
+把对照缩短 10 分钟，能提前收工吗？
+只排计划，不启动实验。
+```
+
+<details>
+<summary>展开看排程和原因</summary>
+
+**两种安排都需要 95 分钟。** 两个任务同时开始，联合评测最早要等到第 75 分钟。缩短对照只会让第二张卡提早空出来，总用量从 165 降到 155 GPU 分钟。想更早结束，得缩短新方法的训练或联合评测。[试试四卡排程](#research-comparisons)
+
+</details>
+
+<details>
+<summary>选题、检索、实验、写作和绘图各试一次</summary>
+
+**选题**
+
+```text
+请把这三个选题按研究价值排序。
+每个选题最难回答的质疑是什么？
+```
+
+**文献检索**
+
+```text
+查找近三年视频时序推理的论文。
+列出任务、评测集和公开基线，
+并附上每篇论文的原文链接。
+```
+
+**实验设计**
+
+```text
+读这篇论文，找出最值得验证的解释。
+设计一项消融，区分两种可能的解释。
+再列出主实验和稳健性检查。
+```
+
+**论文改写**
+
+```text
+面向 CVPR 读者改写这段方法。
+讲清问题和做法。
+保留公式、术语与引用。
+```
+
+**方法图**
+
+```text
+根据论文和参考图画一张方法图。
+先理清输入、处理流程和输出，
+再用 GPT Image 生成并微调。
+请交付 PNG。
+```
+
+</details>
+
+## 为什么需要一个 skill 家族
+
 凌晨两点，实验终于结束，新的结果比预期更好。可是重新打开稿件时，真正棘手的问题才显现出来：最初那个清晰而有力的研究问题已经埋进冗长的 related work，方法描述与代码中的实际机制出现偏差；新补的实验回应了上一轮审稿意见，却让论证分成几条彼此疏离的线索。每个局部似乎都更完善了，整篇论文反而更难读懂。
 
 许多有潜力的研究最终未能充分展现价值，并不是因为 idea 不够好，而是因为它在漫长的推进中逐渐失去了清晰的轮廓。文献越积越多，实验表格不断扩张，作者还要在研究、写作和审稿视角之间反复切换。一个无所不包的长 prompt 很难同时做好这些事情，因为检索需要忠于来源，实验需要遵循协议，写作需要围绕论证展开，审稿则必须保持独立判断。
@@ -55,34 +134,6 @@ Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.or
 <p align="center">
   <img src="assets/ccfa-skills-hero.zh-CN.svg" alt="CCFA-Skills 家族概览" width="100%">
 </p>
-
-## 快速开始
-
-选择你正在使用的 Agent：
-
-[Codex 安装](docs/getting-started/CODEX.md) · [Claude Code 安装](docs/getting-started/CLAUDE_CODE.md) · [Cursor 安装](docs/getting-started/CURSOR.md) · [Gemini CLI 安装](docs/getting-started/GEMINI_CLI.md) · [其他 Agent](docs/getting-started/OTHER_AGENTS.md) · [自动更新](docs/getting-started/AUTO_UPDATE.md)
-
-推荐从 [0.27.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0) 下载轻量安装包并解压。它包含技能、原文文本、绘图库与相邻模板，完整论文 PDF 作为可选离线包单独提供。进入解压目录后，按[安装矩阵](docs/INSTALLATION_MATRIX.zh-CN.md)用本地安装器预览并安装；个人偏好保留，已有个人修改会先被识别；更新同时清理所选范围内未改动的受管退役文件。
-
-也可以从完整 GitHub 仓库一行安装；这条路径仍会获取仓库中的完整论文资源：
-
-```powershell
-npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes --copy
-```
-
-这条命令安装 18 个 skills。需要内置 LaTeX 模板或只安装部分技能时，请按[安装矩阵](docs/INSTALLATION_MATRIX.zh-CN.md)补齐相邻资源；使用 `--copy` 安装后，更新源码还需要重新复制，步骤见[更新指南](docs/getting-started/AUTO_UPDATE.md)。
-
-安装后，直接说出你正在面对的研究问题：
-
-```text
-严格评审这三个选题并排序，指出各自最可能被拒的原因。
-检索近三年与时序视觉推理相关的工作、benchmark 和公开 baseline。
-根据这篇论文设计主实验、消融和鲁棒性证据，不要虚构结果。
-把方法部分改写为 CVPR 风格，并保留公式、术语和引用。
-根据论文和参考图绘制方法架构图：整理提示词、GPT Image整图生成、同提示词微调，交付PNG。
-```
-
-## 为什么需要一个 skill 家族
 
 论文研究中的困难彼此相连，却不能由同一种思维方式解决。
 
@@ -96,6 +147,19 @@ npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes -
 | 加载的 skills 越多，结果反而越容易受到无关规则干扰 | 只加载与当前问题直接相关的能力，减少无关上下文 |
 
 ## 我们珍视什么
+
+<details>
+<summary>关于科学与表达的两句话</summary>
+
+*“The structure of the prose becomes the structure of the scientific argument.”*<br>
+George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
+
+*“The very process of science is centered around communication.”*<br>
+Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
+
+[项目标志](assets/ccfaskills.png)
+
+</details>
 
 - **让研究问题先于工具。** 评价一个 idea 与发展一个 idea 是两种工作；设计实验与美化图表也需要不同的判断。CCFA-Skills 让每一步都回到它真正要回答的问题。
 - **让证据始终有据可查。** 文献、实验协议、数值、结论、图表和引用不会被混成一团。缺失的事实保持缺失，直到它被可靠地找到或验证。
@@ -356,6 +420,19 @@ python ccf-paper-to-exemplar/scripts/personal_library.py set-default --project .
 [三种论文表格](assets/visual-showcase/rotation-tables.png)保留了每个速度区间的数字。采样间隔减半和减至四分之一时，平均得分同为 91.7%，慢速段却从 83.3% 降到了 68.7%。海报把曲线和原因放在一起。[24 秒无声视频](assets/visual-showcase/rotation-demo.mp4)让车轮真正转起来，再加一帧，看方向怎么变得容易判断。
 
 ![模拟实验的横版海报](assets/visual-showcase/rotation-poster.png)
+
+<details>
+<summary>在本地重新生成表格、海报和视频</summary>
+
+在解压后的轻量包或仓库根目录运行。需要 NumPy、Matplotlib 和 Pillow 10.4+。生成视频还需要带 libx264 的 FFmpeg 和 ffprobe，只制作图表与海报时可去掉 `--movie`。
+
+```bash
+python -B ccf-visual-composer/resources/presentation/motion_study.py --out-dir ccfa-workfiles/figures/rotation --movie
+```
+
+打开目录里的 `poster.html` 查看海报，或用 `table.tex` 和 `results.json` 核对数值。视频是 `rotation.mp4`。保留已有文件时选用新目录。确认要刷新同一组示例才加 `--replace-example`。
+
+</details>
 
 > 这组结果已经核对。给我一张分组对照表、一份横版 A0 海报和一条无声演示视频。保留并列值，缺测项留空，图里能看出的结论就别再写成长段。
 

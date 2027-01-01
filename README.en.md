@@ -14,22 +14,10 @@
 
 [Simplified Chinese](README.md) · [English](README.en.md) · [Traditional Chinese](README.zh-TW.md)
 
-<details>
-<summary>Two thoughts on science and writing</summary>
-
-*“The structure of the prose becomes the structure of the scientific argument.”*<br>
-George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
-
-*“The very process of science is centered around communication.”*<br>
-Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
-
-[Project logo](assets/ccfaskills.png)
-
-</details>
-
 </div>
 
-## Table of contents
+<details>
+<summary>Browse all sections</summary>
 
 - [Quick start](#quick-start)
 - [Why a family of skills](#why-a-family-of-skills)
@@ -46,6 +34,103 @@ Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.or
 - [Maintenance and validation](#maintenance-and-validation)
 - [Star history](#star-history)
 
+</details>
+
+## Quick start
+
+[Codex](docs/getting-started/CODEX.md) · [Claude Code](docs/getting-started/CLAUDE_CODE.md) · [Cursor](docs/getting-started/CURSOR.md) · [Gemini CLI](docs/getting-started/GEMINI_CLI.md) · [Other agents](docs/getting-started/OTHER_AGENTS.md) · [Automatic updates](docs/getting-started/AUTO_UPDATE.md)
+
+**Recommended install**　Download the [lean package (65 MB)](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/ccfa-skills-0.27.0-lean.zip) and [SHA256SUMS](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/SHA256SUMS). Follow the [installation guide](docs/INSTALLATION_MATRIX.md) to verify the archive, extract it and preview changes. The installer needs Python 3.10+. The package includes all 18 skills, paper excerpts, plotting tools and LaTeX templates. The [offline PDF collection](https://github.com/mikubaka88/CCFA-Skills/releases/download/v0.27.0/ccfa-skills-0.27.0-papers.zip) is optional.
+
+<details>
+<summary>Install from source or choose a subset</summary>
+
+Already using the [Codex plugin](docs/getting-started/CODEX.md#codex-插件市场)? Keep one installation active to avoid loading duplicate instructions.
+
+This command downloads the full repository, including the papers, and copies all 18 skills for Codex. For bundled LaTeX templates or a subset of skills, follow the [installation matrix](docs/INSTALLATION_MATRIX.md) to include adjacent resources.
+
+```bash
+npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes --copy
+```
+
+After pulling new code, [refresh the installed copies](docs/getting-started/AUTO_UPDATE.md) when using `--copy`.
+
+</details>
+
+### Try one question
+
+Paste this into your assistant after installation. All the estimates are provided, so you can try it without a paper, a dataset or a GPU.
+
+```text
+Plan only. Two GPUs are available.
+Our method takes 75 min on one GPU.
+A baseline takes 50 on the other.
+After both finish, evaluation takes
+20 minutes on both GPUs.
+Show elapsed time and GPU-minutes.
+If the baseline takes 10 fewer
+minutes, do we finish any earlier?
+```
+
+<details>
+<summary>See the schedule and why it works</summary>
+
+**Both plans finish in 95 minutes.** Start both jobs together. Evaluation waits for the longer run and starts at minute 75. A faster baseline frees one GPU earlier and reduces total use from 165 to 155 GPU-minutes. To finish sooner, shorten the longer run or the joint evaluation. [Try the four-GPU example](#research-comparisons)
+
+</details>
+
+<details>
+<summary>Try an idea review, a search, an experiment plan, a rewrite or a diagram</summary>
+
+**Idea review**
+
+```text
+Rank these three ideas by research
+value. What is the hardest objection
+each one faces?
+```
+
+**Literature search**
+
+```text
+Find papers on temporal reasoning
+in video from the past three years.
+For each paper, link to the source
+and list its tasks, datasets and
+public baselines.
+```
+
+**Experiments**
+
+```text
+What explanation matters most here?
+Design one ablation that separates
+it from a competing explanation.
+Outline the main experiments and
+robustness checks.
+```
+
+**Writing**
+
+```text
+Rewrite this section for CVPR readers.
+Explain the problem and the method.
+Keep equations, terms and citations.
+```
+
+**Method figure**
+
+```text
+Map the inputs and operations in
+the paper and reference image.
+Use GPT Image to generate and refine
+the method diagram. Deliver a PNG.
+```
+
+</details>
+
+## Why a family of skills
+
 At two in the morning, the experiment finally finishes. The new result is better than expected, yet reopening the manuscript reveals the harder problem. The sharp question that began the project is buried beneath related work. The method section no longer quite matches the mechanism in the code. A new experiment answers the previous review, but pulls the argument in another direction. Every part seems to have improved, while the paper as a whole has become less clear.
 
 Many promising projects are weakened not by a poor idea, but by what happens to that idea over time. Literature accumulates, result tables expand, and the author repeatedly switches between researcher, writer, and reviewer. The original insight gradually disappears beneath local revisions. One long prompt cannot reliably preserve all these relationships because retrieval must remain faithful to sources, experiments to protocols, writing to the argument, and review to independent judgment.
@@ -55,34 +140,6 @@ CCFA-Skills grew from this problem. We treat a paper as a research storyline tha
 <p align="center">
   <img src="assets/ccfa-skills-hero.svg" alt="CCFA-Skills family overview" width="100%">
 </p>
-
-## Quick start
-
-Choose the agent you use:
-
-[Codex](docs/getting-started/CODEX.md) · [Claude Code](docs/getting-started/CLAUDE_CODE.md) · [Cursor](docs/getting-started/CURSOR.md) · [Gemini CLI](docs/getting-started/GEMINI_CLI.md) · [Other agents](docs/getting-started/OTHER_AGENTS.md) · [Automatic updates](docs/getting-started/AUTO_UPDATE.md)
-
-Download and extract the lean package from the [0.27.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0). It retains skills, original paper text, the figure library and sibling templates; full paper PDFs are available as an optional offline pack. Use the local installer described in the [installation matrix](docs/INSTALLATION_MATRIX.md) to preview and apply the installation. Personal preferences remain separate, and existing personal edits are checked first. Updates also retire unchanged managed files removed from the selected inventory.
-
-The complete GitHub repository also supports one-line installation. This route still obtains the repository's full paper resources:
-
-```powershell
-npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes --copy
-```
-
-This command installs the 18 skills. For bundled LaTeX templates or a partial installation, follow the [installation matrix](docs/INSTALLATION_MATRIX.md) to include the required sibling resources. With `--copy`, pulling source updates also requires refreshing the installed copies; see the [update guide](docs/getting-started/AUTO_UPDATE.md).
-
-Then describe the research problem in ordinary language:
-
-```text
-Review and rank these three ideas, and identify the most likely rejection reason for each.
-Find recent work, benchmarks, and published baselines for temporal visual reasoning.
-Design the main experiments, ablations, and robustness evidence for this paper without inventing results.
-Rewrite the method section in a CVPR style while preserving equations, terminology, and citations.
-Draw the method architecture through prompt preparation, GPT Image generation and same-prompt refinement; deliver PNG.
-```
-
-## Why a family of skills
 
 The difficulties of paper research are connected, but they do not require the same kind of reasoning.
 
@@ -96,6 +153,19 @@ The difficulties of paper research are connected, but they do not require the sa
 | More installed skills create more noise instead of better work | Only capabilities relevant to the present question enter the conversation |
 
 ## What we value
+
+<details>
+<summary>Two thoughts on science and writing</summary>
+
+*“The structure of the prose becomes the structure of the scientific argument.”*<br>
+George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
+
+*“The very process of science is centered around communication.”*<br>
+Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
+
+[Project logo](assets/ccfaskills.png)
+
+</details>
 
 - **The research question comes before the tool.** Judging an idea is different from developing it. Designing evidence is different from drawing a figure. Each step remains centered on the question it must answer.
 - **Evidence keeps its provenance.** Literature, protocols, values, claims, figures, and citations do not collapse into plausible prose. A missing fact stays missing until it is found or verified.
@@ -344,6 +414,19 @@ A wheel that turns 240° clockwise ends up in the same position as one that turn
 [Three table designs](assets/visual-showcase/rotation-tables.png) keep every speed band visible. At half and quarter intervals, the mean score is 91.7% in both cases. At low speeds it falls from 83.3% to 68.7%. The poster puts the curves next to the explanation. In the [24-second silent film](assets/visual-showcase/rotation-demo.mp4), watch what happens when you add one frame halfway through the turn.
 
 ![Landscape poster for the synthetic study](assets/visual-showcase/rotation-poster.png)
+
+<details>
+<summary>Rebuild the table, poster and video locally</summary>
+
+Run this from the extracted lean package or repository root with NumPy, Matplotlib and Pillow 10.4+. Video export also uses FFmpeg with libx264 and ffprobe. Omit `--movie` to generate the table, plots and poster alone.
+
+```bash
+python -B ccf-visual-composer/resources/presentation/motion_study.py --out-dir ccfa-workfiles/figures/rotation --movie
+```
+
+Open `poster.html` in the output directory. Check `table.tex` against `results.json` or play `rotation.mp4`. Choose a fresh directory to keep existing work. Use `--replace-example` only to refresh these example files in place.
+
+</details>
 
 > Use these checked results to make a grouped comparison table, an A0 landscape poster and a silent demo. Keep ties, mark missing measurements and let the figures carry the explanation.
 
