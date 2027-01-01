@@ -159,9 +159,17 @@ Checks:
 - Are design rationales distinguished from effects actually supported by ablation, theorem, analysis, or study? Pending tests are not completed validation.
 - Are citations present for every borrowed component? If not, search for sources before finishing.
 
+## Presentation
+
+Write for the viewing distance and time available. For a title-only request, return just the title. For a talk or Q&A, connect the spoken point to what the audience can see and give each question a direct answer. For a poster, use an informative finding or question, a few short explanations attached to actual figures, and the scope that makes the result interpretable. For a video, write the line that explains the visible change, timed so it can be read before the next change. Avoid introductions about the project being exciting, cinematic filler, or an abstract divided into cards.
+
+Carry the same version, attribution, units, group names, known limitations and missing results into every medium. A supplied record can support a descriptive draft. A full-method comparison needs its actual configuration. Do not present planned work or an unverified interface as a live demonstration. For a finished poster or video, the visual composer owns production and inspection. A new diagram within the composition alone needs the diagram workflow.
+
 ## Experiments
 
-Goal: test the central scientific claims and explain the observations.
+Explain the comparison the reader needs to understand, then the pattern and the plausible explanation it supports. State the setting that changes the interpretation. If two task groups move differently, describe that difference before giving an average. An unchanged rounded latency is an observation at that precision. It does not establish zero overhead.
+
+Read the paragraph back against the displayed marks and their source. Check which group, denominator, split, unit and summary each number refers to, including mean versus median, percent versus percentage points and sample versus training variability. Keep real parallel comparisons and meaningful sentence endings. Remove a repeated conclusion if it adds neither an implication nor a reason. A supplied incomplete table supports a descriptive draft about known cells, with missing outcomes left open.
 
 Choose the relevant roles below from the actual claims and supplied evidence; do not add an experiment simply to fill a section heading:
 

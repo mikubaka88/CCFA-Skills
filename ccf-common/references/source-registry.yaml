@@ -7,6 +7,249 @@ default_stale_after_days:
   background_method: 730
   local_reference: 365
 sources:
+  - id: research-organization-team-structure
+    title: 'Towards a Science of Scaling Agent Systems'
+    url: https://arxiv.org/abs/2512.08296
+    source_type: paper_or_proceeding
+    used_by: [ccf-common, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Distinguish parallel questions from serial deductions. Preserve one owner for the scientific argument.'
+  - id: research-organization-share-when-useful
+    title: 'Scaling Discovery through Test-Time Communication'
+    url: https://arxiv.org/abs/2609.21032
+    source_type: paper_or_proceeding
+    used_by: [ccf-common, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Exchange consequential findings early. Communication has costs and conditional benefits, so give independent work room before merging.'
+  - id: research-organization-fresh-account
+    title: 'Scaling Discovery Requires Forgetting'
+    url: https://arxiv.org/abs/2610.20563
+    source_type: paper_or_proceeding
+    used_by: [ccf-common, ccf-idea-optimizer, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Temporarily set aside a favorite explanation on stagnation. Keep the incumbent, counterexamples and original records.'
+  - id: research-organization-continual-research
+    title: 'From AutoResearch to Continual AutoResearch: Do Agents Learn Across Tasks?'
+    url: https://arxiv.org/abs/2611.05108
+    source_type: paper_or_proceeding
+    used_by: [ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspect task order and progress under matched trial budgets separately from eventual quality. Reuse relevant experience as a proposal only.'
+  - id: research-organization-memory-control
+    title: 'Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation'
+    url: https://arxiv.org/abs/2606.23127
+    source_type: paper_or_proceeding
+    used_by: [ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Separate recalled procedures from measurements. Tie procedural reuse to an identified agent profile.'
+  - id: research-organization-stale-guidance
+    title: 'When Agent Skills Go Stale: Runtime Behavior and Selective Maintenance in Evolving Environments'
+    url: https://arxiv.org/abs/2611.22525
+    source_type: paper_or_proceeding
+    used_by: [ccf-common, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Review affected assumptions when inputs or execution conditions change, retaining unaffected work.'
+  - id: research-organization-model-evaluation
+    title: 'OpenAI model optimization guide'
+    url: https://developers.openai.com/api/docs/guides/model-optimization
+    source_type: background_method
+    used_by: [ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Use a representative baseline and matched evaluations to check transfer after model changes. No model API dependency.'
+  - id: research-organization-hourly-replay
+    title: 'M4 forecasting competition data and benchmarks'
+    url: https://github.com/Mcompetitions/M4-methods
+    source_type: background_method
+    used_by: [ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Checked the official Hourly train and test CSVs. Replayed all 414 tasks offline using validation-only ordering, frozen selection and separated test scoring.'
+  - id: research-workflow-research-discovery
+    title: 'WritingAIPaper research discovery and experiment design'
+    url: https://github.com/hzwer/WritingAIPaper/tree/328bd8e00fd2054b7bfe8504ccdedef1840efafd
+    source_type: background_method
+    used_by: [ccf-idea-optimizer, ccf-experiment-designer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Read the discovery, taste and experiment guides. Retain unusual failures, strongest alternatives and comparable trial budgets in the current plan.'
+  - id: research-workflow-research-entry
+    title: 'EasyARIS research entry points'
+    url: https://github.com/Ferry1231/EasyARIS/tree/e8b101eb562e5d16b1ce292a03667710b4a71554
+    source_type: background_method
+    used_by: [ccf-idea-optimizer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed the autoresearch entry for open versus topic-specific questions. A venue target alone need not define the research question.'
+  - id: research-workflow-writing-reader
+    title: 'Academic writing workflows and change notes'
+    url: https://github.com/WenyuChiou/academic-writing-skills/tree/d3f0c66c780d24adb70b1aa1ebb660919fa89645
+    source_type: background_method
+    used_by: [ccf-paper-writer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Read the writing workflow and change notes for argument order, intended reader and checks linking figures to claims.'
+  - id: research-workflow-multiple-objectives
+    title: 'pi-autoresearch'
+    url: https://github.com/davebcn87/pi-autoresearch/tree/da4de3e3b1d68b5421494e521f681bfb6d83cee4
+    source_type: background_method
+    used_by: [ccf-experiment-designer, ccf-pipeline-orchestrator]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed multi-objective comparisons and noisy feedback. A new run needs a reason specific to the decision.'
+  - id: research-workflow-grouped-tables
+    title: 'Great Tables'
+    url: https://github.com/posit-dev/great-tables/tree/6a022c581309f9513423534419311d1c9e2b001e
+    source_type: background_method
+    used_by: [ccf-visual-composer, ccf-paper-writer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected examples and code for grouped headers, inline measures and compact comparisons. The local implementation emits ordinary LaTeX.'
+  - id: research-workflow-aligned-plots
+    title: 'Scientific Figures'
+    url: https://github.com/firefly-hefeng/scientific-figures/tree/af6dd3ff4c952d5a0cde27434e3db277bb8dbd1b
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected the quantitative example and rendered reference panel for aligned comparisons and stable color assignments.'
+  - id: research-workflow-plot-layers
+    title: 'EditaPlot'
+    url: https://github.com/hang-jin/editaplot/tree/3ecf98224454342c7e4951ac031c6acc1d58852d
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Compared the example gallery with the plotting workflow. Separate observed values, derived summaries and graphical annotations.'
+  - id: research-workflow-figure-qa
+    title: 'Agent2Figure'
+    url: https://github.com/Enderfga/Agent2Figure/tree/6f7d8c319b34fa9f2e06c93951d07f1c320b150a
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed visual checks at thumbnail size. Existing diagram and numerical rendering policies remain in effect.'
+  - id: research-workflow-figo-poster
+    title: 'Figo poster workflow in PaperHarness'
+    url: https://github.com/jzx05/PaperHarness/tree/08db1fed64eb153f1c168f89227cf36644e277e9
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed poster documentation and example frames. Plan the page around figures, measure fit and verify the printed output.'
+  - id: research-workflow-poster-layout
+    title: 'Posterly'
+    url: https://github.com/Chenruishuo/posterly/tree/1d1f896c4fb9c0ecbee4f74edbbc9655c2b72176
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed layout directions for one paper, a showcase PDF and validation guidance. Fit the composition to the actual assets.'
+  - id: research-workflow-demo-capture
+    title: 'Recordly'
+    url: https://github.com/webadderallorg/Recordly/tree/ba870ff336167da24af8da2240eef7aa1e75335e
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected the demo animation for motivated focus moves around an actual operation and holds after changes.'
+  - id: research-workflow-demo-sequence
+    title: 'Onetake'
+    url: https://github.com/feitangyuan/onetake/tree/10ca725efa17697e31fd48394df0921b18509d97
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected the launch example and sample frames. Carry a visible subject between cuts and keep captions brief.'
+  - id: research-workflow-demo-timing
+    title: 'Throughline'
+    url: https://github.com/Lother13501350/throughline/tree/41f36f7260f227243a3f8613fe3ca944bd71cbd5
+    source_type: background_method
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Reviewed the demonstration sequence for timed reveals that preserve the comparison across shots.'
+  - id: research-workflow-ray-resources
+    title: 'Ray resource placement groups'
+    url: https://docs.ray.io/en/latest/core/scheduling/placement-group.html
+    source_type: background_method
+    used_by: [ccf-experiment-designer, ccf-research-engineer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Checked group resource semantics for an all-or-nothing reservation of a distributed job.'
+  - id: research-workflow-slurm-backfill
+    title: 'Slurm scheduling configuration'
+    url: https://slurm.schedmd.com/sched_config.html
+    source_type: background_method
+    used_by: [ccf-experiment-designer, ccf-research-engineer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Read how backfill considers duration and reservations for higher-priority work. The local queue only estimates a single node.'
+  - id: research-workflow-variation
+    title: 'Accounting for Variance in Machine Learning Benchmarks'
+    url: https://arxiv.org/abs/2103.03098
+    source_type: paper_or_proceeding
+    used_by: [ccf-experiment-designer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Distinguish sources of variation, repeated training and uncertainty on fixed predictions.'
+  - id: research-workflow-uncertainty
+    title: 'NeurIPS paper checklist on statistical uncertainty'
+    url: https://neurips.cc/public/guides/PaperChecklist
+    source_type: review_guideline
+    used_by: [ccf-experiment-designer, ccf-paper-writer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 180
+    notes: 'Checked the discussion of error bars and variability. Use current event rules for a specific submission.'
+  - id: research-workflow-acl-structure
+    title: 'Dissecting Failure Dynamics in Large Language Model Reasoning'
+    url: https://aclanthology.org/2026.acl-long.401.pdf#page=7
+    source_type: paper_or_proceeding
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected Table 1 on PDF page 7 for visual grouping of metrics and ranked entries.'
+  - id: research-workflow-acl-grouping
+    title: 'POLAR, a Benchmark for Multilingual, Multicultural, and Multi-Event Online Polarization'
+    url: https://aclanthology.org/2026.findings-acl.1433.pdf#page=6
+    source_type: paper_or_proceeding
+    used_by: [ccf-visual-composer]
+    recorded_at: '2026-12-31'
+    verified_at: '2026-12-31'
+    stale_after_days: 365
+    notes: 'Inspected Table 2 on PDF page 6 for partitioning a wide set of tasks with color and grouped headers.'
   - id: experiment-artifacts-transformers-rotation
     title: Transformers checkpoint sorting and rotation implementation
     url: https://github.com/huggingface/transformers/blob/main/src/transformers/trainer_utils.py
@@ -85,7 +328,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Full/short papers have 13/6 technical-content pages respectively, including figures and excluding references and appendices. Confirm the current camera-ready instructions and the separate Replicability track expression-of-interest workflow."
   - id: imc-ccfddl-record
@@ -103,7 +346,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Official contribution or track guidance for this edition."
   - id: eccv-2026-author-policy
@@ -112,7 +355,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "The main paper cap is 14 pages including figures and tables. The main PDF may exceed this cap only for cited references. Keep supplemental material separate and recheck the edition's actual instructions."
   - id: eccv-ccfddl-record
@@ -130,7 +373,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Official contribution or track guidance for this edition."
   - id: cvpr-2027-author-guidelines
@@ -139,7 +382,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-project-scaffolder, ccf-submission-checker, ccf-paper-reviewer]
     recorded_at: 2026-11-12
-    verified_at: 2026-11-12
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Exact-year main-track rules inspected: eight main-text pages excluding cited references and the required LLM Usage Statement; statement describes actual generative-AI use or none. Includes anonymity, author enrollment, reciprocal reviewing and self-contained submissions. Assigned confidential reviews use only conference-approved OpenReview tools; author-owned internal pre-review has a distinct scope. Recheck the live policy before actual submission."
   - id: cvpr-2027-author-kit
@@ -148,7 +391,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-project-scaffolder, ccf-submission-checker]
     recorded_at: 2026-11-12
-    verified_at: 2026-11-12
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Downloaded the official linked ZIP; SHA256 da1ec5db9b73531ea82a87723e4aedb631083331fe655d1972279b48a7bdb2fe. The separately inspected CVPR2027-v1 tag at cvpr-org/author-kit resolves to a2369342011145be8c85e5ad21a9b61f9fa53473; it is not byte-identical to the linked website ZIP (teaser inclusion and style whitespace differ). Year-isolated mirror and per-file hashes live under ccf-latex-templates/CVPR/2027/. The upstream sample does not itself complete the mandatory LLM Usage Statement."
   - id: cvpr-2027-dates
@@ -157,7 +400,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-submission-checker]
     recorded_at: 2026-11-12
-    verified_at: 2026-11-12
+    verified_at: 2026-12-31
     stale_after_days: 7
     notes: "Official dates inspected with the author guide: abstract/author registration 2026-11-10, paper 2026-11-16, supplementary 2026-11-23, AoE. These deadlines and OpenReview enrollment status require live confirmation for an actual submission; a local PDF cannot prove enrollment, author quotas or completed uploads."
   - id: icml-2027-cfp
@@ -166,7 +409,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Main body, two-stage review, contribution types, broader impact, submission quotas and lay summary. Check live updates and OpenReview deadlines."
   - id: icml-2027-author-instructions
@@ -175,25 +418,25 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
-    notes: "Anonymity, PDF packaging, supplemental material, author response and camera-ready requirements."
+    notes: "The submission PDF limit is 50 MB and the camera-ready limit is 20 MB. Rechecked anonymity, packaging, supplementary information, author response and final requirements."
   - id: icml-2027-author-kit
     title: ICML 2027 Official LaTeX Archive
     url: https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-project-scaffolder, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
-    notes: "Download and per-file hashes in ccf-latex-templates/ICML/2027/template-source.json. Preserves all inputs with the prebuilt sample PDF omitted."
+    notes: "Verified the December 2 version 2 ZIP and the eight local source files in ccf-latex-templates/ICML/2027. The precompiled sample PDF is omitted. Conference details, PDF size instructions and the disclosure heading changed from the first version."
   - id: icml-2027-author-ai
     title: ICML 2027 Author Generative AI Policy
     url: https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Required AI Disclosure Statement before or after references, substantive use criteria, routine editing exemptions, author verification and reporting when AI is part of methodology."
   - id: icml-2027-contribution-types
@@ -202,7 +445,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Evidence expectations depend on the primary contribution. The position-paper call has its own criteria."
   - id: icml-2027-review-ai
@@ -211,7 +454,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Privacy-compliant tools may clarify concepts, help explore related works or polish an existing review. Official judgment, critique, manuscript summary and first-draft review remain with the human reviewer."
   - id: icml-2027-reviewer-instructions
@@ -220,7 +463,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Verified full-review form criteria, contribution-type guidance, decision-relevant author questions and post-response final justification. Use with the separate ICML AI-review policy."
   - id: mapanything-factored-geometry-2026
@@ -445,7 +688,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "The review version has no formal page cap. Select the appropriate author category. The final version has a 25-page limit in LIPIcs, excluding references."
   - id: ecoop-ccfddl-record
@@ -508,7 +751,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-06-06
-    verified_at: 2026-06-06
+    verified_at: 2026-12-31
     stale_after_days: 180
     notes: Use for ICLR 2026 submission anonymity, page-limit, and author-format basics; recheck before real submission.
   - id: iclr-2027-author-guidelines
@@ -517,7 +760,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-09-16
-    verified_at: 2026-10-19
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: Exact-year submission rules; recheck at use time, especially dates and stage-specific requirements.
   - id: iclr-2027-reviewer-guidelines
@@ -526,16 +769,16 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-09-16
-    verified_at: 2026-10-19
+    verified_at: 2026-12-31
     stale_after_days: 30
-    notes: Decision-relevant concise reviews and contribution-aware evidence; the FAQ deadline example conflicts with the Author Guidelines, so verify dates there.
+    notes: "Reviewed the guidance on evaluation, discussion and final recommendations. Check the active conference calendar for deadlines."
   - id: iclr-2027-ai-authors
     title: ICLR 2027 AI Policy for Authors
     url: https://iclr.cc/Conferences/2027/AIPolicyForAuthors
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-09-16
-    verified_at: 2026-10-19
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: Use the full task list to distinguish required and recommended AI-use disclosures; preserve actual usage and verification facts.
   - id: iclr-2027-ai-reviewers
@@ -544,7 +787,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-09-16
-    verified_at: 2026-10-19
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: Official review assistance requires the human original assessment and disclosure of AI interactions; distinguish this context from author pre-review.
   - id: iclr-2027-style-files
@@ -553,9 +796,9 @@ sources:
     source_type: venue_template
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-09-16
-    verified_at: 2026-10-19
+    verified_at: 2026-12-31
     stale_after_days: 30
-    notes: Inspected the official tex, sty, and bibliography style; fetch the full bundle for 2027 projects rather than renaming the local 2026 file.
+    notes: "Inspected the official 2027 TeX, style and bibliography files. The ZIP SHA256 on this date was 0d940dfa9398ae99a18f24a85a8a683f367204b6af6d17d2899e60a67102529e. Use the full current archive for a 2027 project."
   - id: cvpr-2026-reviewer-guidelines
     title: CVPR 2026 Reviewer Guidelines
     url: https://cvpr.thecvf.com/Conferences/2026/ReviewerGuidelines
@@ -571,7 +814,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-paper-reviewer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Review submissions have at most 11 main-content pages and 16 total pages. The remaining space covers clearly marked references and appendices. This is the 2026 technical-paper policy snapshot."
   - id: acsac-ccfddl-record
@@ -598,7 +841,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-project-scaffolder, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Long/short, ARR then ACL commitment, and one additional content page at camera-ready. Check the live commitment deadline and submission form."
   - id: acl-arr-cfp
@@ -607,7 +850,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Submission limits, Limitations, anonymization, appendices, AI assistance, service enrollment and quotas. Consult the active cycle."
   - id: acl-arr-author-guidelines
@@ -616,16 +859,16 @@ sources:
     source_type: venue_policy
     used_by: [ccf-submission-checker, ccf-rebuttal-writer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
-    notes: "Author response, revision and commitment workflow. The page labels some guidance as applying through August 2026, so use the active CFP and cycle form for service and submission rules."
+    notes: "Reviewed author response, revisions and commitment. Confirm service and submission rules in the current CFP and cycle form."
   - id: acl-2027-template
     title: Official ACL Style Files Snapshot
     url: https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-project-scaffolder, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "The shared style linked from ARR is pinned locally for ACL 2027. File hashes are under ccf-latex-templates/ACL/2027. This is a shared template snapshot, not an ACL-only style."
   - id: acl-arr-responsible-nlp
@@ -634,7 +877,7 @@ sources:
     source_type: venue_policy
     used_by: [ccf-paper-writer, ccf-submission-checker]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Checklist answers and evidence, including AI writing assistance. Use the actual cycle form to resolve version-specific details."
   - id: acl-arr-reviewer-guidelines
@@ -643,7 +886,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Official reviewers and meta-reviewers own the initial content and argument. Tool use must preserve manuscript and review confidentiality."
   - id: acl-arr-ac-guidelines
@@ -652,7 +895,7 @@ sources:
     source_type: review_guideline
     used_by: [ccf-paper-reviewer]
     recorded_at: 2026-11-25
-    verified_at: 2026-11-25
+    verified_at: 2026-12-31
     stale_after_days: 30
     notes: "Separate ARR meta-review and recommended revisions from the venue commitment decision. Read the active form for recommendation anchors and apply current confidentiality requirements."
   - id: acl-arr-review-form
@@ -1561,7 +1804,7 @@ sources:
     source_type: official_policy
     used_by: [ccf-common, ccf-skill-forger]
     recorded_at: 2026-09-05
-    verified_at: 2026-09-05
+    verified_at: 2026-12-31
     stale_after_days: 90
     notes: Authorization-aware follow-through, instruction sensitivity, direct style, conditional delegation, and proportionate verification; host owns API capabilities.
   - id: openai-build-skills
@@ -1570,18 +1813,27 @@ sources:
     source_type: official_policy
     used_by: [ccf-common, ccf-skill-forger]
     recorded_at: 2026-09-05
-    verified_at: 2026-09-05
+    verified_at: 2026-12-31
     stale_after_days: 90
     notes: Progressive disclosure, front-loaded descriptions, local discovery, automatic change detection, and optional agent configuration.
+  - id: openai-package-plugins
+    title: OpenAI plugin packaging
+    url: https://developers.openai.com/plugins/build/plugins
+    source_type: official_policy
+    used_by: [ccf-common, ccf-skill-forger]
+    recorded_at: 2026-12-31
+    verified_at: 2026-12-31
+    stale_after_days: 90
+    notes: "The compatibility manifest remains supported. Local CLI tests check the declared skill entries and plugin cache in this repository."
   - id: openai-build-plugins
     title: OpenAI Build Plugins
     url: https://learn.chatgpt.com/docs/build-plugins
     source_type: official_policy
     used_by: [ccf-common, ccf-skill-forger]
     recorded_at: 2026-09-05
-    verified_at: 2026-09-05
+    verified_at: 2026-12-31
     stale_after_days: 90
-    notes: Explicit manifest skills path and plugin packaging; retaining the existing repository root is a CCFA implementation choice.
+    notes: "Plugin composition, skill inclusion and testing guidance for ChatGPT. See openai-package-plugins for developer manifests."
   - id: academic-research-skills-review
     title: Academic Research Skills Review Templates
     url: https://github.com/Imbad0202/academic-research-skills/blob/main/academic-paper-reviewer/templates/peer_review_report_template.md
@@ -1615,7 +1867,7 @@ sources:
     source_type: background_method
     used_by: [ccf-visual-composer, ccf-skill-forger]
     recorded_at: 2026-09-06
-    verified_at: 2026-09-06
+    verified_at: 2026-12-31
     stale_after_days: 90
     notes: Current generation/editing capabilities and limitations; respect host-exposed controls and do not claim guaranteed raster typography or geometry.
   - id: openai-image-prompting-guide
@@ -1624,7 +1876,7 @@ sources:
     source_type: background_method
     used_by: [ccf-visual-composer, ccf-skill-forger]
     recorded_at: 2026-09-06
-    verified_at: 2026-09-06
+    verified_at: 2026-12-31
     stale_after_days: 90
     notes: Official guidance for explicit composition, reference roles, exact text, and iterative image edits. CCFA spacing tokens and palette choices are local design defaults.
   - id: astradraw-visual-workflow

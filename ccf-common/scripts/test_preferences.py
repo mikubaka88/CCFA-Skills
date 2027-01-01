@@ -352,8 +352,20 @@ class HttpTests(unittest.TestCase):
             (b"[" * 2000 + b"]" * 2000, {}, 400, "invalid_json"),
         ]
         for body, headers, expected_status, expected_code in cases:
-            status, data, _ = self.request("POST", "/api/preferences", body, headers)
-            self.assertEqual((status, data["code"]), (expected_status, expected_code))
+            with self.subTest(size=len(body), code=expected_code):
+                status, data, _ = self.request("POST", "/api/preferences", body, headers)
+                self.assertEqual((status, data["code"]), (expected_status, expected_code))
+
+    def test_rejected_uploads_reply_before_waiting_for_the_body(self):
+        # A client can send the headers first and wait for a decision.
+        headers = {"Content-Length": str(2**40)}
+        status, data, _ = self.request("POST", "/api/preferences", b"", headers)
+        self.assertEqual((status, data["code"]), (413, "request_too_large"))
+        for size in (prefs.MAX_BYTES + 1, 2 * prefs.MAX_BYTES):
+            status, data, _ = self.request("POST", "/api/preferences", b" " * size)
+            self.assertEqual((status, data["code"]), (413, "request_too_large"))
+        self.assertFalse(self.store.paths["user"].exists())
+        self.assertEqual(self.request()[0], 200)
 
     def test_path_traversal_and_unexpected_api_paths_rejected(self):
         for path in ("/../private.html", "/%2e%2e/private.html", "/..%5cprivate.html", "/preferences.json", "/api/preferences?scope=user&scope=project"):

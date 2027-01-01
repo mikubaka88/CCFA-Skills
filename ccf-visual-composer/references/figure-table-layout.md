@@ -26,7 +26,9 @@ The visual must sit inside the paper's argument, not after it. Place each figure
 
 ## Table Composition
 
-- Use `booktabs` style: no vertical rules, clear header grouping, and sparse horizontal rules.
+- Respect the current venue and source. For a new table use `booktabs`, group tasks above metrics with short rules and keep protocol changes visible. Use a quiet colored group label and a limited accent for rank, or black-only type for strict print templates. Preserve numerical precision, units and uncertainty.
+- Rank within a declared comparable group, never across splits, extra-data regimes or incompatible evaluators. Honor higher/lower directions. Use the same bold for tied leaders and an optional underline for the next distinct value. All-equal, singleton, missing and unranked cells remain neutral. Avoid hidden tie breaks. Give the reader a key in the note or caption. Statistical significance needs its own basis.
+- For an aligned paper table and plot from one measurement grid use [result grids](result-grids.md). For a color-only edit keep the original source cells, emphasis, row order and caption, adjust only the requested styling, then inspect color and grayscale.
 - Use `siunitx` or aligned numeric columns when precision matters.
 - Keep numeric precision consistent with the experiment; do not imply false accuracy.
 - Fit tables to `\columnwidth` or intentionally use `table*`; avoid unreadably tiny font.

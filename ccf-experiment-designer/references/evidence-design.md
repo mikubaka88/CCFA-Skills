@@ -20,7 +20,7 @@ These are candidate evidence forms, not mandatory packages. Select only what the
 
 AI/ML:
 
-- Strong close baselines, simple baselines, ablations, seeds/statistics, compute, hyperparameters, robustness, scaling, and diagnostic analysis.
+- Current and budget-matched comparisons, mechanism tests, evaluation uncertainty and resource scaling where informative.
 
 CV/multimedia/graphics:
 
@@ -54,50 +54,45 @@ Theory:
 
 - Formal model, theorem statement, proof roadmap, examples, lower/upper-bound relationship, relation to barriers and open problems.
 
-## Baseline Matrix
+## Comparisons That Can Change The Answer
 
-Use the relevant fields for proposed comparative studies; a formal or noncomparative question does not need a baseline matrix:
+For a substantive comparative plan, work from the questions below. Keep one compact plan, reusing the team's results and schedule. A table edit, concept review or request for one local control needs only its own scope.
 
-```text
-Baseline:
-Why included:
-Source / citation needed:
-Implementation source:
-Fairness constraints:
-Expected metric:
-Can run? yes / no / unknown
-If missing, reason:
-```
+### Which methods set the bar today?
 
-Baseline categories:
+Start with the most relevant primary comparisons **over the rolling 24 months ending on the task's as-of date** and trace back to the field's established anchors. Verify method availability by first public release or the relevant new version, record the date basis and source, and check recent papers' tables, official benchmark protocols, code and checkpoints. A recent paper citing an old model does not make that model new. Use the literature searcher for missing coverage when browsing is allowed. When restricted to supplied sources, identify relevant omissions without inventing names, dates, availability or a current ranking.
 
-- Closest prior method.
-- Current strong method.
-- Simple sanity baseline.
-- Ablated version of the user's method.
-- Human, oracle, random, heuristic, or classical baseline when meaningful.
-- Deployed or default system baseline for systems/HCI/security tasks.
+Cover the nearest mechanism, a strong contemporary competitor widely used in comparable work, the strongest fair match under the promised resources, and a meaningful classical or deployed reference. One method can fill several roles. Include influential recent families even if an older comparison is easier to run. Give the specific version, reason and route to evidence for each material row. If a strong competitor cannot be run, seek a compatible official result or checkpoint and show what remains open. Do not pad with weak variants or imply superiority over an omitted method.
 
-## Ablation Logic
+Group by the actual comparison. Match split, evaluator, access at inference, backbone, pretraining data, resolution, adaptation, tuning and selection budget as the claim requires. Separate a larger system's practical performance from an equal-resource test of the mechanism. Clearly attribute published scores, local evaluations and reruns. Keep incompatible settings apart even when metric names match.
 
-Each ablation should test a mechanism:
+### How far does the result travel?
 
-```text
-Component or assumption:
-Why it matters:
-Replacement or removal:
-Observation or metric:
-How the competing outcomes change the explanation or next decision:
-```
+Build the coverage matrix from the field's usual suite and the claimed uses, including **different tasks as well as different data sources**. For each required capability, map task, benchmark/version, independent origin or shift, split, metric, competitive rows and remaining gap. For a broad method, cover the canonical task, independent conditions where shortcuts change, and transfer tasks with a defined interface. When a mature suite has multiple relevant tasks, account for the full relevant set. Justify omissions by scope or actual blockers, not convenience. Reuse the same trained model across compatible evaluations.
 
-Useful ablations:
+Check overlap of source examples, near duplicates, training contamination, selection exposure and readout compatibility. Several metrics, slices or releases of one sample pool do not establish independent transfer. A new task requiring a trained head is an adaptation study unless the protocol genuinely permits that head. Lock selection and held-out roles before measuring. Preserve per-task results and denominators. Aggregate only under a fixed, meaningful weighting rule with comparable coverage. Do not hide a reversal in an average or let missing tasks improve a rank.
 
-- Remove a module.
-- Replace a specialized component with a generic alternative.
-- Vary a key hyperparameter.
-- Change data scale, workload, or domain.
-- Test hard or failure cases only when they resolve a claim or project decision and follow an observed issue or plausible mechanism, or satisfy a verified venue requirement.
-- Analyze compute, memory, latency, or cost.
+A narrow claim may need depth on one benchmark. A broad claim still needs its missing tasks when resources run out. Distinguish the intended study from the defensible conclusion today.
+
+### What would rule out the other explanation?
+
+For each important mechanism, describe the strongest rival explanation and a setting where their predictions differ. Specify what stays fixed, the intervention, readout and how each outcome changes the next decision. Prefer reanalysis of compatible predictions, matched replacements, null controls or counterfactual inputs to a long removal list. Capacity, additional labels, tuning, data exposure and compute can all explain a gain. Removal tests necessity under the changed configuration. A test-time corruption can measure sensitivity or distribution shift without identifying the training mechanism.
+
+Merge comparisons with the same predictions, controls and decision. Drop an ablation when every plausible outcome leads to the same conclusion. Retain a joint intervention when an interaction is the claim, e.g. compare both factors on/off and the difference of their effects. A sweep belongs only where the response curve, operating point or instability matters. A proof or natural contrast can answer the question without deleting modules.
+
+For example, when a video representation should distinguish event order, compare equal-capacity ordered and order-invariant aggregation using the same frames. Check matched order-sensitive and order-insensitive queries while ruling out time-stamp leakage. A drop after shuffling test inputs alone cannot distinguish reliance on order from sensitivity to corrupted input.
+
+### When would another seed help?
+
+**No automatic seed sweep.** Record the randomness used. Reuse compatible measurements before retraining. For a fixed deterministic model and evaluator, another identical run adds no training evidence. For a first exploratory comparison, a matched run can guide the next decision within that run's scope.
+
+- Identify what varies. Sampling independent test units (or clusters such as source videos), stochastic decoding, timing noise and training randomness answer different questions. Use paired evaluation when identities match. Repeated evaluation, folds or bootstrapping one model do not measure variation across trained models.
+- Use independent training repeats for an explicit protocol, a stability or expected-performance claim, or when plausible training variability could reverse a consequential decision. Concentrate them on the affected comparison and include the relevant comparator. Use prior comparable variation, a separate pilot or a justified precision target to choose the plan. Pair conditions where warranted, keep pairs independent across trials, and state what was randomized.
+- Freeze the comparison, aggregation, number or valid sequential stopping rule and allowance **before** the confirmatory run. Retain all outcomes, including unfavorable ones. Never run until a win, choose a lucky seed, or repeatedly consult the final test. If the allowance cannot resolve variation, report the observed scope and the remaining uncertainty.
+
+### Where should the next GPU-hour go?
+
+Plan using the [compute schedule](compute-planning.md) when resource choices affect the design. Prioritize uncovered decisions and complementary tasks, reserve final checks, and place independent work in available slots. Spare hardware alone does not create a scientific reason for a run.
 
 ## Benchmark Or Dataset Design
 
@@ -119,9 +114,9 @@ Maintenance plan:
 
 Benchmark papers should be evaluated as benchmarks, not only as methods. Do not score them as weak because they lack a method, and do not invent adoption claims.
 
-## Minimum Convincing Package
+## Check The Claim Coverage
 
-Select the smallest sufficient package for the actual claims and paper type. These are evidence roles, not compulsory experiments:
+Remove redundant work only after accounting for the scope of each claim. Check the following where applicable.
 
 1. A fair comparison against relevant close and strong baselines when the work makes comparative claims.
 2. Mechanism evidence such as an ablation, analysis, or proof when the claim depends on that mechanism.

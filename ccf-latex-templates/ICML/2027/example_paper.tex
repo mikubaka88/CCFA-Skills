@@ -11,7 +11,7 @@
 % hyperref makes hyperlinks in the resulting PDF.
 % If your build breaks (sometimes temporarily if a hyperlink spans a page)
 % please comment out the following usepackage line and replace
-% \usepackage{icml2027} with \usepackage[nohyperref]{icml2027} above.
+% \usepackage{icml2027} with \usepackage[nohyperref]{icml2027} below.
 \usepackage{hyperref}
 
 
@@ -148,9 +148,9 @@ camera-ready copies. Here is a brief summary:
         file, reviewers will very likely miss it.
   \item Page limit: The main body of the paper has to be fitted to 8 pages,
         excluding references and appendices; the space for the latter two is not
-        limited in pages, but the total file size may not exceed 10MB. For the
-        final version of the paper, authors can add one extra page to the main
-        body.
+        limited in pages, but the total file size may not exceed 50MB (20MB for
+        the camera-ready version). For the final version of the paper, authors
+        can add one extra page to the main body.
   \item \textbf{Do not include author information or acknowledgements} in your
         initial submission.
   \item Your paper should be in \textbf{10 point Times font}.
@@ -181,10 +181,8 @@ Furthermore, please make sure that files contain only embedded Type-1 fonts
 File/DocumentProperties/Fonts in Acrobat). Other fonts (like Type-3)
 might come from graphics files imported into the document.
 
-Authors using \textbf{Word} must convert their document to PDF\@. Most
-of the latest versions of Word have the facility to do this
-automatically. Submissions will not be accepted in Word format or any
-format other than PDF\@. Really. We're not joking. Don't send Word.
+There is no support for any typesetting software other than \LaTeX\@.
+Submissions will not be accepted in any format other than PDF\@.
 
 Those who use \textbf{\LaTeX} should avoid including Type-3 fonts.
 Those using \texttt{latex} and \texttt{dvips} may need the following
@@ -223,16 +221,14 @@ author information (names and affiliations) should be given. See
 The footnote, ``Preliminary work. Under review by the International
 Conference on Machine Learning (ICML). Do not distribute.'' must be
 modified to ``\textit{Proceedings of the
-  $\mathit{43}^{rd}$ International Conference on Machine Learning},
-Seoul, South Korea, PMLR 306, 2027.
+  $\mathit{44}^{th}$ International Conference on Machine Learning},
+Rio de Janeiro, Brazil, PMLR XXX, 2027.
 Copyright 2027 by the author(s).''
 
 For those using the \textbf{\LaTeX} style file, this change (and others) is
 handled automatically by simply changing
 $\mathtt{\backslash usepackage\{icml2027\}}$ to
 $$\mathtt{\backslash usepackage[accepted]\{icml2027\}}$$
-Authors using \textbf{Word} must edit the
-footnote on the first page of the document themselves.
 
 Camera-ready copies should have the title of the paper as running head
 on each page except the first one. The running title consists of a
@@ -247,7 +243,6 @@ size restrictions, a shorter form can be supplied by using
 \verb|\icmltitlerunning{...}|
 
 just before $\mathtt{\backslash begin\{document\}}$.
-Authors using \textbf{Word} must edit the header of the document themselves.
 
 \section{Format of the Paper}
 
@@ -596,12 +591,15 @@ page limit. Typically, this will include thanks to reviewers who gave useful
 comments, to colleagues who contributed to the ideas, and to funding agencies
 and corporate sponsors that provided financial support.
 
-\section*{AI Use Statement}
+\section*{AI Disclosure Statement}
 
-Authors are \textbf{required} to include a statement describing how AI tools,
-such as large language models (LLMs), were used in the research and in the
-preparation of the paper. The statement does not count toward the page limit.
-It should be short, typically a few sentences, and must not exceed one page.
+Authors are \textbf{required} to include an AI Disclosure Statement describing
+any substantive use of generative AI tools, such as large language models
+(LLMs), in the research and in the preparation of the paper. Routine editorial
+assistance (spelling, grammar, formatting) does not need to be disclosed. The
+statement should be in an unnumbered section next to the Acknowledgements and
+the Impact Statement, before the References, and does not count toward the
+page limit. It should be short, typically a few sentences.
 Authors remain fully responsible for the entire content of the paper,
 including any text, code, proofs or figures produced with the help of AI
 tools, and LLMs cannot be listed as authors. Disclosing the use of AI tools
@@ -613,15 +611,15 @@ will not by itself count against a submission.
 Authors are \textbf{required} to include a statement of the potential broader
 impact of their work, including its ethical aspects and future societal
 consequences. This statement should be in an unnumbered section at the end of
-the paper (co-located with Acknowledgements -- the two may appear in either
-order, but both must be before References), and does not count toward the paper
-page limit. In many cases, where the ethical impacts and expected societal
+the paper (co-located with Acknowledgements and the AI Disclosure Statement -- they
+may appear in any order, but all must be before References), and does not count
+toward the paper page limit. It is not required for position papers. In many cases, where the ethical impacts and expected societal
 implications are those that are well established when advancing the field of
 Machine Learning, substantial discussion is not required, and a simple
 statement such as the following will suffice:
 
-``This paper presents work whose goal is to advance the field of Machine
-Learning. There are many potential societal consequences of our work, none
+``This paper presents work whose goal is to advance the field of machine
+learning. There are many potential societal consequences of our work, none of
 which we feel must be specifically highlighted here.''
 
 The above statement can be used verbatim in such cases, but we encourage

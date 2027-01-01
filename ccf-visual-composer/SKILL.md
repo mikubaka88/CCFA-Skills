@@ -1,6 +1,6 @@
 ---
 name: ccf-visual-composer
-description: "Render data analyses with Python and create or redraw scientific method, architecture and flow diagrams through a three-stage GPT Image workflow. Use for 数据分析图, quantitative and ablation plots, 绘图美化, 流程图, 架构图, 重绘, 排版 and existing-figure edits. Preserve selected templates, values and topology. Experiment protocols and manuscript prose have separate owners."
+description: "Render scientific plots in Python, style LaTeX tables, produce academic posters and demo videos, and create or redraw conceptual diagrams in three GPT Image stages. Use for 数据分析图, 消融图, 表格美化, 流程图, 架构图, 重绘, 论文海报, poster PDF, demo 视频 and existing visual edits. Preserve selected templates, data and topology. Text-only work belongs to the writer."
 metadata:
   ccf_skill_controls:
     handoff_question_mode: partial
@@ -22,11 +22,16 @@ Reuse one established task directory, default `ccfa-workfiles/<purpose>/<artifac
 
 | User's actual task | Route |
 | --- | --- |
+| Style or typeset a results table, or produce a chart of the same comparisons | Follow [table composition](references/figure-table-layout.md#table-composition). For new grouped tables and matching dot plots use [one measurement grid](references/result-grids.md). Preserve the source, metric direction, missing cells and protocol groups. For an existing table's color edit change only its styling. |
+| Design or export a scientific poster | Follow [poster production](references/poster.md). Use actual figures and typeset text at print size. Check the final one-page PDF. |
+| Assemble or revise a research demo video | Follow [demo production](references/demo-video.md). Ground the sequence in recorded actions or an explicitly identified, data-backed explanation. Decode and inspect the delivered film. |
 | Create or redraw a method, architecture, flow or other conceptual scientific diagram | Complete all three GPT Image stages below. The renderer designs the entire figure; no coordinate skeleton, SVG/PPT shapes, raster tracing or native/vector reconstruction of the diagram. |
 | Render numerical analysis, quantitative/ablation experiments or biological data | Python with supplied data. Reuse a selected template's specification and implementation; preserve its layout, style and supported analytical elements. |
 | Modify, adjust or polish an existing figure | Use its current image/source and a scoped edit. Raster edits use the host image-editing workflow. Existing code/native sources can be maintained locally; this does not authorize reconstructing a raster into vector objects. A requested complete redraw uses the three-stage route. |
 | Combine a method illustration with quantitative results | Keep numerical marks, axes and labels code-rendered and unchanged. Apply the diagram route to the conceptual content; verify numerical fidelity after any image operation. |
 | Put an approved diagram into a document or presentation | Place the final PNG when requested. A raster placed in PPTX/PDF remains a raster; do not rebuild its modules or claim native editability. Existing requested source files and explicit numerical exports retain their formats. |
+
+For a bundle, reuse the same measured data and source assets. Text-only titles, poster copy and scripts return to the writer. Media composition, typesetting, video editing and numerical plotting do not require a generated illustration. Apply the next two diagram sections only to a requested new or redrawn conceptual diagram.
 
 New/redrawn diagrams are raster-first throughout, including repair. If the required image capability is unavailable, retain the useful prompt and explain the missing capability; do not substitute vector construction. Historical numerical SVG exports and local edits to existing SVG/PPTX sources remain distinct from creating a new diagram.
 

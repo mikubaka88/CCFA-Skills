@@ -37,9 +37,14 @@ import time
 import uuid
 
 
-_CAMPAIGN_SPEC = importlib.util.spec_from_file_location("ccfa_campaign_budget", Path(__file__).with_name("campaign_budget.py"))
-CAMPAIGN = importlib.util.module_from_spec(_CAMPAIGN_SPEC)
-_CAMPAIGN_SPEC.loader.exec_module(CAMPAIGN)
+def _helper(name):
+    spec = importlib.util.spec_from_file_location("ccfa_" + name, Path(__file__).with_name(name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+CAMPAIGN = _helper("campaign_budget")
 
 
 class LoopError(Exception):
@@ -163,6 +168,10 @@ def _snapshot(project, names, destination):
     return manifest
 
 
+def _label(value):
+    return isinstance(value, str) and re.fullmatch(r"[\w][\w.+:-]{0,63}", value) is not None
+
+
 def _contract(raw):
     required = {
         "objective", "constraints", "scientific_value", "editable_files",
@@ -250,7 +259,7 @@ def _contract(raw):
         _relative(campaign["record"])
     if "evaluation" in raw:
         evaluation = raw["evaluation"]
-        if (not isinstance(evaluation, dict) or set(evaluation) - {"split_role", "task_set_id", "frozen_candidate", "task_files", "reused_final"}
+        if (not isinstance(evaluation, dict) or set(evaluation) - {"split_role", "task_set_id", "frozen_candidate", "task_files", "reused_final", "transfer"}
                 or evaluation.get("split_role") not in ("development", "selection", "final")
                 or not isinstance(evaluation.get("task_set_id"), str) or not evaluation["task_set_id"].strip()):
             raise LoopError("evaluation requires split_role and a nonempty task_set_id")
@@ -267,6 +276,15 @@ def _contract(raw):
                 or len(tasks) != len(set(tasks)) or set(tasks).intersection(raw["editable_files"])):
             raise LoopError("evaluation.task_files must identify nonempty unique protected task/split files; defaults to data_files")
         reuse = evaluation.get("reused_final")
+        if "transfer" in evaluation:
+            spec = evaluation["transfer"]
+            strategies = spec.get("strategies") if isinstance(spec, dict) else None
+            if ("campaign" not in raw or evaluation["split_role"] != "development" or reuse is not None
+                    or not set(tasks).issubset(raw["data_files"])
+                    or not isinstance(spec, dict) or set(spec) != {"family", "strategies"}
+                    or not _label(spec["family"]) or not isinstance(strategies, list) or not strategies
+                    or not all(_label(s) for s in strategies) or len(set(strategies)) != len(strategies)):
+                raise LoopError("Transfer needs a shared development campaign, a family and distinct strategy labels")
         if reuse is not None:
             if (evaluation["split_role"] == "final" or not isinstance(reuse, dict) or set(reuse) != {"task_set_id", "reason"}
                     or any(not isinstance(v, str) or not v.strip() for v in reuse.values())
@@ -417,7 +435,9 @@ def _settle_shared(workdir, state, contract, attempt, unknown=False):
 
 def _campaign_evaluation(contract, task_identity):
     evaluation = contract.get("evaluation")
-    return None if not evaluation else dict(evaluation, task_content_hash=task_identity["content_hash"])
+    return None if not evaluation else dict(
+        evaluation, task_content_hash=task_identity["content_hash"],
+        task_file_hashes=sorted(item["sha256"] for item in task_identity["files"].values()))
 
 
 def _final_use(contract, state, manifest):
@@ -808,12 +828,17 @@ def _check_recorded_attempt(workdir, state, attempt):
             raise LoopError("Recorded evaluation was marked invalid; inspect or correct its interpretation before reuse")
 
 
-def run(workdir, run_id, hypothesis="", replicate_of=None):
+def run(workdir, run_id, hypothesis="", replicate_of=None, *, strategy=None, profile=None):
+    tags = {k: v for k, v in (("strategy", strategy), ("profile", profile)) if v is not None}
+    if not all(_label(v) for v in tags.values()):
+        raise LoopError("Strategy and profile labels require 1-64 identifier characters")
     with _lock(workdir):
         state = _load(workdir)
         # Repeating a completed or started ID never repeats the subprocess.
         if run_id in state["attempts"]:
             attempt = state["attempts"][run_id]
+            if any(attempt.get(k) != v for k, v in tags.items()):
+                raise LoopError("Cannot relabel a recorded attempt")
             _check_recorded_attempt(workdir, state, attempt)
             return {"replayed": False, "already_recorded": True, "attempt": attempt}
         contract = _checked(workdir, state)
@@ -846,6 +871,8 @@ def run(workdir, run_id, hypothesis="", replicate_of=None):
             if current != source["manifest"]:
                 raise LoopError("Replication must use the source candidate's identical managed bytes")
         baseline = state["best"] is None
+        if tags and (baseline or source or final):
+            raise LoopError("Only proposed candidates can carry strategy or agent profile labels")
         if baseline and current != state["initial"]["manifest"]:
             raise LoopError("Run the initial snapshot as baseline before editing a candidate")
         if not baseline and source is None:
@@ -889,6 +916,7 @@ def run(workdir, run_id, hypothesis="", replicate_of=None):
             argv[0] = state["environment_identity"]["executable"]
         attempt = {
             "id": run_id, "kind": "final" if final else "replication" if source else "baseline" if baseline else "candidate",
+            **tags,
             "candidate_id": candidate_id, "parent": parent_id, "hypothesis": hypothesis,
             "previous_evaluations": previous_evaluations,
             "manifest": manifest, "snapshot": str((destination / "snapshot").relative_to(workdir)).replace("\\", "/"),
@@ -1195,7 +1223,8 @@ def context(workdir, query="", limit=3, fast=False):
     terms = query.casefold().split()
     ranked = []
     for index, attempt in enumerate(state["attempts"].values()):
-        text = " ".join(str(attempt.get(key, "")) for key in ("id", "hypothesis", "reason", "observation")).casefold()
+        text = " ".join(str(attempt.get(key, "")) for key in (
+            "id", "strategy", "profile", "hypothesis", "reason", "observation")).casefold()
         hits = sum(term in text for term in terms)
         if terms and not hits:
             continue
@@ -1203,7 +1232,7 @@ def context(workdir, query="", limit=3, fast=False):
     cards = []
     for _, _, attempt in sorted(ranked, key=lambda item: (item[0], item[1]), reverse=True)[:limit]:
         card = {key: attempt.get(key) for key in (
-            "id", "kind", "candidate_id", "parent", "replicate_of", "measurement_parent", "evaluation",
+            "id", "kind", "candidate_id", "parent", "replicate_of", "measurement_parent", "evaluation", "strategy", "profile",
             "hypothesis", "outcome", "decision", "metric", "measurements",
             "elapsed_seconds", "reason", "observation", "invalidated_by", "observation_event_seq",
             "snapshot", "stdout", "stderr", "metrics")}
@@ -1289,7 +1318,10 @@ def _summary(workdir, state, contract):
         result["finalized"] = state.get("finalized")
     binding = _campaign(Path(state["project"]), contract)
     if binding:
-        result["campaign_budget"] = _campaign_call("status", binding)
+        result["campaign_budget"] = shared = _campaign_call("status", binding)
+        if not pending and not state.get("finalized") and (shared["attempts_remaining"] <= 0
+                                                          or shared["execution_seconds_remaining"] <= 0):
+            result["next_action"] = "stop: shared campaign budget exhausted"
     return result
 
 
@@ -1318,6 +1350,204 @@ def _status_from_state(workdir, state, fast=False):
     return result
 
 
+def _observation_issues(workdir, state, contract):
+    """Check the measurements and host evidence used for this view, without saving receipts."""
+    issues = {}
+    for item in state["attempts"].values():
+        if item.get("outcome") != "ok":
+            continue
+        try:
+            if _invalid_observation(item):
+                raise LoopError("observation invalidated")
+            path = _file(workdir, item["metrics"])
+            if path != _attempt_dir(workdir, item["id"]) / "metrics.json":
+                raise LoopError("unexpected measurement location")
+            actual, digest = _read_measurements(path, contract)
+            if (digest != item.get("metrics_sha256") or actual != item["measurements"]
+                    or actual[contract["metric"]["name"]] != item["metric"]
+                    or _guard_failures(actual, contract) != item.get("guard_failures", [])):
+                raise LoopError("measurement or guard result changed")
+            for relative, expected in item.get("observation", {}).get("evidence", {}).items():
+                info = _file_info(_file(workdir, relative))
+                if not info or info["sha256"] != expected:
+                    raise LoopError("observation evidence changed")
+        except (LoopError, OSError, ValueError) as exc:
+            issues[item["id"]] = str(exc)[:160]
+    return issues
+
+
+def _protocol(state, contract):
+    """Match the comparison exactly, except for the task files themselves."""
+    group = contract["evaluation"]["transfer"]
+    names = contract["evaluation"].get("task_files", contract["data_files"])
+    slots = {name: i for i, name in enumerate(names)}
+    def slot(name):
+        return {"task_file": slots[name]} if name in slots else name
+    spec = {k: contract.get(k) for k in (
+        "objective", "constraints", "metric", "metric_guards", "tie_breaker", "budgets",
+        "evaluator_files", "dependency_preflight", "environment")}
+    return _hash(dict(spec, family=group["family"], choices=sorted(group["strategies"]),
+                      initial=state["initial"]["manifest"], environment_id=state.get("environment_identity"),
+                      command=[slot(part) for part in contract["command"]],
+                      data=[slot(name) for name in contract["data_files"]],
+                      files={k: v for k, v in state["locked_files"].items() if k not in slots}))
+
+
+def _source_vote(helper, project, relative, source, task_id, task_hash, protocol, profile):
+    """Return a single retained winner from a fully matched development comparison."""
+    at = project / _relative(relative)
+    for name in ("contract.json", "events.jsonl"):
+        _file(project, relative + "/" + name)
+    events = at / "events.jsonl"
+    size = events.stat().st_size
+    previous = _load(at)
+    contract = _contract(_json(at / "contract.json"))
+    evaluation = contract.get("evaluation", {})
+    if (Path(previous["project"]) != project or contract.get("campaign") != source
+            or evaluation.get("split_role") != "development" or not evaluation.get("transfer")
+            or evaluation["task_set_id"] != task_id
+            or _task_identity(contract, previous["locked_files"]) != previous["task_set_identity"]
+            or previous["task_set_identity"]["content_hash"] != task_hash
+            or _hash(contract) != previous["contract_hash"]):
+        raise LoopError("mismatched source")
+    if _protocol(previous, contract) != protocol:
+        return "protocol_changed", None
+    if previous["pending"] or previous.get("duration_unknown"):
+        return "unfinished", None
+    runs = list(previous["attempts"].values())
+    candidates = [a for a in runs if a["kind"] == "candidate" and a["outcome"] == "ok"]
+    if not candidates:
+        return "incomplete", None
+    if any(a.get("profile") != profile for a in candidates):
+        return "different_or_unknown_profile", None
+    names = [a.get("strategy") for a in candidates]
+    if (len(names) != len(set(names)) or set(names) != set(evaluation["transfer"]["strategies"])
+            or any(a.get("previous_evaluations") for a in candidates)):
+        return "incomplete_or_repeated", None
+    _integrity(at, previous)
+    if _observation_issues(at, previous, contract) or events.stat().st_size != size:
+        raise LoopError("stale source")
+    baseline = next(a for a in runs if a["kind"] == "baseline" and a["status"] == "kept")
+    winner = helper.winner(contract, baseline, candidates, previous["best"])
+    return "matched", {"winner": winner, "workdir": relative, "run": previous["best"],
+                       "event_seq": previous["seq"]}
+
+
+def _campaign_sources(project, contract, history):
+    """Look up registered records only. Do not crawl other projects or directories."""
+    current = contract["campaign"]
+    records = {}
+    for relative in dict.fromkeys([current["record"], *history]):
+        path = _file(project, relative)
+        if relative == current["record"]:
+            label = current["id"]
+        else:
+            record = _json(path)
+            if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+                raise LoopError("History must be a project-relative shared campaign record")
+            label = record["id"]
+        records[relative] = _campaign_call("_load", (path, label, project))
+    return records
+
+
+def _transfer(helper, state, contract, profile, history):
+    project = Path(state["project"])
+    records = _campaign_sources(project, contract, history)
+    family = contract["evaluation"]["transfer"]["family"]
+    # Never train on a final/relabelled set or select on the task being advised.
+    target = state["task_set_identity"]
+    if target != _task_identity(contract, state["locked_files"]):
+        raise LoopError("Target split identity changed")
+    protected, protected_files, sources = set(), set(), []
+    for path, record in records.items():
+        latest = {}
+        protected.update(record["final_uses"])
+        for reservation in record["reservations"].values():
+            name, stamp = reservation.get("workdir"), reservation.get("created_at")
+            if isinstance(name, str) and isinstance(stamp, str):
+                latest[name] = max(latest.get(name, ""), stamp)
+        for task_id, task in record["task_sets"].items():
+            hashes = task.get("file_hashes", [])
+            if hashes and _hash(sorted(hashes)) != task["content_hash"]:
+                return {"preferred": None, "reason": "inconsistent_split_record"}
+            if (task["role"] != "development" or task.get("used_for_selection") or task.get("reused_final")
+                    or task["content_hash"] in record["final_uses"]):
+                if not hashes:
+                    return {"preferred": None, "reason": "unknown_split_overlap"}
+                protected.add(task["content_hash"])
+                protected_files.update(hashes)
+            elif hashes and task.get("transfer_family") == family:
+                for name in task["workdirs"]:
+                    if name in latest:
+                        sources.append((latest[name], name, path, task_id, task))
+    files = {f["sha256"] for f in target["files"].values()}
+    if target["content_hash"] in protected or files.intersection(protected_files):
+        return {"preferred": None, "reason": "protected_target"}
+    blocked = protected | {target["content_hash"]}
+    files.update(protected_files)
+    protocol, matches, skipped = _protocol(state, contract), [], {}
+    inspected = 0
+    for _, relative, path, task_id, task in sorted(sources, key=lambda x: x[:4], reverse=True):
+        identity = task["content_hash"]
+        if identity in blocked or files.intersection(task.get("file_hashes", [])):
+            continue
+        if inspected >= helper.MAX_SOURCES or len(matches) >= helper.WINDOW:
+            break
+        inspected += 1
+        source = {"record": path, "id": records[path]["id"]}
+        try:
+            reason, vote = _source_vote(helper, project, relative, source, task_id, identity, protocol, profile)
+        except (LoopError, OSError, ValueError, KeyError, TypeError, StopIteration):
+            reason, vote = "unverified", None
+        if vote is None:
+            skipped[reason] = skipped.get(reason, 0) + 1
+            continue
+        blocked.add(identity)
+        files.update(task.get("file_hashes", []))
+        matches.append(vote)
+    prior = helper.recent_winner([m["winner"] for m in reversed(matches)])
+    prior.update(family=family, inspected=inspected, skipped=skipped,
+                 evidence=matches, scope="trial order only")
+    already = {a.get("strategy") for a in state["attempts"].values() if a.get("outcome") == "ok"}
+    if skipped.get("unverified") or prior["preferred"] in already:
+        if prior["preferred"]:
+            prior["withheld"] = "source_needs_review" if skipped.get("unverified") else "already_measured"
+        prior["preferred"] = None
+    return prior
+
+
+def advise(workdir, *, profile=None, compare=None, history=(), fresh=False, curve=False):
+    """A read-only view. Only declared development comparisons may exchange trial order."""
+    if profile is not None and not _label(profile):
+        raise LoopError("Expected a known agent profile label")
+    if compare is not None and (not _label(compare) or fresh):
+        raise LoopError("Compare a proposed strategy label separately from a fresh start")
+    helper = _helper("research_advisor")
+    state = _load(workdir)
+    contract = _contract(_json(workdir / "contract.json"))
+    status = _status_from_state(workdir, state)
+    evaluation = contract.get("evaluation", {})
+    if history and (not profile or not evaluation.get("transfer") or not compare):
+        raise LoopError("Explicit history requires --compare and a profiled development transfer")
+    issues = {}
+    if not state["pending"] and status["integrity"] == "ok" and evaluation.get("split_role") != "final":
+        issues = _observation_issues(workdir, state, contract)
+    fingerprints = {k: _hash(a["manifest"]) for k, a in state["attempts"].items()}
+    result = helper.plan(state, contract, status, issues, fingerprints,
+                         profile=profile, fresh=fresh, curve=curve)
+    if compare and result["action"] in ("propose", "recheck_fit"):
+        result["proposal"] = compare
+        if not evaluation.get("transfer"):
+            result["transfer"] = {"preferred": None, "reason": "local_only"}
+        elif not profile:
+            result["transfer"] = {"preferred": None, "reason": "unknown_profile"}
+        elif compare not in evaluation["transfer"]["strategies"]:
+            result["transfer"] = {"preferred": None, "reason": "new_mechanism"}
+        else:
+            result["transfer"] = _transfer(helper, state, contract, profile, history)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
@@ -1339,6 +1569,13 @@ def main(argv=None):
     context_parser.add_argument("--query", default="")
     context_parser.add_argument("--limit", type=int, default=3)
     context_parser.add_argument("--fast", action="store_true", help="Retrieve records without rechecking files or evidence")
+    advisor = commands.add_parser("next", help="Read a compact research decision without writing or running experiments")
+    advisor.add_argument("--workdir", type=Path, required=True)
+    advisor.add_argument("--profile", help="Known agent snapshot and tool/prompt configuration label")
+    advisor.add_argument("--compare", help="After forming an independent proposal, compare its label with matched earlier tasks")
+    advisor.add_argument("--history", action="append", default=[], help="Explicit earlier project-relative campaign record")
+    advisor.add_argument("--fresh", action="store_true", help="Set aside prior strategy preferences and reframe from the incumbent")
+    advisor.add_argument("--curve", action="store_true", help="Include observed checkpoints of cost and retained quality")
     note_parser = commands.add_parser("note", help="Record an evidence-linked interpretation without changing a measurement")
     note_parser.add_argument("--workdir", type=Path, required=True)
     note_parser.add_argument("--id", required=True)
@@ -1351,6 +1588,8 @@ def main(argv=None):
     run_parser.add_argument("--workdir", type=Path, required=True)
     run_parser.add_argument("--id", required=True)
     run_parser.add_argument("--hypothesis", default="")
+    run_parser.add_argument("--strategy", help="Stable mechanism or complete strategy label, set before the candidate runs")
+    run_parser.add_argument("--profile", help="Known agent snapshot and tool/prompt configuration label")
     replicate_parser = commands.add_parser("replicate", help="Re-measure identical candidate bytes without promotion")
     replicate_parser.add_argument("--workdir", type=Path, required=True)
     replicate_parser.add_argument("--id", required=True)
@@ -1388,10 +1627,12 @@ def main(argv=None):
                 result = status(workdir, fast=args.fast)
             elif args.operation == "context":
                 result = context(workdir, args.query, args.limit, fast=args.fast)
+            elif args.operation == "next":
+                result = advise(workdir, profile=args.profile, history=args.history, fresh=args.fresh, curve=args.curve)
             elif args.operation == "note":
                 result = note(workdir, args.id, args.category, args.finding, args.next_action, args.evidence, args.corrects)
             elif args.operation == "run":
-                result = run(workdir, args.id, args.hypothesis)
+                result = run(workdir, args.id, args.hypothesis, strategy=args.strategy, profile=args.profile)
             elif args.operation == "replicate":
                 result = replicate(workdir, args.id, args.source_id, args.reason)
             elif args.operation == "decide":

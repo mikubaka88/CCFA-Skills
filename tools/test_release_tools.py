@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 import stat
 import subprocess
@@ -15,6 +16,7 @@ from unittest.mock import patch
 import zipfile
 
 import build_release as builder
+import export_codex_marketplace as marketplace
 import install_release as installer
 import release_support as support
 
@@ -23,8 +25,36 @@ SKILLS = sorted(p.name for p in ROOT.glob("ccf-*") if (p / "SKILL.md").is_file()
 BUILD = ROOT / "ccfa-workfiles/skill-maintenance/release-012/build"
 
 
+class LocalMarketplaceTests(unittest.TestCase):
+    def test_windows_export_uses_verified_interpreter_name_without_paths(self):
+        original = (ROOT / ".codex-plugin" / "plugin.json").read_bytes()
+        with patch.object(marketplace.sys, "platform", "win32"), patch.object(
+                marketplace.shutil, "which", return_value=sys.executable):
+            generated = marketplace.local_manifest(original)
+            manifest = json.loads(original)
+            manifest["mcpServers"]["ccfa-research"]["command"] = "python"
+            self.assertEqual(json.loads(generated), manifest)
+            self.assertEqual(marketplace.local_manifest(generated), generated)
+            self.assertEqual(marketplace.local_manifest(b'{}'), b'{}')
+
+    def test_other_hosts_and_unmatched_interpreters_preserve_portable_bytes(self):
+        original = (ROOT / ".codex-plugin" / "plugin.json").read_bytes()
+        for platform, path in (("linux", sys.executable), ("win32", None), ("win32", "other/python.exe")):
+            with self.subTest(platform=platform, path=path), patch.object(
+                    marketplace.sys, "platform", platform), patch.object(marketplace.shutil, "which", return_value=path):
+                self.assertEqual(marketplace.local_manifest(original), original)
+
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
+        # git -C alone still inherits the caller's alternate index and object
+        # store. Keep fixture commits entirely inside the temporary repository.
+        git_env = patch.dict(os.environ)
+        git_env.start()
+        self.addCleanup(git_env.stop)
+        for key in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+                    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+            os.environ.pop(key, None)
         BUILD.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(prefix="release-test-", dir=BUILD)
         self.directory = Path(self.temp.name).resolve()
@@ -140,6 +170,22 @@ class ReleaseTests(unittest.TestCase):
         for name in ("exemplar-style-analysis.md", "exemplars/index.md", "custom-format/default-user-format.md"):
             self.assertTrue((self.target/"ccf-paper-writer/references"/name).is_file(), name)
         self.assertFalse((self.target/"ccf-paper-writer/SKILL.md").exists())
+
+    def test_research_companions_follow_their_consumer_without_another_entry(self):
+        _, old = support.load_release(self.source)
+        for consumers, paths in support.COMPANIONS:
+            # Archived packages predate the optional bundle.
+            for consumer in consumers:
+                support.select_files(old, [consumer])
+                current = dict(old, files=[*old["files"], *({"path": name} for name in paths)])
+                skills, selected = support.select_files(current, [consumer])
+                self.assertEqual(set(skills), support.REQUIRED | {consumer})
+                self.assertTrue(set(paths).issubset(e["path"] for e in selected))
+                self.assertEqual({e["path"].split("/")[0] for e in selected
+                                  if e["path"].endswith("/SKILL.md")}, set(skills))
+                current["files"].pop()
+                with self.assertRaisesRegex(ValueError, "required sibling"):
+                    support.select_files(current, [consumer])
 
     def test_default_build_excludes_untracked_files_and_records_source_identity(self):
         self.put("private-notes.md", "Untracked fixture, never a public release input")

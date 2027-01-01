@@ -49,6 +49,27 @@ Do not schedule periodic self-evaluations or use universal context-length thresh
 5. Match returned contributor work to the current goal revision, source version, and edit ownership. Reuse still-valid parts of a delayed result; discard or refresh affected parts instead of applying stale edits. Serialize shared-file changes through the owner.
 6. Continue from the first unresolved prerequisite or next action. Check the repaired dependency once at the relevant level. Finish when the requested artifact and applicable checks are complete.
 
+## Which Work Can Proceed
+
+Usually follow the dependencies in context. For a correction with many consumers, the optional `python <common>/scripts/continuity.py organize -` reads one UTF-8 object on stdin. A JSON file path also works. It reads the supplied map only and makes no edits.
+
+```json
+{
+  "needs": {
+    "split": [], "metric": ["split"], "method": [], "diagram": ["method"],
+    "table": ["metric"], "claim": ["metric", "method"],
+    "poster": ["table", "claim"], "sources": []
+  },
+  "verified": ["split", "metric", "method", "diagram", "table", "claim", "poster"],
+  "changed": ["split"],
+  "writes": {"table": ["paper"], "claim": ["paper"]}
+}
+```
+
+The split and the source check are `ready`. The method and diagram stay in `reuse`. Everything downstream of the old split needs review. For the next pass, carry forward **only** `reuse` plus results actually rechecked, clear resolved changes and keep unresolved ones. After checking the split and metric, the table and claim can be prepared together. Their shared paper needs a single editor. `handoffs` shows direct inputs and consumers of ready work. These are context cues, never automatic assignments.
+
+Use `blocked` for unavailable work, `targets` for a requested subset and its prerequisites. A filtered view cannot update unrelated state. Use consistent resource names in `writes`. The check cannot infer aliases, missing dependencies or actual file contents. If `cycle` is nonempty, resolve the circular assumption or put the coupled reasoning back with one owner. Continue other ready work.
+
 ## Domain Anchors
 
 Preserve only the invariants that affect the current deliverable:

@@ -4,23 +4,28 @@
 
 <div align="center">
 
-<h1>CCFA-Skills</h1>
+<h1><img src="assets/ccfa-new-year-2027.jpg" width="100%" alt="CCFA-Skills · 2027 · 讓複雜的研究變簡單"></h1>
 
-**A skill family for shaping the research storyline of CCF-A papers.**
+**新年快樂！** 願你寫出一直想讀的那篇論文。
+
+18 項開源研究技能，從第一個想法到論文投稿。
+
+**[快速開始](#快速開始)** · **[最新更新](#latest-updates)** · **[看範例](#research-media)** · **[下載 v0.27.0](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-**[最新更新 · v0.13.0](#latest-updates)**
-
-<img src="assets/ccfaskills.png" alt="CCFA-Skills logo" width="560">
-
----
+<details>
+<summary>關於科學與表達的兩句話</summary>
 
 *“The structure of the prose becomes the structure of the scientific argument.”*<br>
 George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
 
 *“The very process of science is centered around communication.”*<br>
 Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
+
+[專案標誌](assets/ccfaskills.png)
+
+</details>
 
 </div>
 
@@ -57,7 +62,7 @@ Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.or
 
 [Codex 安裝](docs/getting-started/CODEX.md) · [Claude Code 安裝](docs/getting-started/CLAUDE_CODE.md) · [Cursor 安裝](docs/getting-started/CURSOR.md) · [Gemini CLI 安裝](docs/getting-started/GEMINI_CLI.md) · [其他 Agent](docs/getting-started/OTHER_AGENTS.md) · [自動更新](docs/getting-started/AUTO_UPDATE.md)
 
-建議從 [0.13.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.13.0) 下載輕量安裝包並解壓縮。它包含技能、原文文字、繪圖素材庫與相鄰範本，完整論文 PDF 以可選離線包另行提供。進入解壓目錄後，依[安裝矩陣](docs/INSTALLATION_MATRIX.zh-TW.md)使用本機安裝器預覽並安裝；個人偏好保留，既有個人修改會先被識別；更新也會清理所選範圍內未改動的受管退役檔案。
+建議從 [0.27.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0) 下載輕量安裝包並解壓縮。它包含技能、原文文字、繪圖素材庫與相鄰範本，完整論文 PDF 以可選離線包另行提供。進入解壓目錄後，依[安裝矩陣](docs/INSTALLATION_MATRIX.zh-TW.md)使用本機安裝器預覽並安裝；個人偏好保留，既有個人修改會先被識別；更新也會清理所選範圍內未改動的受管退役檔案。
 
 也可以從完整 GitHub 倉庫一行安裝；這條路徑仍會取得倉庫中的完整論文資源：
 
@@ -116,14 +121,14 @@ npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes -
 | 選題發展 | `ccf-idea-optimizer` | 把模糊方向發展成問題、洞察、方法與證據路徑 |
 | 文獻檢索 | `ccf-literature-searcher` | 尋找相關工作、資料集、benchmark 與公開 baseline |
 | 前沿追蹤 | `ccf-literature-monitor` | 關注新論文、相近工作與研究方向的最新變化 |
-| 實驗設計 | `ccf-experiment-designer` | 設計主實驗、消融、穩健性分析與結果表結構 |
+| 實驗設計 | `ccf-experiment-designer` | 選擇近期與經典對照，設計任務和消融，規劃算力 |
 | 科研工程 | `ccf-research-engineer` | 選擇程式庫、實作機制、重現結果並診斷訓練 |
 | 完整性核驗 | `ccf-integrity-auditor` | 核對 claim、數值、術語、圖表和引用 |
 | 論文評審 | `ccf-paper-reviewer` | 給出獨立科學評審、版本比較與錄用準備度判斷 |
 | 論文寫作 | `ccf-paper-writer` | 起草、改寫、潤飾與壓縮論文內容 |
 | 學術表達 | `ccf-humanization` | 去除防禦性和機械感，保留自然嚴謹的學術表達 |
 | 審稿回覆 | `ccf-rebuttal-writer` | 組織 rebuttal、response letter 與修訂記錄 |
-| 科研繪圖 | `ccf-visual-composer` | 重用數值圖範本、三階段生成方法圖、修改已有圖 |
+| 科研繪圖 | `ccf-visual-composer` | 製作資料圖、表格、方法圖、學術海報與示範影片 |
 | 投稿檢查 | `ccf-submission-checker` | 檢查模板、頁數、匿名、PDF 與補充材料 |
 | 範文學習 | `ccf-paper-to-exemplar` | 從使用者提供的論文中提煉可重用的寫作方法 |
 | 家族維護 | `ccf-skill-forger` | 改進 skills，消除衝突，完成發布前檢查 |
@@ -167,7 +172,7 @@ python ccf-common/scripts/preferences.py serve
 
 選擇模式會替換十一項設定的草稿，保留語言與主題；點選**儲存偏好**後才生效。選擇「繼承」會移除這一項的覆寫：專案設定跟隨個人偏好，個人設定跟隨內建預設值。「深入」保留原有的維護規則按需迭代；八種模式都將科研策略迭代保持關閉，需要時再單獨開啟。模式不替你授權訓練、預算或材料上傳，實際投入取決於任務、材料與工具。
 
-三項常規設定讓投入更有針對性：**優質寫作原文檢索**預設開啟，實質起草或表達重寫時沿用匹配原文，同時尋找其他寫得好的文章。按實際段落品質選用，不為多篇而湊數；同一寫作問題已有適用的檢索結果就沿用，小改不重搜。也可切到「按需」，只在範例不足時搜尋；**完整研究分支協作**預設關閉，適合比較不同機制；**科研策略迭代**預設關閉，比較搜尋與上下文策略時再單獨開啟並安排預算。舊設定無需重建，新項繼承預設值。
+三項常規設定讓投入更有針對性：**優質寫作原文檢索**預設開啟，實質起草或表達重寫時沿用匹配原文，同時尋找其他寫得好的文章。按實際段落品質選用，不為多篇而湊數；同一寫作問題已有適用的檢索結果就沿用，小改不重搜。也可切到「按需」，只在範例不足時搜尋；**完整研究分支協作**預設關閉，適合比較不同機制；**科研策略迭代**預設關閉，比較分工、搜尋或上下文策略時再單獨開啟並安排預算。舊設定無需重建，新項繼承預設值。
 
 **謹慎開啟：結果待填成稿。** 紅色選項只提供「繼承／關閉／開啟」，沒有按需模式；八種預設均關閉它。開啟後允許標記清楚的條件式分析與待填結果，可能出現些許幻覺。成稿後自動做一輪全文一致性檢查，增加閱讀與修訂的 token 和時間，不會啟動實驗。起草用法見[結果待填的初稿](#結果待填的初稿)。
 
@@ -210,13 +215,27 @@ python ccf-common/scripts/preferences.py serve --project "path/to/paper"
 
 > 在既有專案中實作這個機制，保留訓練與評估介面。先檢查可重用程式和基線，再定位需要修改的模組；不要用簡化模型取代目標方法。訓練慢時先測瓶頸。
 
+<a id="research-comparisons"></a>
+
+### 把算力用在能區分兩種解釋的實驗上
+
+長影片放得更多，模型找人物更準，卻更容易答錯事件順序。是關鍵畫面沒找齊，還是讀到了兩張畫面卻丟了順序？先看已有的檢索紀錄。若兩張都在，就讓保留順序和忽略順序的方法讀取相同畫面，再比較它們對時序問題和一般辨識問題的影響。這次消融的結果會決定下一步該改檢索器，還是改讀取畫面的方法。
+
+[設計實驗](ccf-experiment-designer/references/evidence-design.md#comparisons-that-can-change-the-answer)時，先核對過去 24 個月的代表性模型、經典參照和相同預算下的強勁對手，再把每項能力對應到任務、獨立資料來源和評測指標。同一批樣本換三個指標仍然只涵蓋一批樣本。固定權重下的預測能回答問題，就重用它們。要判斷訓練是否穩定，或隨機性足以左右結論時，再為關鍵對照安排獨立重複。
+
+> 我有 4 張 24 GB 顯示卡，今晚能用 8 小時。幫我選對照和任務，說明哪組實驗能共用特徵，哪些必須獨立訓練，排一份時間表。只做規劃。
+
+[離線排程範例](ccf-experiment-designer/references/compute-planning.md)中，六項工作的預估時間合計 700 分鐘。讓互不依賴的訓練與評測同時進行，最後為聯合測試預留三張卡，預計在第 280 分鐘完成，共用 870 GPU 分鐘。這些數字來自範例輸入。實際執行仍要看資料讀取、記憶體與吞吐量，排程程式本身不提交作業。
+
 ### 自主科研與實驗迭代
 
 科研循環從基線開始，圍繞具體假設修改研究程式，讀取真實結果後決定保留、放棄、修復或探索另一種機制。研究目標與比較條件保持清楚，路線可以隨證據改變。指標提升要回到原問題判斷價值，執行故障與有效負結果分開記錄；排除錯誤解釋的實驗同樣能推進研究。
 
 輕量執行腳本管理次數、執行時間、受保護檔案、原始紀錄和受控還原；宿主 agent 提出假設、修改候選，再透過指定命令執行訓練。恢復時先核對已有紀錄與基線原始結果，同一實驗 ID 不會被悄悄重跑。停止尚未確認時保留現場，避免背景程序持續寫入時還原檔案。
 
-目前最佳方案與值得探索的方向分別記錄。需要時可複測既有候選，多條研究分支共用任務預算，最終確認結果單獨保留。比較前約定品質下限，品質相當時再選成本較低的方案。啟用科研策略迭代後，宿主還可比較搜尋、上下文或工具調度策略，分開使用開發、選擇與保留測試；一次任務的經驗經跨任務檢驗後，才適合沉澱為通用規則。
+**換了更強的模型，之前的工作還算數嗎？** 交給它原問題、限制、實測結果和最難解釋的反例。讓它先想一遍，再看上次的做法。同類任務的經驗能提示哪一步值得先試。換模型時，舊偏好留在舊紀錄裡，已核對的結果仍能接著用。[查看接續研究的例子](ccf-pipeline-orchestrator/references/research-learning.md)
+
+日常協作與接續研究預設可用。要比較分工、搜尋或上下文的安排，可以啟用科研策略迭代，在相同預算下比較。開發、選擇與最後檢驗分開，最後結果只供報告。額外實驗需要授權與預算，多條分支共用同一筆額度。品質相當時優先考慮成本較低的方案。
 
 > 請圍繞檢索停止條件自主迭代。沿用專案的評價腳本和資料劃分，最多執行 6 次（含基線與失敗），每次不超過 60 秒，累計實驗執行不超過 240 秒。不使用付費服務。先檢查已有結果，再選擇能區分機制的實驗；保留原始紀錄，最後交付最佳候選及尚未解決的問題。
 
@@ -323,6 +342,20 @@ python ccf-paper-to-exemplar/scripts/personal_library.py set-default --project .
 - 普通英語使用自然大小寫；Qwen3-VL、WAFT、SAM3、DTV、DTG、MLLM、3D 與 4D 保持規範縮寫。
 
 </details>
+
+<a id="research-media"></a>
+
+### 同一組結果，怎樣做成表格、海報和影片
+
+車輪順時針轉過 240°，和逆時針轉過 120°，最後停在同一個位置。只看兩張畫面，你會往哪邊猜？我們寫了一個[小型模擬實驗](ccf-visual-composer/resources/presentation/motion_study.py)，讓讀者在不同媒介裡看到同一個問題。
+
+[三種論文表格](assets/visual-showcase/rotation-tables.png)保留每個速度區間的數字。取樣間隔減半與減至四分之一時，平均得分同為 91.7%，慢速段卻從 83.3% 降到 68.7%。海報把曲線和原因放在一起。[24 秒無聲影片](assets/visual-showcase/rotation-demo.mp4)讓車輪真正轉起來，再加一張畫面，看方向怎樣變得容易判斷。
+
+![模擬實驗的橫版海報](assets/visual-showcase/rotation-poster.png)
+
+> 這組結果已經核對。給我一張分組對照表、一份橫版 A0 海報和一段無聲示範影片。保留並列值，缺測項留空，圖中能看出的結論就別再寫成長段。
+
+[表格與點圖](ccf-visual-composer/references/result-grids.md)共用一份結果。[海報](ccf-visual-composer/references/poster.md)保留能修改的原始檔並檢查列印後的 PDF。[影片](ccf-visual-composer/references/demo-video.md)能用螢幕錄影、已有片段或隨資料變化的畫面。只改標題或寫講稿時，直接交付文字。
 
 ### PPT/Poster
 
@@ -443,7 +476,11 @@ python ccf-visual-composer/resources/python/ccfa_analysis_templates.py --demo al
 
 ### 多智能體圍繞完整問題分工
 
-審視不同機制時，助手可以先獨立思考，再交換相關證據；核對稿件時，可分別查引用、數值與結論，再由同一位負責人接回論證。問題、洞察和方法等緊密相依的決定由同一位作者貫穿，其他助手接手能獨立完成、且結果有明確用途的工作。推理檔位提高不要求把任務拆得更碎。
+把兩幀之間的間隔從 0.5T 縮到 0.25T，判斷轉向的得分都是 91.67%。若只交接總分，很容易以為間隔無關緊要。分開看才發現，間隔太短，慢轉還沒跨出一格。間隔太長，快轉又接近半圈，方向很難判斷。
+
+採樣程式和分組結果可以分頭核對，兩個現象交給同一位負責人一起解釋。從兩端誤差推得的間隔約為 0.425T，在 12 個角度區間的合成案例中得到 95.05%。慢轉卻仍有損失，任務若重視慢轉就得重新選。[複跑這個案例](evaluation/behavioral/README.md#research-organization)
+
+若資料切分有誤，先[沿著相依關係檢查](ccf-common/references/continuity.md#which-work-can-proceed)受影響的表格、結論、海報和影片片段。方法圖若沒受影響就能沿用。當多人反覆討論同一前提，由負責人找出能區分不同解釋的觀察。
 
 局部缺口交回原助手補齊，已經拆散的工作重新歸攏，共用檔案由明確負責人依序整合。採用其他助手的發現前核對來源和版本，避免拼接各自成立、合起來卻矛盾的結論。詳見[任務模式](ccf-common/references/task-modes.md)及[交接規則](ccf-common/references/handoff-modes.md)。
 
@@ -477,11 +514,13 @@ CCFA-Skills/
 
 ## 最新更新
 
-目前版本 **0.13.0**。完整用法已合併到對應章節，更新歷史見 [CHANGELOG](CHANGELOG.md#v0130)。
+**2027 年 1 月 1 日 · v0.27.0**　[完整更新紀錄](CHANGELOG.md#v0270) · [安裝 Codex 外掛](docs/getting-started/CODEX.md)
 
 | 日期 | 變更摘要 | 使用入口 |
 | --- | --- | --- |
-| 2026-12-13 | 主分支更新：依用途規劃實驗產物，銜接保存與收尾；idea 表達保留理論深度並減少內部標籤 | [實驗檔案管理](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) · [idea 表達](ccf-idea-optimizer/SKILL.md#output-contract) |
+| 2026-12-31 | 更換模型後繼續研究，修正資料時找出需要同步更新的圖表和結論 | [協作實測](#多智能體圍繞完整問題分工) · [繼續研究](ccf-pipeline-orchestrator/references/research-learning.md) |
+| 2026-12-31 | 改善對照實驗和算力排程，用同一組結果製作分組表格、學術海報和示範影片 | [實驗設計](#research-comparisons) · [查看成品](#research-media) |
+| 2026-12-13 | 依用途規劃實驗檔案，保留重現實驗所需的紀錄，用清楚的語言解釋研究構想 | [實驗檔案管理](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) · [idea 表達](ccf-idea-optimizer/SKILL.md#output-contract) |
 | 2026-11-28 | 六類獨立合成資料示例，規格與成圖同步維護 | [資料分析圖](#資料分析圖) |
 | 2026-11-27 | 更新資料分析成圖，合併重複文件並整理閱讀路徑 | 本頁目錄 |
 | 2026-11-26 | 精簡技能前置，串接範例提煉、外部個人庫與預設選擇 | [寫作範例](#讓寫作範例真正用起來) |

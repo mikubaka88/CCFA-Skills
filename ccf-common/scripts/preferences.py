@@ -383,10 +383,31 @@ class ConfigHandler(BaseHTTPRequestHandler):
 
     def _handle(self, action):
         try:
-            action()
-        except PreferenceError as exc:
-            self._json(exc.status, {"error": str(exc), "code": exc.code})
-        except (BrokenPipeError, ConnectionResetError):
+            try:
+                action()
+            except PreferenceError as exc:
+                self._json(exc.status, {"error": str(exc), "code": exc.code})
+                if self.command == "POST" and exc.status in (413, 415):
+                    self._finish_rejected_upload()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
+
+    def _finish_rejected_upload(self):
+        # On Windows, closing with a pending upload can reset the connection
+        # before the client receives the error. Send it first, then discard only
+        # a bounded tail. Never decode or store the rejected payload.
+        self.close_connection = True
+        self.wfile.flush()
+        deadline = time.monotonic() + 0.1
+        remaining = 2 * MAX_BYTES
+        try:
+            while remaining and (wait := deadline - time.monotonic()) > 0:
+                self.connection.settimeout(wait)
+                chunk = self.rfile.read1(min(remaining, 16384))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+        except OSError:
             pass
 
     def do_GET(self):

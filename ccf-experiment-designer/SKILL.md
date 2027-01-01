@@ -1,6 +1,6 @@
 ---
 name: ccf-experiment-designer
-description: "Design and interpret CCF experiments: datasets, baselines, metrics, ablations, run requirements, observed feedback, and result-table contents. Use for 设计实验, 消融, benchmark planning, 实验结果分析, and research evidence design. Research engineer owns code implementation, reproduction, and training diagnostics; orchestrator coordinates campaigns."
+description: "Plan and interpret research comparisons, recent and classic baselines, task and benchmark coverage, mechanism ablations, seed decisions, compute schedules and result schemas. Use for 实验设计, 消融, 算力排程, 跨任务对比 and 实验结果分析. Code and profiling belong to ccf-research-engineer, campaign control to the orchestrator."
 metadata:
   ccf_skill_controls:
     handoff_question_mode: partial
@@ -30,7 +30,7 @@ Own the scientific comparison, required run conditions, and interpretation of ac
 
 ## Modes
 
-- `design`: datasets, baselines, metrics, ablations, robustness, efficiency, failure analysis, and execution priority.
+- `design`: cover the claimed tasks and independent benchmarks. Check influential baselines from the last 24 months alongside classic and matched controls. Give each ablation a competing prediction. Skip extra seeds unless a decision, uncertainty target or protocol needs them. Plan useful work across available resources.
 - `result-template`: fill-in tables with `\emptycell` in LaTeX or `—` in Markdown; no invented outcomes.
 - `result-presentation`: result tables, figure evidence plans, chart specs, caption facts, and missing-value markers from supplied real results or checked measurements from authorized execution.
 - `research-iteration`: a discriminating protocol, executable run specification when authorized, and interpretation of observed results for the next research decision; use `references/evidence-design.md`.
@@ -41,7 +41,7 @@ Own the scientific comparison, required run conditions, and interpretation of ac
 2. Extract the storyline from the idea or draft. Reuse the supplied claim/mechanism description. Read `../ccf-paper-writer/references/storyline-blueprint.md` only when the central claim needs clarification, not for an already specified result table.
 3. Map each major claim to sufficient evidence for its contribution type: applicable datasets/workloads, comparison methods, metrics, and a discriminating ablation, analysis, proof, or study. Planned methods use supplied specifications; reported comparisons require verified configurations. Add robustness or failure tests only when they resolve a specific claim or project decision, grounded in an observed issue or a plausible mechanism, or satisfy a verified venue requirement. Plausibility alone does not justify an unrelated test; do not enumerate remote defensive cases.
 4. Resolve missing dataset, baseline, metric, or protocol provenance through `ccf-literature-searcher` when it affects a dependent comparison; reuse verified supplied sources first. A plan may identify an unresolved dependency without blocking independent design work. Verify compatibility with the central claim. For a consequential unresolved claim-to-test mismatch, request a focused `ccf-paper-reviewer` check and integrate its findings; do not create a full review report for a protocol question. Mark unavailable evidence instead of guessing, and do not narrow the research goal merely to fit a generic experiment checklist.
-5. Load `references/evidence-design.md` for substantive protocol design or `references/result-templates.md` for table/schema work. Do not load both for a small task unless both are needed.
+5. For substantive design, follow [comparison decisions](references/evidence-design.md#comparisons-that-can-change-the-answer) and use [compute planning](references/compute-planning.md) for parallel work or material constraints. For an existing table or schema, use [result templates](references/result-templates.md) without opening a new study.
    For plans that will produce run artifacts, apply Common's [experiment artifact lifecycle](../ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts): keep proposed comparisons in the current plan, reuse compatible results/inputs, and specify what each substantial output is for before execution. Planning alone creates no run tree. Carry those choices to the engineer in the existing plan/configuration.
    For a results-pending manuscript, map the supplied design to its table schema without automatically adding experiments. Preserve planned versus completed protocol status, aggregation, and method identity. Leave outcome analysis blank and return the schema to the writer; pending values do not block drafting the rest of the paper. Every added test must answer a specific claim, comparison, or observed issue; omit irrelevant categories rather than filling them to complete a package.
 6. For result presentation, preserve units, seeds, confidence intervals, dataset names, metric direction, and confirmed method version/configuration. Mark missing values explicitly; never fill them with simplified runs.
@@ -59,7 +59,7 @@ For research iterations, return the protocol version, actual outcome and evidenc
 ```text
 Mode:
 Venue and assumptions:
-Claim-evidence matrix:
+Claim, competing explanation and discriminating observation:
 Dataset / benchmark needs:
 Confirmed method / baseline versions:
 Baseline matrix:
@@ -69,13 +69,14 @@ Robustness / failure / efficiency:
 Smoke scope and deduplication:
 Result tables or figure specs:
 Missing values:
-Execution priority:
+Task coverage, dependencies, device allocation, critical path and remaining budget:
 Next CCFA owner:
 ```
 
 ## References
 
 - `references/evidence-design.md`: experiment and benchmark design, run specifications, and interpretation during autonomous research.
+- `references/compute-planning.md` gives an optional offline schedule from existing estimates.
 - `references/result-templates.md`: fill-in result tables and presentation scaffolds.
 - `../ccf-humanization/references/experiment-discipline.md`: confirmed full method gate, simplified-version prohibition, smoke-test scope, and experiment-to-paper checks.
 - `../ccf-humanization/references/humanization-policy.md`: warning-only, non-injection, and defensive-case removal policy.

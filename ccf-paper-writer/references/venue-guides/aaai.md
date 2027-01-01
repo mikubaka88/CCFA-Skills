@@ -318,9 +318,9 @@ We evaluate on four benchmark datasets:
     \item \textbf{Dataset B}: ...
 \end{itemize}
 Metrics: Accuracy, F1-score (macro-averaged), and AUC-ROC.
-We compare against: (1) baseline method, (2) state-of-the-art method A,
-(3) state-of-the-art method B. All experiments run 5 times with different
-random seeds; we report mean $\pm$ standard deviation.
+% Name the closest current methods and the established reference.
+% Describe shared evaluation conditions and any differences in resources.
+% State what varied and how the measured scores were summarized.
 
 \subsection{Main Results}
 Results are summarized in \autoref{tab:results}.

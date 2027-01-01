@@ -90,8 +90,8 @@ def install(source, target, requested=None, papers=None, dry_run=False):
             entries += [(paper_source, e) for e in paper_manifest["files"] if is_paper_pdf(e["path"])]
     # A lean manifest is the complete inventory for the selected resource paths.
     # PDFs installed from the optional papers pack are deliberately absent from it.
-    prefixes = resource_prefixes(skills) if manifest["profile"] == "lean" else set()
     current_inventory = {entry["path"] for entry in manifest["files"]}
+    prefixes = resource_prefixes(skills, current_inventory) if manifest["profile"] == "lean" else set()
     retired = sorted(name for name in old["files"]
                      if name not in current_inventory and not is_paper_pdf(name)
                      and any(name == p or name.startswith(p + "/") for p in prefixes))

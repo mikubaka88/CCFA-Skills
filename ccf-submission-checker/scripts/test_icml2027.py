@@ -34,10 +34,26 @@ class PreflightTests(unittest.TestCase):
         kit = checker.TEMPLATES / POLICY.name / "2027"
         manifest = json.loads((kit / "template-source.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["venue"], POLICY.name)
+        self.assertEqual({p.name for p in kit.iterdir() if p.is_file()},
+                         {"template-source.json", *(item["path"] for item in manifest["files"])})
         for item in manifest["files"]:
             with self.subTest(file=item["path"]):
                 data = (kit / item["path"]).read_bytes().replace(b"\r\n", b"\n")
                 self.assertEqual(sha256(data).hexdigest(), item["sha256"])
+
+    def test_size_checked_by_stage_even_without_pdfinfo(self):
+        self.write("{icml2027}", r"\section{Introduction} Main text.")
+        with patch.object(checker.shutil, "which", return_value=None):
+            for size, review, final in [(20_000_000, "pass", "pass"),
+                                        (20_000_001, "pass", "not_verified"),
+                                        (24_000_000, "pass", "fail"),
+                                        (50_000_000, "pass", "fail"),
+                                        (53_000_000, "fail", "fail")]:
+                with self.subTest(size=size):
+                    with self.pdf.open("wb") as stream:
+                        stream.truncate(size)
+                    self.assertEqual(self.statuses("research", pdf=self.pdf)["pdf_size"], review)
+                    self.assertEqual(self.statuses("research", "camera-ready", pdf=self.pdf)["pdf_size"], final)
 
     def test_icml_disclosure_may_follow_references(self):
         self.write("[nohyperref]{icml2027}", r"""

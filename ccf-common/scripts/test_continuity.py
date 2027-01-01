@@ -42,6 +42,68 @@ def artifact(status: str = "verified") -> dict:
             "evidence": ["review:method-draft-1"] if status == "verified" else []}
 
 
+class OrganizationTests(unittest.TestCase):
+    def test_changed_split_invalidates_only_consumers(self):
+        needs = {"划分": [], "结果": ["划分"], "表格": ["结果"], "论点": ["结果"],
+                 "视频": ["论点", "表格"], "机制": [], "方法图": ["机制"], "文献": []}
+        result = continuity.organize({"needs": needs, "verified": list(needs)[:-1], "changed": ["划分"]})
+        self.assertEqual(result["recheck"], ["划分", "结果", "表格", "论点", "视频"])
+        self.assertEqual(result["ready"], ["划分", "文献"])
+        self.assertEqual(result["waiting"]["视频"], ["论点", "表格"])
+        self.assertEqual(result["reuse"], ["机制", "方法图"])
+
+    def test_partial_block_and_context_reduction(self):
+        case = {"needs": {"data": [], "analysis": ["data"], "draft": [], "paper": ["draft", "analysis"],
+                          "other": []}, "targets": ["paper"], "blocked": ["data"]}
+        result = continuity.organize(case)
+        self.assertEqual(result["blocked"], ["data"])
+        self.assertEqual(result["ready"], ["draft"])
+        self.assertEqual(result["waiting"]["analysis"], ["data"])
+        self.assertNotIn("other", str(result))
+
+    def test_verified_upstream_replacement_does_not_revive_unchecked_consumers(self):
+        graph = {"split": [], "metric": ["split"], "method": [], "claim": ["metric", "method"],
+                 "table": ["metric"], "poster": ["claim", "table"], "unused": ["metric"]}
+        old = continuity.organize({"needs": graph, "verified": list(graph), "changed": ["split"]})
+        fixed = continuity.organize({"needs": graph, "verified": old["reuse"] + ["split"], "targets": ["poster"]})
+        self.assertEqual(fixed["ready"], ["metric"])
+        self.assertEqual(fixed["handoffs"]["metric"], {"inputs": ["split"], "used_by": ["claim", "table"]})
+        revised = continuity.organize({"needs": graph, "verified": fixed["reuse"] + ["metric"],
+                                       "targets": ["poster"], "writes": {"claim": ["paper"], "table": ["paper"]}})
+        self.assertEqual(revised["ready"], ["claim", "table"])
+        self.assertEqual(revised["serialize_writes"], {"paper": ["claim", "table"]})
+        self.assertEqual(revised["handoffs"]["claim"], {"inputs": ["metric", "method"], "used_by": ["poster"]})
+        self.assertEqual(revised["waiting"], {"poster": ["claim", "table"]})
+
+    def test_independent_thinking_does_not_authorize_conflicting_writes(self):
+        result = continuity.organize({"needs": {"method": [], "story": [], "check": []},
+                                       "writes": {"method": ["paper"], "story": ["paper"]}})
+        self.assertEqual(result["ready"], ["method", "story", "check"])
+        self.assertEqual(result["serialize_writes"], {"paper": ["method", "story"]})
+
+    def test_coupling_keeps_other_work_available(self):
+        result = continuity.organize({"needs": {"claim": ["design"], "design": ["claim"], "survey": []},
+                                       "verified": ["claim", "design"]})
+        self.assertEqual(set(result["cycle"]), {"claim", "design"})
+        self.assertEqual(result["ready"], ["survey"])
+        self.assertFalse(result["reuse"])
+
+    def test_input_errors_do_not_invent_a_ready_task(self):
+        for extra in ({"targets": []}, {"verified": ["missing"]}, {"blocked": "one"},
+                      {"changed": [False]}, {"writes": {"ghost": []}}, {"writes": {"one": "file"}},
+                      {"needs": {"one": ["two"]}}, {"needs": {}}, {"extra": True}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                continuity.organize({"needs": {"one": []}, **extra})
+
+    def test_cli_utf8_stdin_read_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run = subprocess.run([sys.executable, "-B", str(Path(continuity.__file__).resolve()), "organize", "-"],
+                                 input='{"needs":{"思路":[],"方法图":["思路"]}}'.encode("utf-8"),
+                                 cwd=directory, capture_output=True, timeout=10, check=True)
+            self.assertEqual(json.loads(run.stdout)["ready"], ["思路"])
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+
 class TransitionTests(unittest.TestCase):
     def codes(self, current: object, previous: object = continuity._MISSING) -> set[str]:
         return {issue["code"] for issue in continuity.check_records(current, previous)}

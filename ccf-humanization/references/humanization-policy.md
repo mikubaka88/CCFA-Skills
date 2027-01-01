@@ -54,7 +54,7 @@ These development examples illustrate the decisions above:
 | Two datasets were evaluated; the draft adds a generic guarantee disclaimer. | 本次测试覆盖两个数据集。 |
 | A rises from 70% to 74%; the draft begins with a cautionary preamble. | A 集准确率从 70% 升至 74%，提高 4 个百分点。 |
 | An adult observational study measures association. | 在成年受试者中，X 与 Y 相关。 |
-| Experiments are planned and the results file is absent. | 三个随机种子的实验已列入计划，结果待填写。 |
+| Experiments are planned and the results file is absent. | 实验已列入计划，结果待填写。 |
 | A supplied paragraph is already accurate and direct. | Preserve it, making only edits the requested format or length requires. |
 
 ## Defensive Patterns And Repairs

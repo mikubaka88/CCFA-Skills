@@ -10,7 +10,7 @@
 
 ## 推荐安装
 
-下载并解压 [0.13.0 的 lean 包](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.13.0)，按[安装矩阵](../INSTALLATION_MATRIX.zh-CN.md#轻量-release-安装推荐)核验 SHA-256。将 `<lean-dir>` 换成解压后的 `ccfa-skills-0.13.0-lean` 目录，将 `<skills-root>` 换成 Codex 实际技能根目录（全局安装通常为 `$CODEX_HOME/skills`，未设置时为 `~/.codex/skills`）：
+下载并解压 [0.27.0 的 lean 包](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0)，按[安装矩阵](../INSTALLATION_MATRIX.zh-CN.md#轻量-release-安装推荐)核验 SHA-256。将 `<lean-dir>` 换成解压后的 `ccfa-skills-0.27.0-lean` 目录，将 `<skills-root>` 换成 Codex 实际技能根目录（全局安装通常为 `$CODEX_HOME/skills`，未设置时为 `~/.codex/skills`）：
 
 ```text
 python -B "<lean-dir>/tools/install_release.py" --source "<lean-dir>" --target "<skills-root>" --dry-run
@@ -25,7 +25,7 @@ python -B "<lean-dir>/tools/install_release.py" --source "<lean-dir>" --target "
 
 ### 用自然语言选择技能
 
-插件自带本地只读 MCP 服务 `ccfa-research`，需要 Codex 能从 PATH 运行 `python3`（建议 3.10+）。启用插件后打开新会话即可使用，无需改写全局或项目的 `AGENTS.md`，也无需安装 Python 包或启用 hooks。只需使用原有散装安装方式时，可以跳过这个服务。
+插件自带本地只读 MCP 服务 `ccfa-research`。直接从 GitHub 安装时，Codex 需要能从 PATH 运行 `python3`（建议 3.10+）。Windows 上如果 `python3` 打开应用商店，而 `python --version` 显示可用版本，使用下方的轻量本地市场。启用插件后打开新会话即可使用，无需改写全局或项目的 `AGENTS.md`，也无需安装 Python 包或启用 hooks。只需使用原有散装安装方式时，可以跳过这个服务。
 
 Codex 可能只展示技能名称和路径。插件在 MCP 工具说明中提供简短的选择规则，覆盖计算机科研任务，包括摘要起草和单句润色。模型应先读取 `ccf-humanization` 和 `ccf-common` 的 `SKILL.md`，再查阅 [路由表](../../ccf-common/references/routing.md)，最后读取相应专项技能。已经加载过的预检可以复用。
 
@@ -54,6 +54,8 @@ git sparse-checkout set --no-cone '/*' '!/ccf-paper-writer/**/*.pdf'
 python -B tools/export_codex_marketplace.py
 ```
 
+Windows 本地导出会核对 `python.exe` 是否指向当前解释器。匹配时，生成的插件用 `python` 启动服务，保留隔离参数，文件中不写入个人安装路径。其他环境沿用 `python3`。导出读取当前 Git 提交，不包含未提交的改动。
+
 导出成功后，若已添加同名远程市场，先运行 `codex plugin marketplace remove ccfa` 再切换来源。请保留本地仓库和导出目录。
 
 ```bash
@@ -77,9 +79,10 @@ Codex 会复制整个插件源目录，包括 Git 忽略的文件。请将本地
 
 - “把机器学习论文摘要里的这两句压缩成一句英文，保留数字。We evaluate on one dataset. Accuracy rises from 81% to 82%.” 应加载 `ccf-paper-writer`。
 - “帮我设计消融实验，区分检索分块和重排序带来的收益。” 应加载 `ccf-experiment-designer`。
+- “换模型了，先看上次的观察，想想还有什么解释，暂时不跑。” 应由 `ccf-pipeline-orchestrator` 接续研究，保留实测结果，独立考虑新解释。
 - “把周五三点开会的通知改得口语一点。” 应跳过 CCF。
 
-自然语言选择取决于模型和客户端。若没有触发，运行 `python3 --version`、`codex mcp list` 和 `codex plugin list --marketplace ccfa`，确认解释器、`ccfa-research` 和插件可用。若客户端不显示 MCP 说明、策略禁用本地服务，或需明确指定某个技能，可以输入 `$` 搜索技能，或在插件模式下直接输入以下请求。
+自然语言选择取决于模型和客户端。若没有触发，运行 `python3 --version`（Windows 本地导出选用 `python` 时改为 `python --version`）、`codex mcp list` 和 `codex plugin list --marketplace ccfa`，确认解释器、`ccfa-research` 和插件可用。若客户端不显示 MCP 说明、策略禁用本地服务，或需明确指定某个技能，可以输入 `$` 搜索技能，或在插件模式下直接输入以下请求。
 
 ```text
 使用 $ccfa-skills:ccf-paper-reviewer 检查这篇稿子的实验能否支撑结论，只列问题，不改写。

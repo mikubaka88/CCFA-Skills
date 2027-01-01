@@ -58,7 +58,7 @@ Unresolved:
 
 ## Exploration And Convergence
 
-Choose by the active deliverable, without another intake or preference switch. When the user seeks a breakthrough, compare mechanisms that change a causal assumption or make different predictions; several renamed module combinations do not provide diversity. A plausible new hypothesis may precede direct evidence, with its premise and uncertainty explicit. Requested brainstorming is core work even when `alternative_routes` is off.
+Let the model choose how to solve the open question. Treat past winners, published recipes and suggested decompositions as possible aids. Consult the current observations first. A new explanation can supersede every suggested option if it better accounts for them. Use extra reasoning capacity on the hardest uncertainty, including checking one's own assumptions, before adding roles or passes. When the user seeks a breakthrough, compare mechanisms that change a causal assumption or make different predictions; several renamed module combinations do not provide diversity. A plausible new hypothesis may precede direct evidence, with its premise and uncertainty explicit. Requested brainstorming is core work even when `alternative_routes` is off.
 
 When executing a selected plan, writing supported prose, or applying a local repair, preserve the agreed scientific content. Reopen only the affected design decision when contrary evidence, a failed assumption, an unresolved material limitation, or an explicit innovation request makes exploration useful. A new thought does not reopen every finished stage. Local aesthetic or wording alternatives remain ordinary work within their brief.
 

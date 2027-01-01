@@ -8,6 +8,7 @@ semantic goal equivalence, actual execution, or a model's capabilities.
 from __future__ import annotations
 
 import argparse
+from graphlib import CycleError, TopologicalSorter
 import json
 import runpy
 from pathlib import Path
@@ -224,26 +225,108 @@ def check_records(current: Any, previous: Any = _MISSING) -> list[dict[str, str]
     return issues
 
 
+def organize(data: dict) -> dict:
+    """Project only the supplied dependencies. Never assign roles or start work."""
+    fields = {"needs", "verified", "changed", "blocked", "targets", "writes"}
+    if not isinstance(data, dict) or set(data) - fields:
+        raise ValueError("Expected a dependency map with known fields")
+    graph = data.get("needs")
+    if not isinstance(graph, dict) or not graph or not all(isinstance(k, str) and k.strip() for k in graph):
+        raise ValueError("needs must map named results to their direct inputs")
+
+    def names(items, field, known=True):
+        if (not isinstance(items, list) or not all(isinstance(v, str) and v.strip() for v in items)
+                or len(set(items)) != len(items) or (known and set(items) - graph.keys())):
+            raise ValueError(f"Expected distinct {'declared ' if known else ''}names in {field}")
+        return set(items)
+
+    for key, inputs in graph.items():
+        names(inputs, key)
+    targets = names(data.get("targets", list(graph)), "targets")
+    if not targets:
+        raise ValueError("targets cannot be empty")
+    verified = names(data.get("verified", []), "verified")
+    changed = names(data.get("changed", []), "changed")
+    blocked = names(data.get("blocked", []), "blocked")
+    writes = data.get("writes", {})
+    if not isinstance(writes, dict) or set(writes) - graph.keys():
+        raise ValueError("writes must map declared results to shared resource names")
+    for key, resources in writes.items():
+        names(resources, key, known=False)
+
+    active, stack = set(), list(targets)
+    while stack:
+        key = stack.pop()
+        if key not in active:
+            active.add(key)
+            stack.extend(graph[key])
+    ordered = [k for k in graph if k in active]
+    sort = TopologicalSorter({k: graph[k] for k in ordered})
+    cycle = []
+    try:
+        sort.prepare()
+    except CycleError as exc:
+        # Report a concrete loop and still surface independent questions.
+        cycle = exc.args[1]
+    current = set()
+    while sort.is_active():
+        batch = sort.get_ready()
+        for key in batch:
+            if (key in verified and key not in changed and key not in blocked
+                    and current.issuperset(graph[key])):
+                current.add(key)
+        sort.done(*batch)
+    pending = [k for k in ordered if k not in current and k not in blocked]
+    ready = [k for k in pending if current.issuperset(graph[k])]
+    # Surface the immediate context for an owner, without allocating agents.
+    handoffs = {k: {"inputs": graph[k], "used_by": []} for k in ready}
+    for consumer in ordered:
+        for source in graph[consumer]:
+            if source in handoffs:
+                handoffs[source]["used_by"].append(consumer)
+    writers = {}
+    for key in ready:
+        for resource in writes.get(key, []):
+            writers.setdefault(resource, []).append(key)
+    return {
+        "scope": "declared dependencies only",
+        "ready": ready,
+        "handoffs": handoffs,
+        "blocked": [k for k in ordered if k in blocked],
+        "waiting": {k: [item for item in graph[k] if item not in current] for k in pending if k not in ready},
+        "recheck": [k for k in ordered if k in verified and k not in current],
+        "reuse": [k for k in ordered if k in current],
+        "serialize_writes": {k: v for k, v in writers.items() if len(v) > 1},
+        "cycle": cycle,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="validate a record without modifying files")
     check.add_argument("record", help="UTF-8 JSON path, or - for standard input")
     check.add_argument("--previous", help="existing canonical JSON record to compare")
+    plan = commands.add_parser("organize", help="Find independent work and affected results without writing files")
+    plan.add_argument("record", help="JSON dependencies or - for standard input")
     args = parser.parse_args(argv)
-    if args.previous == "-":
+    if getattr(args, "previous", None) == "-":
         parser.error("--previous must be a file path")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         current = load_record(args.record)
+        if args.command == "organize":
+            print(json.dumps(organize(current), ensure_ascii=False))
+            return 0
         previous = load_record(args.previous) if args.previous else _MISSING
         issues = check_records(current, previous)
         status = 1 if issues else 0
     except (OSError, ValueError, RecursionError) as error:
         issues = [finding("input", "$", str(error))]
         status = 2
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps({"ok": not issues, "scope": "recorded_consistency", "findings": issues}, ensure_ascii=False))
+    scope = "recorded_consistency" if args.command == "check" else "declared dependencies only"
+    print(json.dumps({"ok": not issues, "scope": scope, "findings": issues}, ensure_ascii=False))
     return status
 
 

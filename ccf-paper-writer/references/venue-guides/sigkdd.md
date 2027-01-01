@@ -228,8 +228,8 @@ We evaluate on six real-world datasets spanning three domains:
     \item \textbf{Graph}: Cora citation network (2,708 nodes, 5,278 edges).
 \end{itemize}
 Baseline methods include k-means++, DBSCAN, and the method of~\citet{jin2019}.
-All experiments are run 10 times with different random seeds and
-we report mean $\pm$ standard deviation.
+% Match the comparison set to the current task and the relevant recent work.
+% Give the actual number of runs, aggregation and source of variation when relevant.
 
 \subsection{Results}
 Results are summarized in \autoref{tab:results}.
@@ -312,7 +312,7 @@ Memory: ~16GB RAM required.
 Code available at: [URL]
 
 \subsection{Random Seeds}
-All experiments use seeds 0-9 for reproducibility.
+% Identify the randomized operations and the seeds actually used, where applicable.
 ```
 
 ## Submission Checklist
@@ -326,7 +326,7 @@ All experiments use seeds 0-9 for reproducibility.
 - [ ] Strong experimental evaluation with baselines
 - [ ] References list all authors
 - [ ] Grayscale-legible figures
-- [ ] Statistical significance tested
+- [ ] Reported uncertainty and any significance marks match the actual comparisons and independent units
 - [ ] Ablation studies included
 
 ## Camera-Ready Checklist

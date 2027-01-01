@@ -4,7 +4,7 @@
 
 # CCFA-Skills 简体中文入口
 
-完整介绍与用法统一维护在[主中文文档](README.md)。
+**新年快乐！** 欢迎使用 [CCFA-Skills v0.27.0](README.md)。
 
 - [快速开始与安装](README.md#快速开始)
 - [写作范例与个人库](README.md#写作范例怎样真正用起来)

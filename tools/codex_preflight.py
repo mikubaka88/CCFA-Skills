@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFLIGHT = ("ccf-humanization", "ccf-common")
 # Codex can omit skill descriptions and truncate deferred tool summaries.
 INSTRUCTIONS = (
-    "Use CCFA for CS research (选题、文献、实验、绘图、审稿、投稿、rebuttal). "
+    "Use CCFA for CS research (选题、文献、实验、算力排程、科研协作、换模型接续研究、autoresearch、图表、海报、demo 视频、审稿、投稿、rebuttal). "
     "论文写作、摘要起草、润色压缩即使只改一句也用 ccf-paper-writer。"
     "First read ccf-humanization/SKILL.md → ccf-common/SKILL.md → "
     "ccf-common/references/routing.md → matching specialist SKILL.md. Respect opt-outs."

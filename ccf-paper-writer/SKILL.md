@@ -1,6 +1,6 @@
 ---
 name: ccf-paper-writer
-description: "Draft, revise, polish, compress, or presentation-adapt CCF manuscript prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, sections, and slides. Draft content before fitting pages; preserve evidence and format. Assessment without rewriting belongs to ccf-paper-reviewer; rebuttal belongs to ccf-rebuttal-writer."
+description: "Draft, revise, polish, compress or adapt research prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, slides, 海报文案 and demo 脚本. Preserve meaning and format. Visual composer owns poster and film production. Assessment without rewriting belongs to ccf-paper-reviewer, rebuttal to ccf-rebuttal-writer."
 metadata:
   ccf_skill_controls:
     handoff_question_mode: partial
@@ -24,7 +24,7 @@ For file edits, reuse the canonical source and one stable working directory unde
 
 Compose from the supplied scientific propositions and the reader's path through them. Develop computations, distinctions, implications, or interpretations according to the passage's purpose. Connect sentences through their actual reason, consequence, evidence, or comparison; internal readiness checks and imagined reviewer objections are not the narrative. Preserve necessary uncertainty, assumptions, negative findings, technical terms, and the author's sentence-final emphasis and broader significance. Do not invent mechanisms, citations, measurements, or empirical superiority.
 
-Before polishing wording, recover the paragraph's main scientific point and how its sentences develop it. Compose in ordinary field language at the passage's level of abstraction; internal claim/support labels are not a default paper vocabulary. Preserve the author's strongest supported position and sentence-final significance. An ordinary clear local edit needs the active baseline, actual text, and relevant constraints. Read [humanization-policy.md](../ccf-humanization/references/humanization-policy.md) or [prose-quality-guardrails.md](references/prose-quality-guardrails.md) for an actual expression/logic problem or requested humanization; load the relevant sections rather than both full guides by default. Punctuation thresholds belong to Humanization. Supporting phrase checks never replace semantic reading or require removing correct technical language.
+Before polishing, recover the reader's question and each sentence's contribution to the answer. Introduce an unfamiliar object by the role it plays before listing its settings. Keep a purposeful parallel construction. Remove repeated purpose clauses or broad conclusions only when they add nothing. Compose in ordinary field language at the passage's level of abstraction; internal claim/support labels are not a default paper vocabulary. Preserve the author's strongest supported position and sentence-final significance. An ordinary clear local edit needs the active baseline, actual text, and relevant constraints. Read [humanization-policy.md](../ccf-humanization/references/humanization-policy.md) or [prose-quality-guardrails.md](references/prose-quality-guardrails.md) for an actual expression/logic problem or requested humanization; load the relevant sections rather than both full guides by default. Punctuation thresholds belong to Humanization. Supporting phrase checks never replace semantic reading or require removing correct technical language.
 
 ## Mode Navigation
 
@@ -35,7 +35,7 @@ Before polishing wording, recover the paragraph's main scientific point and how 
 | `draft`: complete manuscript | [materials-to-manuscript.md](references/materials-to-manuscript.md), storyline and relevant section/checklist guidance. Complete substantive explanations before length fitting; results-pending drafts remain valid. |
 | `submission-fit` | The aligned content first, then target venue guide, [length-budget-policy.md](references/length-budget-policy.md) and [compression-rules.md](references/compression-rules.md); verify exact official year/track rules through `ccf-submission-checker`. |
 | `compress` | [compression-rules.md](references/compression-rules.md); preserve scientific relationships, facts and numbers. |
-| `presentation` | The source paper and presentation guidance in [section-modules.md](references/section-modules.md). |
+| `presentation` | The source material and [presentation guidance](references/section-modules.md#presentation). Return copy for a text request. For requested poster files or a playable demo, give the copy and source anchors to `ccf-visual-composer` and check the rendered result. |
 
 Use the long/short contribution and Limitations guidance in the [ACL 2027 guide](references/venue-guides/acl.md) when writing for that venue.
 

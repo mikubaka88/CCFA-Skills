@@ -1,10 +1,10 @@
 {
   "venue": "ICML",
   "year": 2027,
-  "verified_at": "2026-11-25",
+  "verified_at": "2026-12-31",
   "source": "https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip",
-  "archive_sha256": "52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e",
-  "scope": "Official linked archive. The precompiled example_paper.pdf is omitted. All source inputs, including the style figure, are included.",
+  "archive_sha256": "c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31",
+  "scope": "Official version 2 dated 2026-12-02. The precompiled example_paper.pdf is omitted. All source inputs including the style figure are included.",
   "files": [
     {
       "path": "algorithm.sty",
@@ -20,7 +20,7 @@
     },
     {
       "path": "example_paper.tex",
-      "sha256": "209713159d3590e8fc871a9d629916a8efc21b9bdf90f56482b6060653f065e0"
+      "sha256": "bc6d2bc5704a175c3a5459d6d6c9e30f8a71bbb982467d3bc82ad035b3865544"
     },
     {
       "path": "fancyhdr.sty",
@@ -32,7 +32,7 @@
     },
     {
       "path": "icml2027.sty",
-      "sha256": "3a61b88dc041e0f1db75cd8ff0a8e5396979cfb88cbde684333eb1a0ae585e30"
+      "sha256": "ae6767d55ac414ed7dcfa51d6c2cd14e4a29ca19f02e9d300e60549639905844"
     },
     {
       "path": "icml_numpapers.pdf",

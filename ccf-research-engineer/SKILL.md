@@ -53,6 +53,8 @@ Use the current request, project, and reusable evidence to enter at the unresolv
 
 `ccf-idea-optimizer` owns development of the scientific mechanism. This skill owns its implementation and engineering architecture; changes to the research mechanism return to that owner when needed. `ccf-experiment-designer` owns comparison definitions, metric semantics, and scientific interpretation; this skill supplies inspected commands, real configurations, numerical checks, and observed resource use. `ccf-pipeline-orchestrator` owns campaign goals, shared budget, promotion, and stopping decisions. `ccf-project-scaffolder` owns requested directories/templates and initial project state, not model code or training environments. Use `ccf-literature-searcher` for missing external method/data provenance that affects the engineering choice.
 
+Use the designer's resource plan for expensive parallel runs. Reconcile device availability, memory, CPU and I/O contention with actual throughput, replenish ready work as slots open, and reserve final evaluation time. Report device-hours separately from elapsed time and measured utilization.
+
 Use only execution, profiling, environment, and job-control facilities actually exposed by the host. This skill adds no GPU access, scheduler, container isolation, experiment tracker, or automatic recovery service. The optional sequential helper manages foreground commands and file snapshots; use its documented limits rather than treating it as a distributed training platform. A missing tool blocks its dependent validation, not independent inspection or implementation. Do not require a new framework, cluster, tracker, or full retraining when the existing stack answers the task.
 
 ## Output Contract

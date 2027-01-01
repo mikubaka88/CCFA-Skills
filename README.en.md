@@ -4,23 +4,28 @@
 
 <div align="center">
 
-<h1>CCFA-Skills</h1>
+<h1><img src="assets/ccfa-new-year-2027.jpg" width="100%" alt="CCFA-Skills · 2027 · Make complex research simpler"></h1>
 
-**A skill family for shaping the research storyline of CCF-A papers.**
+**Happy New Year!** May you write the paper you’ve always wanted to read.
+
+18 open-source research skills, from the first idea to submission.
+
+**[Quick start](#quick-start)** · **[Updates](#latest-updates)** · **[Demos](#research-media)** · **[Get v0.27.0](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0)**
 
 [Simplified Chinese](README.md) · [English](README.en.md) · [Traditional Chinese](README.zh-TW.md)
 
-**[Latest updates · v0.13.0](#latest-updates)**
-
-<img src="assets/ccfaskills.png" alt="CCFA-Skills logo" width="560">
-
----
+<details>
+<summary>Two thoughts on science and writing</summary>
 
 *“The structure of the prose becomes the structure of the scientific argument.”*<br>
 George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
 
 *“The very process of science is centered around communication.”*<br>
 Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
+
+[Project logo](assets/ccfaskills.png)
+
+</details>
 
 </div>
 
@@ -57,7 +62,7 @@ Choose the agent you use:
 
 [Codex](docs/getting-started/CODEX.md) · [Claude Code](docs/getting-started/CLAUDE_CODE.md) · [Cursor](docs/getting-started/CURSOR.md) · [Gemini CLI](docs/getting-started/GEMINI_CLI.md) · [Other agents](docs/getting-started/OTHER_AGENTS.md) · [Automatic updates](docs/getting-started/AUTO_UPDATE.md)
 
-Download and extract the lean package from the [0.13.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.13.0). It retains skills, original paper text, the figure library and sibling templates; full paper PDFs are available as an optional offline pack. Use the local installer described in the [installation matrix](docs/INSTALLATION_MATRIX.md) to preview and apply the installation. Personal preferences remain separate, and existing personal edits are checked first. Updates also retire unchanged managed files removed from the selected inventory.
+Download and extract the lean package from the [0.27.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0). It retains skills, original paper text, the figure library and sibling templates; full paper PDFs are available as an optional offline pack. Use the local installer described in the [installation matrix](docs/INSTALLATION_MATRIX.md) to preview and apply the installation. Personal preferences remain separate, and existing personal edits are checked first. Updates also retire unchanged managed files removed from the selected inventory.
 
 The complete GitHub repository also supports one-line installation. This route still obtains the repository's full paper resources:
 
@@ -116,14 +121,14 @@ Every CCFA task activates `ccf-humanization` first, then `ccf-common`, before th
 | Idea development | `ccf-idea-optimizer` | Turns a rough direction into a problem, insight, method, and evidence path |
 | Literature search | `ccf-literature-searcher` | Finds related work, datasets, benchmarks, and published baselines |
 | Frontier tracking | `ccf-literature-monitor` | Watches new papers, nearby work, and changes in the field |
-| Experiment design | `ccf-experiment-designer` | Designs main comparisons, ablations, robustness studies, and result structures |
+| Experiment design | `ccf-experiment-designer` | Selects contemporary and classic controls, tasks, ablations and a compute schedule |
 | Research engineering | `ccf-research-engineer` | Selects codebases, implements mechanisms, reproduces results, and diagnoses training |
 | Integrity | `ccf-integrity-auditor` | Checks claims, values, terminology, figures, and citations together |
 | Paper review | `ccf-paper-reviewer` | Provides independent scientific review, version comparison, and readiness judgment |
 | Paper writing | `ccf-paper-writer` | Drafts, rewrites, polishes, and compresses manuscript text |
 | Academic voice | `ccf-humanization` | Removes defensive and mechanical prose without weakening rigor |
 | Author response | `ccf-rebuttal-writer` | Organizes rebuttals, response letters, and revision records |
-| Scientific visuals | `ccf-visual-composer` | Renders data templates, three-stage diagrams and existing-figure edits |
+| Scientific visuals | `ccf-visual-composer` | Produces plots, tables, method diagrams, academic posters and demo videos |
 | Submission | `ccf-submission-checker` | Checks templates, page limits, anonymity, PDFs, and supplementary material |
 | Exemplar learning | `ccf-paper-to-exemplar` | Distills controllable writing patterns from papers supplied by the user |
 | Family maintenance | `ccf-skill-forger` | Improves skills, resolves conflicts, and validates releases |
@@ -167,7 +172,7 @@ Your browser will open the local configurator. Start with the mode closest to yo
 
 Choosing a mode replaces the eleven choices in the draft while keeping your language and theme. Click **Save preferences** to apply it. **Inherit** removes one override: project settings follow personal preferences, and personal settings follow built-in defaults. Deep retains its existing conditional maintenance-rule iteration; all eight modes keep research policy evolution off until you select it separately. A mode does not authorize training, budgets, or material uploads. Actual effort depends on the task, inputs, and tools.
 
-Three controls target different work: **Find strong writing examples** defaults to On: substantive drafting and expression rewriting reuse matching originals and search for other well-written passages. Select by actual quality and fit without requiring multiple papers. Reuse applicable searches for the same question; minor corrections do not trigger fresh retrieval. Auto remains available for searching only when examples leave a gap. **Complete research branches** defaults to Off, and **Research policy evolution** defaults to Off. Enable policy comparisons deliberately with a task budget. Existing sparse configurations inherit new defaults without being rewritten.
+Three controls target different work: **Find strong writing examples** defaults to On: substantive drafting and expression rewriting reuse matching originals and search for other well-written passages. Select by actual quality and fit without requiring multiple papers. Reuse applicable searches for the same question; minor corrections do not trigger fresh retrieval. Auto remains available for searching only when examples leave a gap. **Complete research branches** defaults to Off, and **Research policy evolution** defaults to Off. Budget separately to compare ways of coordinating work, searching or sharing context. Existing sparse configurations inherit new defaults without being rewritten.
 
 **Caution: results-pending drafting.** The eleventh setting is a red Inherit / Off / On control without Auto. It defaults to Off, and all eight presets keep it off. Enabling it permits marked conditional analysis and missing-result slots and may introduce hallucinations. The automatic whole-draft consistency pass adds reading and revision tokens and time; it does not start experiments. See [the drafting workflow](#draft-before-missing-results-are-filled) for how existing results and empty experiment sections are handled.
 
@@ -206,13 +211,27 @@ The [research engineer](ccf-research-engineer/SKILL.md) inspects the existing pr
 
 > Implement this mechanism in the existing project while preserving its training and evaluation interfaces. Inspect reusable code and baselines first, then identify the modules to change. Preserve the target method and profile slow training before choosing an optimization.
 
+<a id="research-comparisons"></a>
+
+### Spend GPU time on the question that changes the method
+
+Longer clips help a model find people, yet it gets more questions about event order wrong. Did retrieval miss the frames, or did the reader lose their order? Check the existing retrieval logs. If both frames are there, give the same frames to two readers that differ in how they handle order. Compare their answers on temporal questions and ordinary recognition. The result tells you which part of the system to revisit.
+
+[Experiment design](ccf-experiment-designer/references/evidence-design.md#comparisons-that-can-change-the-answer) checks influential models from the previous 24 months, established references and competitive methods at the same budget. It maps the claimed capabilities to tasks, independent data sources and metrics. Three metrics on one set of examples still cover one set. Reuse fixed predictions when they answer the question. Plan independent training runs where variation could change the decision, where stability is the claim or when the protocol calls for them.
+
+> I have four 24 GB GPUs for eight hours. Choose the comparisons and tasks, identify which runs can share features and which need independent training, and give me a schedule. Planning only.
+
+In the [offline example](ccf-experiment-designer/references/compute-planning.md), six jobs add up to 700 minutes when run in sequence. Overlapping independent training and evaluation while reserving three devices for the final test gives an estimated finish at minute 280 and 870 GPU minutes in total. These are estimates from the example inputs. Check input wait, memory and throughput on the actual allocation. The planning tool submits no jobs.
+
 ### Let experiments inform the next decision
 
 An autonomous campaign runs a baseline, tests a concrete hypothesis, reads actual observations and decides whether to keep, discard, repair or explore another mechanism. The research objective and comparison conditions remain explicit while the approach can change with findings. A useful negative result can eliminate an explanation; an execution failure calls for diagnosis. Current best candidates and promising exploratory routes remain distinct.
 
 The lightweight research runner executes specified commands, tracks run-count and execution-time budgets, protects locked files, retains raw logs and supports controlled rollback. The host agent proposes hypotheses, edits candidates and continues the research. Existing run records prevent an experiment ID from being silently repeated, while necessary candidate replication remains available. Parallel branches share the campaign allowance, retained raw baselines support comparisons, and final confirmation is recorded separately. An unconfirmed worker shutdown preserves the pending run and files so rollback cannot race with continuing writes.
 
-Experiment records can retrieve earlier mechanisms, distinguish implementation failures from valid negative findings, and compare candidates against an agreed quality floor, including lower-cost alternatives of comparable quality. Optional research-policy evolution compares search, context or tool-use strategies on separate development, selection and held-out tasks before reusing a better policy. It follows the task's explicit budget; maintenance-rule iteration retains its separate purpose.
+**What should a stronger model inherit?** Give it the question, constraints, measurements and hardest counterexample. Let it form an explanation before reading the previous recommendation. Comparable development runs can suggest what to try first. A change of model retires the old preference while leaving verified results available. [Resume a study](ccf-pipeline-orchestrator/references/research-learning.md)
+
+Ordinary collaboration and recovery work by default. Optional research policy evolution compares how to divide work, select context or use tools under a shared budget. Choose on separate selection tasks, then report once on frozen final tasks. Agree on minimum quality before preferring a cheaper option. Extra trials need permission and a budget. Maintaining installed skills has its own control.
 
 > Autonomously study the retrieval stopping criterion using the project's evaluation script and data split. Allow at most 6 runs including the baseline and failures, at most 60 seconds per run and 240 seconds of total experiment execution. Use no paid services. Inspect existing results, choose experiments that distinguish mechanisms, retain raw records, and deliver the best candidate and unresolved questions.
 
@@ -315,6 +334,20 @@ Reference: Hanyu Zhou and Gim Hee Lee, [*LLaVA-4D: Embedding SpatioTemporal Prom
 - Ordinary English uses natural capitalization; Qwen3-VL, WAFT, SAM3, DTV, DTG, MLLM, 3D, and 4D retain their canonical forms.
 
 </details>
+
+<a id="research-media"></a>
+
+### One experiment, three ways to show the result
+
+A wheel that turns 240° clockwise ends up in the same position as one that turns 120° counterclockwise. Given just two frames, which direction would you pick? This [small simulation](ccf-visual-composer/resources/presentation/motion_study.py) follows the same question through a paper, a poster and a short film.
+
+[Three table designs](assets/visual-showcase/rotation-tables.png) keep every speed band visible. At half and quarter intervals, the mean score is 91.7% in both cases. At low speeds it falls from 83.3% to 68.7%. The poster puts the curves next to the explanation. In the [24-second silent film](assets/visual-showcase/rotation-demo.mp4), watch what happens when you add one frame halfway through the turn.
+
+![Landscape poster for the synthetic study](assets/visual-showcase/rotation-poster.png)
+
+> Use these checked results to make a grouped comparison table, an A0 landscape poster and a silent demo. Keep ties, mark missing measurements and let the figures carry the explanation.
+
+[Tables and dot plots](ccf-visual-composer/references/result-grids.md) share a data source. The [poster workflow](ccf-visual-composer/references/poster.md) keeps an editable source and checks the printed PDF. A [movie](ccf-visual-composer/references/demo-video.md) can use screen captures, existing clips or animation driven by the data. A request for a title or a script alone returns text.
 
 ### PPT/Poster
 
@@ -437,7 +470,11 @@ A long task can retain a short record of the goal, important constraints, curren
 
 ### Give each agent a complete question
 
-Delegate independent retrieval, mechanism exploration or checks whose result can be assessed as a unit. Keep a tightly connected problem, insight and method under one author, then integrate helpers' evidence into the same argument. Return local defects to the original helper when its context remains useful; regroup work when fragmented ownership is rebuilding the same assumptions. Shared files have a clear owner, and findings based on an older version are reconciled before use. Higher reasoning effort does not require finer task splitting.
+How much time should separate two readings of a turning object? Cutting the interval from 0.5T to 0.25T leaves the score at 91.67%. Hand off that average alone and the next researcher might conclude that timing makes no difference. But a slow turn may never cross a boundary between readings, while a fast turn approaching half a revolution can point either way.
+
+One contributor can check the sampler while another checks the breakdown by speed. Keep the explanation together. Balancing the two errors predicts an interval near 0.425T and scores 95.05% in the synthetic 12-sector case. It still loses ground on slow turns, which matters if the application prioritizes them. [Replay the example](evaluation/behavioral/README.md#research-organization).
+
+When a data split changes, [trace the affected results](ccf-common/references/continuity.md#which-work-can-proceed) to the table, text, poster and video frames. Preserve an unaffected method diagram. If contributors keep revisiting the same assumption, bring that inference back to the owner and identify an observation that separates the accounts.
 
 Other skill families can provide document, code, context or evaluation tools while the task retains its goal, canonical paths and integrating owner. Reuse active Humanization and Common rules, load only relevant guidance, and check affected dependencies after integration. Save tokens on repeated retrieval, duplicate reports and irrelevant context while completing necessary groundwork. See [task modes](ccf-common/references/task-modes.md) and [handoff rules](ccf-common/references/handoff-modes.md).
 
@@ -469,9 +506,11 @@ Chinese output uses explicit UTF-8 I/O with optional BOM support on input. Shell
 
 ## Latest updates
 
-Current version: **0.13.0**. Detailed usage lives with each capability above; dated changes are kept in the [changelog](CHANGELOG.md#v0130).
+**January 1, 2027 · v0.27.0** · [Full changelog](CHANGELOG.md#v0270) · [Install the Codex plugin](docs/getting-started/CODEX.md)
 
-- **2026-12-13, main branch:** Plan [experiment artifacts](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) by their actual uses, connect saving with stage closeout, and improve [idea explanations](ccf-idea-optimizer/SKILL.md#output-contract) while preserving mathematical depth and requested formats.
+- **2026-12-31**  [Resume research across models](ccf-pipeline-orchestrator/references/research-learning.md) and [coordinate related results](#give-each-agent-a-complete-question).
+- **2026-12-31**  [Comparison design and compute scheduling](#research-comparisons) now connect to [grouped tables, posters and demo films](#research-media).
+- **2026-12-13** Plan [experiment artifacts](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) by their actual uses, connect saving with stage closeout, and improve [idea explanations](ccf-idea-optimizer/SKILL.md#output-contract) while preserving mathematical depth and requested formats.
 - **2026-11-28:** Six independently synthetic examples with saved specifications; see [data-analysis figures](#data-analysis-figures).
 - **2026-11-27:** Analysis previews refreshed and functional guidance consolidated by topic, with version history kept in [CHANGELOG](CHANGELOG.md#v0130).
 - **2026-11-26:** Shorter shared entrypoints and connected [personal writing exemplars](#make-writing-exemplars-reusable), including scoped cards, metadata queries and explicit project/user defaults.

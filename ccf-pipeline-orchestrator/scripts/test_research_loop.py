@@ -37,7 +37,14 @@ if kind == "timeout":
     time.sleep(20)
 if kind in ("wait", "hold"):
     Path("started.flag").write_text("ready", encoding="utf-8")
-    time.sleep(20 if kind == "hold" else 0.4)
+    if kind == "hold":
+        time.sleep(20)
+    else:
+        deadline = time.monotonic() + 8
+        while not Path("release.flag").exists() and time.monotonic() < deadline:
+            time.sleep(.01)
+        Path("finished.flag").write_text("done", encoding="utf-8")
+        sys.exit(0)
 if kind == "tamper":
     Path("evaluator.py").write_text("# changed evaluator", encoding="utf-8")
 if kind == "mutate":
@@ -271,25 +278,32 @@ class ResearchLoopTests(unittest.TestCase):
         self.assertEqual(len(self.calls()), 2)
         self.assertEqual(LOOP.status(self.workdir)["budget"]["attempts_used"], 2)
 
+    def interrupt_controller(self, work):
+        # Synchronize on the evaluator, not interpreter startup speed. No
+        # inference about worker termination follows from killing its parent.
+        controller = subprocess.Popen([
+            sys.executable, str(SCRIPT), "run", "--workdir", str(work), "--id", "interrupted",
+            "--hypothesis", "An interrupted evaluation"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        deadline = time.monotonic() + 5
+        try:
+            while not (self.project / "started.flag").exists() and time.monotonic() < deadline:
+                time.sleep(0.01)
+            self.assertTrue((self.project / "started.flag").exists())
+            self.assertIsNone(controller.poll())
+        finally:
+            if controller.poll() is None:
+                controller.kill()
+            controller.communicate(timeout=5)
+            (self.project / "release.flag").touch()
+        deadline = time.monotonic() + 5
+        while not (self.project / "finished.flag").exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertTrue((self.project / "finished.flag").exists())
+
     def test_process_interruption_has_explicit_recovery_without_reexecution(self):
-        self.contract["budgets"].update(max_seconds=0.5, timeout_seconds=0.15)
-        self.workdir = self.workdir.parent / "supervision-lost"
-        self.init()
         self.baseline()
         self.edit("wait", 15)
-        controller = subprocess.Popen(
-            [sys.executable, str(SCRIPT), "run", "--workdir", str(self.workdir), "--id", "interrupted", "--hypothesis", "An interrupted evaluation"],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        )
-        self.addCleanup(lambda: controller.kill() if controller.poll() is None else None)
-        deadline = time.monotonic() + 5
-        while not (self.project / "started.flag").exists() and time.monotonic() < deadline:
-            time.sleep(0.01)
-        self.assertTrue((self.project / "started.flag").exists())
-        controller.kill()
-        controller.communicate(timeout=5)
-        # The evaluator exits itself; recovery never assumes parent death killed it.
-        time.sleep(0.6)
+        self.interrupt_controller(self.workdir)
         before = len(self.calls())
         replay = LOOP.run(self.workdir, "interrupted")
         self.assertEqual(replay["attempt"]["status"], "running")
@@ -869,6 +883,282 @@ class ResearchLoopTests(unittest.TestCase):
         self.contract["campaign"] = {"id": "shared-research", "record": record.relative_to(self.project).as_posix()}
         return record
 
+    def test_organizing_decision_is_a_read_only_snapshot(self):
+        self.assertEqual(LOOP.advise(self.workdir)["action"], "measure_baseline")
+        self.baseline()
+        self.edit("normal", 9)
+        LOOP.run(self.workdir, "attempt1", "临近帧", strategy="邻近", profile="agent-A")
+        self.assertEqual(LOOP.advise(self.workdir)["action"], "resolve_pending")
+        LOOP.decide(self.workdir, "attempt1", "discard", "No gain")
+        LOOP.note(self.workdir, "attempt1", "negative_result", "丢失次序", "对齐时间戳",
+                  ["attempts/attempt1/metrics.json"])
+        files = {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()}
+        result = LOOP.advise(self.workdir, profile="agent-A", curve=True)
+        self.assertEqual(result["action"], "propose")
+        self.assertEqual(result["incumbent"]["id"], "baseline")
+        self.assertEqual(result["contrast"]["host_interpretation"]["finding"], "丢失次序")
+        self.assertEqual(result["progress"]["distinct_measured_inputs"], 2)
+        self.assertEqual(result["progress"]["curve"][-1]["retained_metric"], 10)
+        switched = LOOP.advise(self.workdir, profile="agent-B")
+        self.assertEqual(switched["action"], "recheck_fit")
+        for view in (switched, LOOP.advise(self.workdir, fresh=True)):
+            self.assertNotIn("host_interpretation", view["contrast"])
+            self.assertNotIn("strategy", view["contrast"])
+            self.assertEqual(view["contrast"]["metrics"], result["contrast"]["metrics"])
+        self.assertEqual(LOOP.advise(self.workdir, fresh=True)["action"], "reframe")
+        self.assertNotIn("transfer", result)
+        cli = subprocess.run([sys.executable, "-B", str(SCRIPT), "next", "--workdir", str(self.workdir),
+                              "--profile", "agent-A", "--curve"], capture_output=True, check=True, timeout=10)
+        self.assertEqual(json.loads(cli.stdout), result)
+        self.assertEqual(files, {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()})
+
+    def test_different_failures_and_repeats_are_not_stagnation(self):
+        self.baseline()
+        self.edit("crash", 12)
+        LOOP.run(self.workdir, "broken", "Runtime failure", strategy="memory")
+        self.assertEqual(LOOP.advise(self.workdir)["action"], "diagnose")
+        LOOP.replicate(self.workdir, "repeat", "best", "Check measurement noise")
+        for index, label in enumerate(("pose", "memory", "memory")):
+            self.edit("normal", 8 - index)
+            name = f"neg{index}"
+            LOOP.run(self.workdir, name, name, strategy=label, profile="v1")
+            LOOP.decide(self.workdir, name, "discard", "Observed regression")
+            view = LOOP.advise(self.workdir, profile="v1", curve=True)
+            self.assertEqual(view["action"], "reframe" if index == 2 else "propose")
+        progress = view["progress"]
+        self.assertEqual((progress["repeats"], progress["failed_or_unusable_runs"]), (1, 1))
+        self.assertEqual(progress["distinct_measured_inputs"], 4)
+        self.assertEqual([p["attempts"] for p in progress["curve"]], [1, 2, 4, 6])
+        self.assertAlmostEqual(progress["curve"][-1]["charged_seconds"],
+                               LOOP.status(self.workdir)["budget"]["execution_seconds_charged"])
+        self.assertEqual(LOOP.advise(self.workdir, profile="v2")["action"], "recheck_fit")
+        self.edit("normal", 15)
+        LOOP.run(self.workdir, "change", "A different representation", strategy="trajectory", profile="v2")
+        LOOP.decide(self.workdir, "change", "keep", "Clears threshold")
+        progress = LOOP.advise(self.workdir)["progress"]
+        self.assertEqual(progress["first_replacement_at"], 7)
+        self.assertFalse(progress["distinct_discards_since_keep"])
+
+    def test_excluded_observations_and_changed_anchors(self):
+        baseline = self.baseline()
+        self.edit("normal", 8)
+        LOOP.run(self.workdir, "lower", "Noisy condition")
+        LOOP.decide(self.workdir, "lower", "discard", "Lower score")
+        anchor = self.workdir / "basis.txt"
+        anchor.write_text("original", encoding="utf-8")
+        LOOP.note(self.workdir, "lower", "negative_result", "claim", "act", ["basis.txt"])
+        anchor.write_text("correction", encoding="utf-8")
+        view = LOOP.advise(self.workdir)
+        self.assertEqual(view["action"], "diagnose")
+        self.assertNotIn("contrast", view)
+        self.assertEqual(view["progress"]["distinct_measured_inputs"], 1)
+        (self.workdir / baseline["metrics"]).write_text("{}", encoding="utf-8")
+        self.assertEqual(LOOP.advise(self.workdir)["action"], "repair_evidence")
+
+    def test_switching_the_user_goal_cannot_be_inferred_from_an_agent_profile(self):
+        with self.assertRaises(LOOP.LoopError):
+            LOOP.run(self.workdir, "wrong", "No labels on baseline", strategy="old")
+        self.baseline()
+        self.edit("normal", 14)
+        for label in ("", "../x", "new script", "x" * 65, 19):
+            with self.subTest(label=label), self.assertRaises(LOOP.LoopError):
+                LOOP.run(self.workdir, "trial", "proposal", strategy=label)
+        LOOP.run(self.workdir, "trial", "proposal", strategy="alpha", profile="v1")
+        with self.assertRaisesRegex(LOOP.LoopError, "relabel"):
+            LOOP.run(self.workdir, "trial", strategy="beta")
+        self.assertTrue(LOOP.run(self.workdir, "trial")["already_recorded"])
+        result = LOOP.advise(self.workdir, profile="v2")
+        self.assertEqual(result["objective"], self.contract["objective"])
+        self.assertEqual(result["action"], "resolve_pending")
+        matches = LOOP.context(self.workdir, query="alpha")["related_attempts"]
+        self.assertEqual([(a["id"], a["profile"]) for a in matches], [("trial", "v1")])
+        self.assertEqual(len(self.calls()), 2)
+
+    def test_exhausted_shared_budget_overrides_local_availability(self):
+        self.shared(attempts=1, seconds=10)
+        work = self.project / "shared-limit"
+        self.init(work)
+        LOOP.run(work, "base")
+        self.assertIn("shared campaign budget exhausted", LOOP.status(work)["next_action"])
+        self.assertEqual(LOOP.advise(work, fresh=True)["action"], "stop_budget")
+
+    def test_final_advice_is_frozen_and_does_not_disclose_test_outcomes(self):
+        selection, work, _ = self.selection_and_final()
+        self.assertEqual(LOOP.advise(work, compare="route", profile="x")["action"], "evaluate_frozen")
+        LOOP.run(work, "test")
+        view = LOOP.advise(work, compare="route", profile="x", curve=True)
+        self.assertEqual(view["action"], "report_only")
+        for name in ("transfer", "contrast", "progress"):
+            self.assertNotIn(name, view)
+        self.assertNotIn("transfer", LOOP.advise(selection, profile="x"))
+
+    def make_transfer_task(self, number, *, scores=(), profile="agent-A", data=None, name=None, family="search"):
+        self.edit("normal", 10)
+        work = self.project / ("study-" + str(number))
+        split = f"source-{number}.json"
+        (self.project / split).write_text(json.dumps({"offset": number if data is None else data}), encoding="utf-8")
+        (self.project / "read-split.py").write_text(EVALUATOR.replace('Path("data.json")', 'Path(sys.argv[2])'),
+                                                   encoding="utf-8")
+        self.contract.update(
+            data_files=[split], evaluator_files=["read-split.py"],
+            command=[sys.executable, "read-split.py", "{metrics}", split],
+            evaluation={"split_role": "development", "task_set_id": name or f"set-{number}",
+                        "transfer": {"family": family, "strategies": ["match", "order"]}})
+        self.init(work)
+        LOOP.run(work, "basic")
+        for label, score in zip(("match", "order"), scores):
+            self.edit("normal", score)
+            item = LOOP.run(work, label, "Test " + label, profile=profile, strategy=label)["attempt"]
+            LOOP.decide(work, label, "keep" if item["eligible"] else "discard", "Measured comparison")
+        return work
+
+    def test_history_requires_an_independent_proposal_and_comparable_versions(self):
+        record = self.shared(attempts=40, seconds=120)
+        self.make_transfer_task(1, scores=[12, 13])
+        self.make_transfer_task(2, scores=[11, 15])
+        target = self.make_transfer_task(3)
+        before = record.read_bytes()
+        self.assertNotIn("transfer", LOOP.advise(target, profile="agent-A"))
+        self.assertNotIn("transfer", LOOP.advise(target, profile="agent-A", fresh=True))
+        proposal = LOOP.advise(target, profile="agent-A", compare="match")
+        self.assertEqual(proposal["proposal"], "match")
+        self.assertEqual(proposal["transfer"]["preferred"], "order")
+        self.assertEqual(proposal["transfer"]["tasks"], 2)
+        self.assertEqual(LOOP.advise(target, profile="agent-A", compare="novel")["transfer"]["reason"], "new_mechanism")
+        self.assertEqual(LOOP.advise(target, compare="order")["transfer"]["reason"], "unknown_profile")
+        changed = LOOP.advise(target, profile="agent-B", compare="match")["transfer"]
+        self.assertEqual(changed["skipped"]["different_or_unknown_profile"], 2)
+        self.assertIsNone(changed["preferred"])
+        self.assertEqual(before, record.read_bytes())
+        self.edit("normal", 17)
+        LOOP.run(target, "chosen", "Test recent winner", strategy="order", profile="agent-A")
+        LOOP.decide(target, "chosen", "keep", "Measured")
+        advice = LOOP.advise(target, profile="agent-A", compare="match")
+        self.assertEqual(advice["transfer"]["withheld"], "already_measured")
+        self.assertIsNone(advice["transfer"]["preferred"])
+
+    def test_same_or_relabelled_inputs_and_incomplete_slates_do_not_multiply_votes(self):
+        self.shared(attempts=40, seconds=120)
+        self.make_transfer_task(1, scores=[13, 11])
+        self.make_transfer_task(2, scores=[13, 11], data=1)
+        self.make_transfer_task(3, scores=[12])
+        self.make_transfer_task(4, scores=[13, 11], data=5)
+        target = self.make_transfer_task(5)
+        report = LOOP.advise(target, profile="agent-A", compare="match")["transfer"]
+        self.assertEqual(report["tasks"], 1)
+        self.assertIsNone(report["preferred"])
+        self.assertEqual(report["skipped"]["incomplete_or_repeated"], 1)
+
+    def test_changed_evidence_or_changed_protocol_cannot_steer_a_new_task(self):
+        self.shared(attempts=40, seconds=120)
+        first = self.make_transfer_task(1, scores=[13, 11])
+        self.make_transfer_task(2, scores=[13, 11])
+        self.make_transfer_task(3, scores=[13, 11])
+        target = self.make_transfer_task(4)
+        (first / "attempts/order/metrics.json").write_text("{}", encoding="utf-8")
+        report = LOOP.advise(target, profile="agent-A", compare="order")["transfer"]
+        self.assertIsNone(report["preferred"])
+        self.assertEqual(report["withheld"], "source_needs_review")
+        self.contract["metric"]["min_delta"] = 1
+        other = self.make_transfer_task(5)
+        report = LOOP.advise(other, profile="agent-A", compare="order")["transfer"]
+        self.assertEqual(report["skipped"]["protocol_changed"], 4)
+        self.assertEqual(report["tasks"], 0)
+
+    def test_explicit_prior_campaign_does_not_cross_project_or_spend_its_allowance(self):
+        self.shared(attempts=40, seconds=120)
+        self.make_transfer_task(1, scores=[13, 11])
+        self.make_transfer_task(2, scores=[13, 11])
+        previous = self.contract["campaign"]["record"]
+        record = self.project / "new-budget.json"
+        LOOP.CAMPAIGN.initialize(record, self.project, "new", 10, 100)
+        self.contract["campaign"] = {"id": "new", "record": "new-budget.json"}
+        target = self.make_transfer_task(3)
+        before = record.read_bytes()
+        self.assertIsNone(LOOP.advise(target, profile="agent-A", compare="order")["transfer"]["preferred"])
+        report = LOOP.advise(target, profile="agent-A", compare="order", history=[previous, previous])["transfer"]
+        self.assertEqual(report["preferred"], "match")
+        self.assertEqual(report["tasks"], 2)
+        self.assertEqual(before, record.read_bytes())
+        with self.assertRaises(LOOP.LoopError):
+            LOOP.advise(target, profile="agent-A", compare="order", history=["../record.json"])
+        with self.assertRaises(LOOP.LoopError):
+            LOOP.advise(target, history=[previous])
+
+    def test_selection_reuse_retires_a_development_vote(self):
+        self.shared(attempts=30, seconds=70)
+        self.make_transfer_task(1, scores=[13, 11])
+        self.make_transfer_task(2, scores=[13, 11])
+        self.contract["evaluation"] = {"split_role": "selection", "task_set_id": "validation"}
+        self.init(self.project / "validation")
+        current = self.make_transfer_task(3)
+        report = LOOP.advise(current, profile="agent-A", compare="order")["transfer"]
+        self.assertEqual(report["tasks"], 1)
+        self.assertIsNone(report["preferred"])
+
+    def test_selection_overlap_also_protects_the_current_task(self):
+        record = self.shared(attempts=30, seconds=70)
+        self.make_transfer_task(1, scores=[13, 11])
+        self.make_transfer_task(2, scores=[13, 11])
+        target = self.make_transfer_task(3)
+        self.contract["data_files"].append("source-2.json")
+        self.contract["evaluation"] = {"split_role": "selection", "task_set_id": "validation"}
+        self.init(self.project / "validation")
+        def reason():
+            return LOOP.advise(target, profile="agent-A", compare="order")["transfer"]["reason"]
+        self.assertEqual(reason(), "protected_target")
+        stored = json.loads(record.read_bytes())
+        stored["task_sets"]["validation"]["file_hashes"][0] = "0" * 64
+        record.write_text(json.dumps(stored), encoding="utf-8")
+        self.assertEqual(reason(), "inconsistent_split_record")
+        del stored["task_sets"]["validation"]["file_hashes"]
+        record.write_text(json.dumps(stored), encoding="utf-8")
+        self.assertEqual(reason(), "unknown_split_overlap")
+
+    def test_split_slots_are_significant_for_protocol_matching(self):
+        self.shared(attempts=30, seconds=70)
+        self.make_transfer_task(1)
+        target = self.make_transfer_task(2)
+        self.contract["data_files"].append("source-1.json")
+        self.contract["command"].append("source-1.json")
+        state = LOOP._load(target)
+        original = LOOP._protocol(state, self.contract)
+        self.contract["command"][-2:] = list(reversed(self.contract["command"][-2:]))
+        self.assertNotEqual(original, LOOP._protocol(state, self.contract))
+
+    def test_a_new_finding_is_progress_even_when_no_score_increases(self):
+        self.baseline()
+        for index in range(2):
+            self.edit("normal", 8 - index)
+            name = f"test{index}"
+            LOOP.run(self.workdir, name, "Check temporal relation", profile="agent-A", strategy="order")
+            LOOP.decide(self.workdir, name, "discard", "Lower score")
+        self.assertEqual(LOOP.advise(self.workdir, profile="agent-A")["action"], "reframe")
+        evidence = LOOP._load(self.workdir)["attempts"][name]["metrics"]
+        LOOP.note(self.workdir, name, "negative_result", "Prediction contradicted", "Test alternate", [evidence])
+        self.assertEqual(LOOP.advise(self.workdir, profile="agent-A")["action"], "propose")
+
+    def test_declared_strategies_are_never_a_gate_on_new_ideas(self):
+        self.shared(attempts=20, seconds=60)
+        work = self.make_transfer_task(7)
+        self.edit("normal", 25)
+        LOOP.run(work, "new", "Third explanation", strategy="fresh", profile="agent-A")
+        self.assertEqual(LOOP.decide(work, "new", "keep", "Prediction satisfied")["attempt"]["status"], "kept")
+        for roles in ({"split_role": "final"}, {"split_role": "selection"},
+                      {"transfer": {"family": "x", "strategies": ["a", "a"]}},
+                      {"transfer": {"family": "x", "strategies": []}},
+                      {"task_files": ["read-split.py"]}):
+            with self.subTest(roles=roles), self.assertRaises(LOOP.LoopError):
+                LOOP._contract(dict(self.contract, evaluation=dict(self.contract["evaluation"], **roles)))
+
+    def test_weak_or_conflicting_evidence_never_elects_a_winner(self):
+        advisor = LOOP._helper("research_advisor")
+        for votes in ([], ["a"], ["a", "b"], ["a", "a", None, None], ["b", "b", "a", "a", None]):
+            with self.subTest(votes=votes):
+                self.assertIsNone(advisor.recent_winner(votes)["preferred"])
+        self.assertEqual(advisor.recent_winner(["a"] * 20 + ["b"] * 3)["preferred"], "b")
+        self.assertEqual(advisor.recent_winner(["a"] * 20)["tasks"], advisor.WINDOW)
+
     def test_nonempty_init_does_not_register_a_shared_task_set(self):
         record = self.shared()
         self.contract["evaluation"] = {"split_role": "selection", "task_set_id": "unused-selection"}
@@ -970,14 +1260,7 @@ class ResearchLoopTests(unittest.TestCase):
         self.init(work)
         LOOP.run(work, "baseline")
         self.edit("wait", 20)
-        controller = subprocess.Popen([sys.executable, str(SCRIPT), "run", "--workdir", str(work), "--id", "interrupted", "--hypothesis", "Interrupted shared run"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        self.addCleanup(lambda: controller.kill() if controller.poll() is None else None)
-        deadline = time.monotonic() + 5
-        while not (self.project / "started.flag").exists() and time.monotonic() < deadline:
-            time.sleep(0.01)
-        self.assertTrue((self.project / "started.flag").exists())
-        controller.kill(); controller.communicate(timeout=5)
-        time.sleep(0.6)
+        self.interrupt_controller(work)
         before = len(self.calls())
         LOOP.recover(work, "interrupted", "Confirmed foreground process and workers exited", True)
         result = LOOP.status(work)["campaign_budget"]

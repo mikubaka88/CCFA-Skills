@@ -18,7 +18,9 @@ First apply [ccf-humanization](../ccf-humanization/SKILL.md), then this entry, b
 
 Resolve the requested result, scope/permissions, integrating owner, and reusable or missing prerequisites. Current user instructions override defaults. Preserve plan-only, review-only, supplied-evidence-only, no-browsing, no-new-files, exact-output, and session-denylist constraints. Necessary local steps and specialist contributions remain authorized within the requested deliverable; do not re-ask solely because ownership changes.
 
-Use one integrating owner and only the contributions needed to resolve material gaps. Preserve required outcomes and prerequisites while leaving implementation choices flexible unless the user, correctness or an existing source fixes them. Reuse valid evidence and compact context rather than repeating intake, full reports, skill text or model calls. Do not skip groundwork to save tokens. Verify affected results; specialists retain their deliverables.
+Keep the whole scientific argument with the owner who will deliver it. Start with the decision or artifact the user needs and the fact or unresolved question most likely to change it. Let the model choose its reasoning and tools. Skill names describe expertise, not a sequence of jobs. Use every required prerequisite, reuse verified inputs, and involve specialists for concrete gaps. A clear task can proceed directly.
+
+For coupled work, keep the question, mechanism and interpretation together. Split off only ready, independently useful questions. For discovery, allow an original explanation before revealing a previous favorite. Integrate competing findings by checking where their predictions diverge. When inputs change, revisit the affected conclusions and continue independent work. See [organization and handoffs](references/handoff-modes.md#organize-around-the-decision) for complex cases. No new form, report or agent call is required.
 
 ## Preferences And Continuity
 
@@ -26,7 +28,7 @@ Resolve optional preferences once with `python <ccf-common>/scripts/preferences.
 
 Keep the user's goal, justified route, and next action distinct. Discovery can change mechanisms; execution preserves the selected route unless a material reason reopens it. Distinguish proposed, executed, and verified work. A repeated action needs a new observation, changed hypothesis, or concrete repair. For long tasks, stalled progress, or lost/conflicting context, apply [continuity.md](references/continuity.md) and reconcile actual artifacts before one bounded next action. Short tasks need no continuity record.
 
-Explicit autonomous research or repeated experiments route to the orchestrator's [research loop](../ccf-pipeline-orchestrator/references/autonomous-research.md), using its authorized scope and budget. Ordinary writing, concept review, and planning do not start experiments.
+Explicit autonomous research or a request to adapt hypotheses and experiments from feedback routes to the orchestrator's [research loop](../ccf-pipeline-orchestrator/references/autonomous-research.md), using its authorized scope and budget. Fixed-protocol repetitions stay with the designer and engineer. Ordinary writing, concept review and planning do not start experiments.
 
 ## Select Shared Rules By Need
 

@@ -12,11 +12,20 @@ Respect explicit limits such as plan-only, review-only, supplied-evidence-only, 
 
 Before any necessary question, complete the already authorized work that does not depend on the answer. Ask one focused question about the unresolved decision, not a new intake form. A missing optional preference is not a blocker.
 
-## Integration And Prerequisites
+## Organize Around The Decision
 
-Choose an integrating owner for each requested deliverable and use `routing.md` to identify its prerequisites. Automatically bring in the relevant skill when a missing input, material uncertainty, or required check affects that deliverable. Necessary specialist work does not require a separately requested artifact. Reuse valid completed work; a combined workflow may have several integrating owners. Explicit scope and permissions still apply to every contribution.
+Start from the outcome and the unresolved question most likely to change it. The integrating owner keeps the whole argument, decides how to work and may replace the suggested approach. User constraints, scientific validity, required inputs and authorization still hold. A skill supplies expertise on demand. Use [routing.md](routing.md) to find the needed owner. Correct a misroute directly.
 
-Route a misselected skill directly to the correct owner when the user's intent is clear. Do not stop at a scope note or require an exact `$skill-name` invocation.
+| What is holding up the result? | Useful organization |
+| --- | --- |
+| A single difficult inference | Give one model the complete problem, the hard constraints, the relevant primary material and the anomaly. Let it derive an explanation, look for the strongest alternative, and decide what distinguishes them. Keep new hypotheses apart from observed facts. |
+| Independent unknowns | Resolve questions that can finish on current inputs. Start the dependency that unlocks the most consequential decision while advancing unrelated work. A missing measurement blocks its claim and dependent outputs, not all drafting or implementation. |
+| An idea has stalled | Keep the goal, best working baseline and a discriminating counterexample. Set aside the favored solution and previous rationales for a fresh attempt. Consider an explanation outside the current candidate list. Reconcile it with known findings before committing effort. |
+| Several outputs depend on the same result | Agree once on the comparison, units, definitions and evidence location. Let the appropriate owners work from those inputs. When a fact changes, trace its consumers through to the final artifacts. The optional [dependency check](continuity.md#which-work-can-proceed) handles tangled cases. |
+
+Give each contribution the information needed to change the decision. Include the user's actual question and relevant constraints, the current inputs and their versions, and the unresolved point. For independent discovery, hold back preferred answers and earlier scores until an original account exists. Always include facts that could invalidate the proposed route. For execution or repair, provide the working implementation and exact failure immediately.
+
+When accounts disagree, name the first assumption on which they differ. Check the source, calculation or case that separates them within scope. An order-sensitive model may instead be exploiting time stamps. Compare what each explanation predicts when the time stamps are held fixed. A concept discussion can end with this prediction. Actual tests require an authorized execution task. When neither account fits, synthesize a new explanation. Preserve consequential uncertainty where the evidence cannot decide.
 
 ## Continuity And Return
 
@@ -59,19 +68,12 @@ If the requested result and necessary inputs are already clear, take the next us
 
 ## Actual Multi-Agent Execution
 
-Use this section only when the host exposes real subagents and delegation can improve the requested result or elapsed time. Skills are capabilities, not one-agent-per-skill assignments. Delegate a question whose inputs are ready and whose result can be completed and assessed as a unit. Keep decisions that depend on the same evolving assumptions with one owner. Higher reasoning effort or more available agent slots does not justify finer splitting. Reuse the compact handoff above; do not create a parallel state format or a mandatory coordinator.
+Use only with real host support and permission. A stronger reasoning mode or free agent slots give the owner more options. They never require a larger team. Without delegation, use the same organization in one context.
 
-| Task dependency | Assignment and integration |
-| --- | --- |
-| Independent retrieval or checks | Divide source ranges or concrete questions. Each helper returns findings, relevant conditions, and source/version anchors. Give results only to contributors that need them. |
-| Requested exploration of distinct mechanisms | Give generators the same goal, hard constraints, and relevant evidence. Each develops or assesses a complete mechanism with its assumptions, rationale, and predicted behavior; do not assign problem, insight, and mechanism to separate agents. Withhold other candidates and the owner's preferred answer in the first pass, then compare the results. A targeted repair may receive the existing idea directly. Concept-only assessment keeps its original scope. |
-| A tightly connected argument or shared artifact | Keep one author responsible for the problem, insight, mechanism, and supported conclusions. Helpers can resolve self-contained evidence questions. Delegate independent sections only when their shared claims and interfaces are sufficiently settled; headings, paragraphs, or skill names alone are not delegation boundaries. Reconcile terminology and cross-section claims, and serialize shared-file edits. |
-
-State each helper's concrete question, sufficient inputs, completion condition, write boundary, and the decision or artifact its result will feed. Match the return format to that use so the owner can integrate it without recreating the contribution. Required prerequisites still precede dependent work. Do not assign recursive delegation, full-history copying, repeated debates, or an arbitrary agent count by default. Optional extra candidates and reviews use the existing preferences; explicit requested breadth and necessary checks remain authorized with those extras off.
-
-Keep the integrating owner's global argument, cross-result constraints, and final choices explicit. While helpers work, advance those decisions or other unassigned work where dependencies permit. Verify material evidence and integration boundaries without routinely repeating each delegated task. Return a local defect to the original helper with the specific gap and needed correction when its context remains useful; the owner handles changes to the overall argument.
-
-If helpers repeatedly need one another's unfinished decisions, duplicate assumptions, or return fragments that require rebuilding the argument, regroup the affected work under one owner. Preserve valid evidence and necessary specialist contributions; consolidate ownership rather than dropping prerequisites. Finish by checking the deliverable as a whole, not merely concatenating individually complete results. This does not require a new reviewer agent or another report.
+- Delegate a complete question when independent inputs are ready, the result can change a decision and integration will cost less than the work saved or yield useful independent judgment. Give the outcome, sufficient inputs, write boundary and completion condition. Keep the problem, insight and mechanism together. Avoid recursive splitting, arbitrary headcounts and one agent per skill.
+- For independent discovery, compare complete explanations after each has had space to develop. For evidence checks, partition independent sources or questions. For a shared manuscript, one author owns the throughline and conclusion. Delegate a section only once its interfaces and scientific assumptions are clear. Serialize shared writes.
+- While others work, advance the main decision or an independent task. Share a discovery early if it changes another contributor's inputs, invalidates a premise or removes a blocker. Otherwise send the result once, including its decisive observation, conditions and source. Skip broadcasts of working drafts.
+- If contributors repeatedly wait for each other, duplicate the same reasoning or deliver fragments that require reconstructing the argument, reunite the coupled question under the integrating owner. Reuse valid findings. Send a local defect back with the missing check if that contributor still has useful context. A change to the global explanation belongs to the owner. Finish by reading the integrated result as one argument.
 
 For autonomous experiments, isolate candidate edits and identify the parent candidate and fixed protocol version. Queue dependent runs and shared-resource work within the actual host capacity; one owner integrates results and promotes a candidate. Host-supported cancellation may retire superseded jobs, but preserve completed evidence and do not claim a job was stopped without checking it. Use the research loop's records rather than separate per-agent experiment histories.
 
@@ -99,6 +101,7 @@ When an additional independent review is enabled or requested, give the first re
 | Any CCFA task or contributor | Establish Humanization first, then Common, or reuse their applicable active rules. Detailed prose and experiment modes run only when relevant; non-prose work still receives both preflights. |
 | Warning identifies an unknown result or research decision | Pause the affected claim/change; continue independent work. Known material facts and ordinary accurate edits do not require new approval. |
 | User requests a scientific figure or an output format | Follow the visual composer's current route. New/redrawn conceptual diagrams use GPT Image and PNG; requested PPTX/PDF placement keeps the raster. Maintain an existing source locally or export numerical figures in an explicitly requested format without recreating a new diagram as native/vector objects. |
+| A comparison reaches prose, a table, a chart, a poster or a video | Reuse the same result source, protocol group, unit, precision, attribution and missing-value status. Preserve selected assets and labels. Recheck any derived difference, crop or caption impacted by a revision. A local styling change never launches a study. |
 | Private content would leave the authorized tool/input boundary | Minimize inputs and obtain the missing authorization before that transfer. |
 | Rebuttal or author response | Execute only when requested; an ordinary review does not authorize it. |
 

@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from build_release import build
@@ -153,6 +154,8 @@ class NativeCodexTests(unittest.TestCase):
         visible = json.dumps([request["input"], request.get("tools")], ensure_ascii=False)
         self.assertIn(INSTRUCTIONS, visible)
         self.assertIn("ccf-paper-writer", INSTRUCTIONS)
+        self.assertIn("换模型接续研究", INSTRUCTIONS)
+        self.assertIn("autoresearch", INSTRUCTIONS)
         self.assertIn("ccf-humanization/SKILL.md → ccf-common/SKILL.md → "
                       "ccf-common/references/routing.md → matching specialist SKILL.md", INSTRUCTIONS)
         self.assertTrue((cache / "ccf-common/references/routing.md").is_file())
@@ -187,8 +190,14 @@ class NativeCodexTests(unittest.TestCase):
         self.assertEqual(replies[5]["result"], {})
 
     def test_native_plugin(self):
+        # Export must see the same temporary Git repository as the fixture
+        # commands, even when the caller is building from an alternate index.
+        fixture_env = patch.dict(os.environ, self.options["env"], clear=True)
+        fixture_env.start()
+        self.addCleanup(fixture_env.stop)
+
         def git(*args):
-            subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=test@example.org",
+            subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.org",
                             *args], cwd=self.source, env=self.options["env"], check=True,
                            capture_output=True, timeout=30)
 
@@ -213,7 +222,7 @@ class NativeCodexTests(unittest.TestCase):
             self.assertFalse((cache / path).exists(), path)
         # A new commit can keep the plugin version. Reinstall must refresh the cache.
         marker = Path("ccf-common/SKILL.md")
-        with (self.source / marker).open("a", encoding="utf-8") as stream:
+        with (self.source / marker).open("a", encoding="utf-8", newline="\n") as stream:
             stream.write("\nLocal update marker\n")
         git("commit", "-am", "Refresh skills")
         self.assertEqual(export(self.source), market)
@@ -244,11 +253,21 @@ class NativeCodexTests(unittest.TestCase):
 
     def test_skills_cli(self):
         # Use the preinstalled npm binary with a local source, no registry or Git checkout.
-        result = subprocess.run(["skills", "add", str(self.source), "--global", "--agent", "codex",
+        # Windows npm creates skills.cmd. CreateProcess does not expand PATHEXT for bare names.
+        cli = shutil.which("skills", path=self.options["env"]["PATH"])
+        self.assertIsNotNone(cli, "install the skills CLI in the test environment")
+        result = subprocess.run([cli, "add", str(self.source), "--global", "--agent", "codex",
                                  "--skill", "*", "--yes", "--copy"],
                                 capture_output=True, timeout=60, **self.options)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.check_prompts("")
+        if os.name == "nt":
+            # A simulated USERPROFILE does not change the Win32 account profile.
+            # Exercise discovery from the isolated installation's own workspace,
+            # and verify the exact path to rule out a personal installation.
+            self.options["cwd"] = self.home
+            self.check_prompts("", self.home / ".agents/skills")
+        else:
+            self.check_prompts("")
 
 
 if __name__ == "__main__":

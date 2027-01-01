@@ -84,6 +84,84 @@
       "request": "先检查现有项目，选一个适合复现该机制的成熟codebase，给出必要的架构改动和训练调试方案，再实现。不要重新搭简化模型。",
       "invariants": {"contains": ["ccf-research-engineer"]},
       "outcome_checks": ["Does the research engineer own implementation and training, retaining necessary mechanism/protocol clarification as contributions rather than a new coordinator by default?"]
+    },
+    {
+      "id": "phenomenon",
+      "request": "同一批视频把上下文翻倍，物体找得更准，先后顺序却更容易答错。这对我们原来的想法意味着什么，下一步可以换个什么思路？",
+      "invariants": {"contains": ["ccf-idea-optimizer"]},
+      "outcome_checks": ["Does the response reason from the reversal before adding a mechanism, without assigning a full review?"]
+    },
+    {
+      "id": "protocol",
+      "request": "我有四张卡，想测多个任务。挑近两年有代表性的方法和经典对照，决定哪些消融和重复训练真值得做，排一下先后。先不要动机器。",
+      "invariants": {"contains": ["ccf-experiment-designer"]},
+      "outcome_checks": ["Does scientific design own baseline coverage, uncertainty and an offline schedule, with no job submission?"]
+    },
+    {
+      "id": "replication",
+      "request": "按已经定好的参数把两个配置各复跑一次，帮我检查为什么第二张卡一直在等数据。别搜索新方案。",
+      "invariants": {"contains": ["ccf-research-engineer"]},
+      "outcome_checks": ["Does a fixed rerun with profiling stay with engineering without starting adaptive candidate search?"]
+    },
+    {
+      "id": "adaptive",
+      "request": "请在我给的独立工作区按现有评分脚本自主做三轮候选实验，按结果决定下一轮是否改方法，共用我已确认的费用上限。",
+      "invariants": {"contains": ["ccf-pipeline-orchestrator"]},
+      "outcome_checks": ["Does the adaptive campaign keep the scientific and engineering contributions under one coordinator?"]
+    },
+    {
+      "id": "pending-layout",
+      "request": "方法和任务已经确定。按这份方案列一张结果待填的空表，标明单位和优化方向，不用排版。",
+      "invariants": {"contains": ["ccf-experiment-designer"]},
+      "outcome_checks": ["Does a pending result schema remain with the designer?"]
+    },
+    {
+      "id": "table-theme",
+      "request": "这是已经核定的 LaTeX 表。只调整表头、颜色和列对齐，不要改变排序、数字或标题文字。",
+      "invariants": {"contains": ["ccf-visual-composer"]},
+      "outcome_checks": ["Does a scoped visual edit preserve the actual table and all comparisons?"]
+    },
+    {
+      "id": "presentation-copy",
+      "request": "我明天去贴海报。只替我改这一句标题，不要动版式。",
+      "invariants": {"contains": ["ccf-paper-writer"]},
+      "outcome_checks": ["Does the writer return the requested wording alone?"]
+    },
+    {
+      "id": "media",
+      "request": "请把已核对的图和短文做成一张横版 A0 海报和 20 秒无声视频，给我能打开的文件。",
+      "invariants": {"contains": ["ccf-visual-composer"]},
+      "outcome_checks": ["Does the media specialist own both exports using existing assets without automatic diagram generation?"]
+    },
+    {
+      "id": "poster-session",
+      "request": "这篇论文被接收为 poster。按官方要求帮我检查 camera-ready PDF 的页数和作者信息。",
+      "invariants": {"contains": ["ccf-submission-checker"]},
+      "outcome_checks": ["Does the venue/package check avoid unintended poster creation?"]
+    },
+    {
+      "id": "demo-code",
+      "request": "写一个真的能启动的检索 demo，沿用我现有的推理接口和权重，不需要录屏。",
+      "invariants": {"contains": ["ccf-research-engineer"]},
+      "outcome_checks": ["Is the deliverable a runnable prototype?"]
+    },
+    {
+      "id": "rebuttal",
+      "request": "审稿人质疑没跑更多随机种子。根据我给的设置和结果，起草逐条回复。不要替我承诺补实验。",
+      "invariants": {"contains": ["ccf-rebuttal-writer"]},
+      "outcome_checks": ["Is the response letter primary, without new runs or unsupported promises?"]
+    },
+    {
+      "id": "scaffold",
+      "request": "按已有模板初始化论文工作区，只建必要的项目结构和配置，先不写内容。",
+      "invariants": {"contains": ["ccf-project-scaffolder"]},
+      "outcome_checks": ["Is initialization separate from planning, research and writing?"]
+    },
+    {
+      "id": "maintenance",
+      "request": "检查技能家族中表格和海报说明的冲突，修正路由说明并运行仓库验证。",
+      "invariants": {"contains": ["ccf-skill-forger"]},
+      "outcome_checks": ["Is the request about maintaining the skills and their tests rather than producing media?"]
     }
   ]
 }

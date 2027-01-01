@@ -76,7 +76,7 @@ NAACL uses the same three-mode system as ACL:
 - NAACL emphasizes **reproducibility**:
   - Hyperparameters and training details in appendices
   - Links to code repositories (anonymized if submitted)
-  - Results averaged over multiple random seeds
+  - State what varied across measurements and how scores were aggregated, if applicable
 
 ---
 
@@ -129,5 +129,5 @@ NAACL papers typically follow this structure:
 - [ ] ACL Anthology bibliography included
 - [ ] Dataset descriptions complete
 - [ ] Baseline methods properly cited
-- [ ] Statistical significance tested
+- [ ] Reported uncertainty and any significance marks match the actual comparisons and independent units
 - [ ] Camera-ready: switch to `\usepackage{acl}`

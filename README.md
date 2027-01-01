@@ -4,23 +4,28 @@
 
 <div align="center">
 
-<h1>CCFA-Skills</h1>
+<h1><img src="assets/ccfa-new-year-2027.jpg" width="100%" alt="CCFA-Skills · 2027 · 让复杂的研究变简单"></h1>
 
-**A skill family for shaping the research storyline of CCF-A papers.**
+**新年快乐！** 愿你写出一直想读的那篇论文。
+
+18 项开源科研技能，从第一个想法到论文投稿。
+
+**[快速开始](#快速开始)** · **[最新更新](#latest-updates)** · **[看示例](#research-media)** · **[下载 v0.27.0](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0)**
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-**[最新更新 · v0.13.0](#latest-updates)**
-
-<img src="assets/ccfaskills.png" alt="CCFA-Skills logo" width="560">
-
----
+<details>
+<summary>关于科学与表达的两句话</summary>
 
 *“The structure of the prose becomes the structure of the scientific argument.”*<br>
 George D. Gopen and Judith A. Swan, [*The Science of Scientific Writing*](https://www.cs.tufts.edu/comp/150FP/archive/george-gopen/sci.html)
 
 *“The very process of science is centered around communication.”*<br>
 Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.org/publication/daedalus/learning-abstractions-conversation-yann-lecun)
+
+[项目标志](assets/ccfaskills.png)
+
+</details>
 
 </div>
 
@@ -57,7 +62,7 @@ Yann LeCun and James M. Manyika, [*Learning Abstractions*](https://www.amacad.or
 
 [Codex 安装](docs/getting-started/CODEX.md) · [Claude Code 安装](docs/getting-started/CLAUDE_CODE.md) · [Cursor 安装](docs/getting-started/CURSOR.md) · [Gemini CLI 安装](docs/getting-started/GEMINI_CLI.md) · [其他 Agent](docs/getting-started/OTHER_AGENTS.md) · [自动更新](docs/getting-started/AUTO_UPDATE.md)
 
-推荐从 [0.13.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.13.0) 下载轻量安装包并解压。它包含技能、原文文本、绘图库与相邻模板，完整论文 PDF 作为可选离线包单独提供。进入解压目录后，按[安装矩阵](docs/INSTALLATION_MATRIX.zh-CN.md)用本地安装器预览并安装；个人偏好保留，已有个人修改会先被识别；更新同时清理所选范围内未改动的受管退役文件。
+推荐从 [0.27.0 Release](https://github.com/mikubaka88/CCFA-Skills/releases/tag/v0.27.0) 下载轻量安装包并解压。它包含技能、原文文本、绘图库与相邻模板，完整论文 PDF 作为可选离线包单独提供。进入解压目录后，按[安装矩阵](docs/INSTALLATION_MATRIX.zh-CN.md)用本地安装器预览并安装；个人偏好保留，已有个人修改会先被识别；更新同时清理所选范围内未改动的受管退役文件。
 
 也可以从完整 GitHub 仓库一行安装；这条路径仍会获取仓库中的完整论文资源：
 
@@ -116,14 +121,14 @@ npx skills add mikubaka88/CCFA-Skills --global --agent codex --skill '*' --yes -
 | 选题发展 | `ccf-idea-optimizer` | 把模糊方向发展成问题、洞察、方法与证据路径 |
 | 文献检索 | `ccf-literature-searcher` | 寻找相关工作、数据集、benchmark 与公开 baseline |
 | 前沿追踪 | `ccf-literature-monitor` | 关注新论文、相近工作与研究方向的最新变化 |
-| 实验设计 | `ccf-experiment-designer` | 设计主实验、消融、鲁棒性分析与结果表结构 |
+| 实验设计 | `ccf-experiment-designer` | 选择近期与经典对照，设计任务和消融，规划算力 |
 | 科研工程 | `ccf-research-engineer` | 选择代码库、实现机制、复现结果并诊断训练 |
 | 完整性核验 | `ccf-integrity-auditor` | 核对 claim、数值、术语、图表和引用 |
 | 论文评审 | `ccf-paper-reviewer` | 给出独立科学评审、版本比较与录用准备度判断 |
 | 论文写作 | `ccf-paper-writer` | 起草、改写、润色与压缩论文内容 |
 | 学术表达 | `ccf-humanization` | 去除防御性和机械感，保留自然严谨的学术表达 |
 | 审稿回复 | `ccf-rebuttal-writer` | 组织 rebuttal、response letter 与修订记录 |
-| 科研绘图 | `ccf-visual-composer` | 复用数值图模板、三阶段生成方法图、修改已有图 |
+| 科研绘图 | `ccf-visual-composer` | 制作数据图、表格、方法图、学术海报和演示视频 |
 | 投稿检查 | `ccf-submission-checker` | 检查模板、页数、匿名、PDF 与补充材料 |
 | 范文学习 | `ccf-paper-to-exemplar` | 从用户提供的论文中提炼可复用的写作方法 |
 | 家族维护 | `ccf-skill-forger` | 改进 skills，消除冲突，完成发布前检查 |
@@ -169,7 +174,7 @@ python ccf-common/scripts/preferences.py serve
 
 选择模式会替换十一项设置的草稿，保留语言与主题；点击**保存偏好**后才生效。选择“继承”会移除这一项的覆盖：项目设置跟随个人偏好，个人设置跟随内置默认值。“深入”保留原有的维护规则按需迭代；八种模式都将科研策略迭代保持关闭，需要时再单独开启。模式不替你授权训练、预算或材料上传，实际投入取决于任务、材料和工具。
 
-其中三项让投入更有针对性：**优质写作原文检索**默认开启，实质起草或表达重写时复用匹配原文，同时寻找其他写得好的文章。按实际段落质量选用，不为多篇而凑数；同一写作问题已有适用的检索结果就复用，小改不重搜。也可切到“按需”，只在范例不足时搜索；**完整研究分支协作**默认关闭，适合比较不同机制；**科研策略迭代**默认关闭，比较搜索和上下文策略时再单独开启并安排预算。旧配置无需重建，未设置的新项自动继承默认值。
+其中三项让投入更有针对性：**优质写作原文检索**默认开启，实质起草或表达重写时复用匹配原文，同时寻找其他写得好的文章。按实际段落质量选用，不为多篇而凑数；同一写作问题已有适用的检索结果就复用，小改不重搜。也可切到“按需”，只在范例不足时搜索；**完整研究分支协作**默认关闭，适合比较不同机制；**科研策略迭代**默认关闭，比较分工、检索或上下文策略时再单独开启并安排预算。旧配置无需重建，未设置的新项自动继承默认值。
 
 **谨慎开启：结果待填成稿。** 红色选项提供「继承／关闭／开启」，八种预设均关闭它。开启后允许标记清楚的条件式分析和待填结果，可能出现些许幻觉；成稿后的全文一致性检查会增加阅读和修订时间。具体写法见[结果待填的初稿](#结果待填的初稿)。
 
@@ -208,13 +213,27 @@ python ccf-common/scripts/preferences.py serve --project "path/to/paper"
 
 > 在现有项目中实现这个机制，保留训练与评估接口。先检查可复用代码和基线，再定位需要修改的模块；不要用简化模型代替目标方法。训练慢时先测瓶颈。
 
+<a id="research-comparisons"></a>
+
+### 把算力用在能区分两种解释的实验上
+
+长视频放得更多，模型找人物更准，却更容易把先后顺序答反。是关键帧没找全，还是读到了两帧却丢了顺序？先查已有检索记录。若两帧都在，就让保留顺序和忽略顺序的两种方法读取相同的帧，再比较它们对时序问题和普通识别问题的影响。这次消融的结果会决定下一步该改检索器，还是改读帧的方法。
+
+[设计实验](ccf-experiment-designer/references/evidence-design.md#comparisons-that-can-change-the-answer)时，先核对过去 24 个月的代表性模型、经典参照和同等预算下的强对手，再把想证明的能力逐项落到任务、独立数据来源和评测指标上。同一批样本换三个指标仍然只覆盖一批样本。固定权重下的预测能回答问题，就复用它们。要判断训练是否稳定，或随机性足以左右结论时，再为关键对比安排独立重复。
+
+> 我有 4 张 24 GB 显卡，今晚能用 8 小时。帮我选对照和任务，说明哪组实验可以共用特征，哪些必须独立训练，排一份时间表。只做计划。
+
+[离线排程示例](ccf-experiment-designer/references/compute-planning.md)中，六项工作的预计用时相加是 700 分钟。把互不依赖的训练和评测并行安排，最后给联合测试留出三张卡，计划在第 280 分钟完成，合计 870 GPU 分钟。数字来自示例输入。实际执行时还要看数据读取、显存和吞吐，排程脚本本身不提交作业。
+
 ### 自主科研与实验反馈
 
 一次实验失败后，下一步可能是修代码、调整比较条件，也可能是放弃假设。科研循环先核对基线，围绕具体假设修改候选，再读取真实结果，决定保留、放弃、修复或探索另一种机制。研究目标与比较条件保持清楚，路线随发现调整；实现故障与有效负结果分别记录，当前最佳方案与值得继续探索的方向分别保留。
 
 轻量运行脚本管理实验次数、执行时长、原始日志、受保护文件和受控回退，宿主 agent 负责提出假设、修改候选及调用实际训练命令。恢复时先检查已有记录，同一实验 ID 不会被悄悄重跑。相同候选可以明确复测，多分支共用任务预算，最终确认结果单独记录；未确认实验停止前保留现场，避免进程仍在写入时回滚。
 
-启用科研策略迭代后，可在任务目录中比较检索、上下文和工具调度策略，通过开发、选择与保留测试决定是否继续使用。比较前约定质量下限，质量相当时优先选择成本更低的方案；一项任务中的经验需要经过其他任务检验，才适合成为通用规则。它与只负责技能维护的“维护期规则迭代”分别控制，相关额外投入由[日月配置台](#日月配置台)选择。
+**换了更强的模型，过去的工作还算数吗？** 交给它原问题、限制、实测结果和最难解释的反例。让它先想一遍，再看上次为什么这样做。遇到同类问题，过去的结果可以提示哪一步值得先试。换了模型，旧偏好就留在旧记录里，已经核对过的结果仍能接着用。[查看接续研究的例子](ccf-pipeline-orchestrator/references/research-learning.md)
+
+日常协作和接续研究默认可用。想知道“两个人各想一条路，还是一个人把问题想透”更适合自己的项目，可以在[日月配置台](#日月配置台)开启科研策略迭代，在同一预算下比较。用一批任务选方案，另一批独立任务只做最后检验。额外实验需要授权和预算，维护技能的开关单独控制。
 
 > 请围绕检索停止条件自主迭代。沿用项目的评价脚本和数据划分，最多运行 6 次（含基线与失败），每次不超过 60 秒，累计实验执行不超过 240 秒。不使用付费服务。先检查已有结果，再选择能区分机制的实验；保留原始记录，最后交付最佳候选和仍未解决的问题。
 
@@ -327,6 +346,20 @@ python ccf-paper-to-exemplar/scripts/personal_library.py set-default --project .
 - 普通英语使用自然大小写；Qwen3-VL、WAFT、SAM3、DTV、DTG、MLLM、3D 与 4D 保持规范缩写。
 
 </details>
+
+<a id="research-media"></a>
+
+### 同一组结果，怎样做成表格、海报和视频
+
+车轮顺时针转过 240°，和逆时针转过 120°，最后停在同一个位置。只看两帧，你会往哪边猜？我们写了一个[小型模拟实验](ccf-visual-composer/resources/presentation/motion_study.py)，让读者在不同媒介里看到同一个问题。
+
+[三种论文表格](assets/visual-showcase/rotation-tables.png)保留了每个速度区间的数字。采样间隔减半和减至四分之一时，平均得分同为 91.7%，慢速段却从 83.3% 降到了 68.7%。海报把曲线和原因放在一起。[24 秒无声视频](assets/visual-showcase/rotation-demo.mp4)让车轮真正转起来，再加一帧，看方向怎么变得容易判断。
+
+![模拟实验的横版海报](assets/visual-showcase/rotation-poster.png)
+
+> 这组结果已经核对。给我一张分组对照表、一份横版 A0 海报和一条无声演示视频。保留并列值，缺测项留空，图里能看出的结论就别再写成长段。
+
+[表格与点图](ccf-visual-composer/references/result-grids.md)共用一份结果。[海报](ccf-visual-composer/references/poster.md)保留可修改的源文件并检查打印后的 PDF。[视频](ccf-visual-composer/references/demo-video.md)可以用录屏、已有片段或随数据变化的画面。只改标题或写讲稿时，直接交付文字。
 
 ### PPT/Poster
 
@@ -463,7 +496,11 @@ Python 数值绘图使用 NumPy 和 Matplotlib；早期 SVG 数值示例作为�
 
 ### 多智能体围绕完整问题分工
 
-探索不同机制、核对引用或检查数值可以独立分工；同一条论证里的问题、洞察和方法由同一位作者贯穿。助手带回具体发现、必要条件和来源位置，主责再核对结果之间的关系。局部缺口交回原助手补齐，已经拆散的工作重新归拢；推理档位高也不需要把任务拆得更碎。
+我们把两帧之间的间隔从 0.5T 缩到 0.25T，判断转向的得分都是 91.67%。如果只交接总分，下一位研究者很可能会得出“间隔无关紧要”的结论。把不同转速的结果放在一起，问题就变了。间隔太短，慢转还没跨出一个刻度。间隔太长，快转又接近半圈，方向很难分辨。
+
+这时，核对采样代码和分组结果可以分头做，解释两个现象的工作要留给同一个人。由这两种误差推得的间隔约为 0.425T，在 12 个角度区间的合成案例中得到 95.05%。它仍然牺牲了部分慢转表现。如果任务最关心慢转，就该重新选。你可以[复跑这个例子](evaluation/behavioral/README.md#research-organization)。
+
+如果后来纠正了数据划分，[按依赖关系检查](ccf-common/references/continuity.md#which-work-can-proceed)就能找出受影响的表格、结论、海报和视频片段。方法图没受影响，可以沿用。遇到反复争论的共同前提，由负责人收回推理，找出能区分两种解释的观察。
 
 外部 skills 可以提供文档、检索、编码或评测工具，工作仍沿用同一个研究目标、文件位置和负责人。共享文件按单一写入者协调，旧版本上的结论先核对再采用。节省 token 优先减少重复检索、报告、询问和无关上下文，同时完成必要前置。详见[协作路由](ccf-common/references/routing.md)、[任务模式](ccf-common/references/task-modes.md)与[交接规则](ccf-common/references/handoff-modes.md)。
 
@@ -495,11 +532,13 @@ CCFA-Skills/
 
 ## 最新更新
 
-当前版本 **0.13.0**。完整用法已并入对应章节，更新历史见 [CHANGELOG](CHANGELOG.md#v0130)。
+**2027 年 1 月 1 日 · v0.27.0**　[完整更新记录](CHANGELOG.md#v0270) · [Codex 插件安装](docs/getting-started/CODEX.md)
 
 | 日期 | 变更摘要 | 使用入口 |
 | --- | --- | --- |
-| 2026-12-13 | 主分支更新：按用途规划实验产物，贯通保存与收尾；idea 表达保留理论深度并减少内部标签 | [实验文件管理](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) · [idea 表达](ccf-idea-optimizer/SKILL.md#output-contract) |
+| 2026-12-31 | 换模型后继续研究，修正数据时找出需要同步更新的图表和结论 | [协作实测](#多智能体围绕完整问题分工) · [继续研究](ccf-pipeline-orchestrator/references/research-learning.md) |
+| 2026-12-31 | 优化对照实验和算力排程，用同一组结果制作分组表格、学术海报和演示视频 | [实验设计](#research-comparisons) · [查看成品](#research-media) |
+| 2026-12-13 | 按用途规划实验文件，保留复现实验所需的记录，用清楚的语言讲解研究思路 | [实验文件管理](ccf-common/references/artifact-contracts.md#experiment-planning-and-run-artifacts) · [idea 表达](ccf-idea-optimizer/SKILL.md#output-contract) |
 | 2026-11-28 | 六类独立合成数据演示，规格与成图同步维护 | [数据分析图](#数据分析图) |
 | 2026-11-27 | 更新数据分析成图，合并重复文档并整理阅读路径 | 本页目录 |
 | 2026-11-26 | 精简技能前置，打通范例提炼、外部个人库与默认选择 | [写作范例](#写作范例怎样真正用起来) |

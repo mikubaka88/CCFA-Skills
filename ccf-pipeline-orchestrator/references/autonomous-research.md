@@ -18,6 +18,8 @@ Within the authorized task, the agent may revise hypotheses, methods, research c
 
 Persistent changes to installed/public skills, global prompts, personal preferences, or cross-project behavior require a separate authorized maintenance task. This workflow does not automatically train or upgrade the foundation model running the agent, or establish recursive capability gains. Training candidate research models is valid when the task explicitly authorizes it and actual commands, data, and resources support it. The `maintenance_evolution` one-extra-candidate limit does not govern a requested research campaign; `alternative_routes=off` does not suppress its authorized exploration. Optional additional whole research branches and task-owned policy comparisons follow research_branching and research_policy_evolution in Common preferences. Ordinary research execution needs neither switch; no switch starts a background task or upgrades the foundation model.
 
+For several ready comparisons, reuse the designer's [compute plan](../../ccf-experiment-designer/references/compute-planning.md). Parallelize only independent jobs with isolated inputs and writers in a compatible host scheduler. Keep one sequential helper workdir and its decisions serialized. Preserve shared budget reservations, acceptance checks and selection boundaries across branches. Replan remaining work from actual completion and observed costs. Idle devices do not justify more seeds or a change to the frozen evaluator.
+
 ## Resolve The Run Contract Once
 
 Reuse the latest user request, existing research plan, project configuration, and verified available resources. Resolve only missing decisions that affect execution; do not ask again at each candidate.
@@ -54,6 +56,8 @@ Stop the campaign when its requested result and applicable checks are complete, 
 
 ## Research Memory And Context
 
+On resumption, stagnation or a model change, [recover the smallest useful view](research-learning.md). Give the model the problem and the relevant facts first. Reconsider earlier choices when the conditions change. The optional read-only view also works with policy trials off.
+
 Reuse the campaign records as working memory: user objective, current working question, best measured candidate, relevant contrary observations, and the next discriminating action. Retrieve older attempts by mechanism or finding when revisiting a route; do not reload every log or create a second narrative ledger. The helper's `context --query` returns compact records and evidence paths. Literal matching is a retrieval aid, not a scientific ranking.
 
 Interpret the actual run before changing the idea. Environment failures call for environment repair; broken implementations do not refute hypotheses; invalid comparisons need corrected protocols. A valid negative result can reject an explanation without rejecting the broader objective. Use `note` for a reusable finding or corrected interpretation not already clear from the decision reason. It adds no model call and preserves raw measurements and earlier interpretations. Host annotations remain judgments, distinct from observed measurements.
@@ -66,7 +70,7 @@ Keep one integrating owner and serialize changes to shared artifacts. Carry the 
 
 ## Optional Research-Policy Evolution
 
-When `research_policy_evolution` is enabled for an authorized campaign, optimize a task-owned search, context-selection, or tool-use policy in an outer loop. Keep its file in the established campaign directory. Ordinary task corrections need no policy trial; installed skills and personal defaults remain under their separate maintenance authorization.
+When `research_policy_evolution` is enabled for an authorized campaign, compare how the project organizes work, selects context, searches or uses tools. For example, compare a single owner and selective help on the same tasks. Keep the underlying model fixed while comparing organizational choices. When the model also changes, rerun the reference under that model within the authorized budget. Keep its file in the established campaign directory. Ordinary task corrections need no policy trial; installed skills and personal defaults remain under their separate maintenance authorization.
 
 1. Identify an observed process failure and a policy change intended to correct it. Freeze editable surfaces, reference policy, task starts, available model/tool settings, evaluation criteria, and total cost allowance.
 2. Separate development, selection, and final held-out tasks. Protect evaluators and final answers from candidate edits. A final test used to select the next policy is no longer held out. Establish the actual trial command with the engineer; absent execution inputs block only the dependent trial.

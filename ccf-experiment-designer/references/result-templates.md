@@ -12,6 +12,8 @@ These are schema examples, not a compulsory experiment package. Include only app
 |  |  |  |  |  |  | — | planned / running / done |
 ```
 
+For a broad comparison, keep an internal row per task, benchmark version and split. Note source overlap, protocol group, applicable competitors, selection versus final role, and missing coverage. Reuse this mapping when building a paper table. Cross-task claims require the relevant rows. A blank cell cannot silently change the denominator.
+
 ## Main Comparison Table
 
 ```md
@@ -25,11 +27,10 @@ These are schema examples, not a compulsory experiment package. Include only app
 ## Ablation Table
 
 ```md
-| Variant | Component changed | Mechanism tested | Metric 1 ↑/↓ | Metric 2 ↑/↓ | Interpretation after user fills result |
+| Variant | Intervention | Rival explanation | Held fixed | Decisive metric | Interpretation after measurement |
 | --- | --- | --- | --- | --- | --- |
-| Full method | none | full mechanism | — | — |  |
-| w/o component A | remove A | necessity of A | — | — |  |
-| generic replacement | replace A | specificity of design | — | — |  |
+| Full method | reference | | | — | |
+| Matched control | | | | — | |
 ```
 
 ## Robustness / Stress Test Table
@@ -51,10 +52,12 @@ These are schema examples, not a compulsory experiment package. Include only app
 ## Execution Priority Table
 
 ```md
-| Priority | Experiment | Claim defended | Cost | Dependency | Appendix/main | Stop condition |
+| Decision | Comparison | Reuse / needs | Devices and memory | Time / device-hours | Ready after | What changes next |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0 |  |  | low/medium/high |  | main |  |
+| | | | | | | |
 ```
+
+Follow [compute planning](compute-planning.md) for a constrained queue. Keep unknown durations separate. An estimated time slot is not a completed run.
 
 ## No-Fabrication Reminder
 

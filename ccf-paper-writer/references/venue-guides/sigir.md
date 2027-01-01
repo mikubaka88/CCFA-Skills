@@ -333,7 +333,8 @@ All hyperparameters were tuned on validation topics not used in
 the main evaluation. The optimal settings are reported in the appendix.
 
 \subsection{Random Seeds}
-All neural models were trained with seeds 0-4 for reproducibility.
+% Identify training randomness separately from variation across held-out topics.
+% Document the actual run settings when reporting model training.
 ```
 
 ## Submission Checklist

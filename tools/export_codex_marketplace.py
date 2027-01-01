@@ -7,13 +7,32 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 
 from release_support import is_paper_pdf, no_links, public_path, read_json
 
 
 RECEIPT = ".ccfa-marketplace-files.json"
+
+
+def local_manifest(data: bytes) -> bytes:
+    """The Windows python3 app alias may not launch an installed interpreter."""
+    if sys.platform != "win32":
+        return data
+    # Use the portable name only when it resolves to the interpreter that ran
+    # this export. Never put an account path or a shell in the generated plugin.
+    command = shutil.which("python.exe")
+    if not command or Path(command).resolve() != Path(sys.executable).resolve():
+        return data
+    manifest = json.loads(data)
+    server = manifest.get("mcpServers", {}).get("ccfa-research", {})
+    if server.get("command") != "python3" or server.get("args") != ["-I", "-B", "-S", "tools/codex_preflight.py"]:
+        return data
+    server["command"] = "python"
+    return (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def write_market(root: Path, stage: Path) -> None:
@@ -39,6 +58,8 @@ def write_market(root: Path, stage: Path) -> None:
             data = git.stdout.read(int(header[2]))
             if git.stdout.read(1) != b"\n":
                 raise ValueError(f"Incomplete Git object for {name}")
+            if name == ".codex-plugin/plugin.json":
+                data = local_manifest(data)
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as stream:

@@ -162,6 +162,13 @@ def check_registry(skill_names: list[str], errors: list[str]) -> None:
     if registered - set(skill_names) or len(registered_order) != len(registered):
         fail(errors, "registry contains unknown or duplicate skills")
     for entry in entries:
+        if entry["name"] in EXPECTED_SKILLS and entry["name"] in skill_names:
+            try:
+                description = frontmatter(ROOT / entry["name"] / "SKILL.md").get("description")
+            except (ValueError, OSError):
+                continue  # check_skills already reports the invalid entry
+            if entry.get("trigger") != description:
+                fail(errors, f"{entry['name']}: synchronize registry trigger with SKILL.md description")
         for key in ("trigger", "exclude", "handoff"):
             if not isinstance(entry.get(key), str) or not entry[key].strip():
                 fail(errors, f"{entry['name']}: missing registry {key}")
@@ -245,6 +252,16 @@ def check_required_files(errors: list[str]) -> None:
         "ccf-common/assets/configurator/app.js",
         "ccf-visual-composer/resources/python/ccfa_plot_recipes.py",
         "ccf-visual-composer/scripts/test_plot_recipes.py",
+        "ccf-experiment-designer/references/compute-planning.md",
+        "ccf-experiment-designer/scripts/plan_compute.py",
+        "ccf-visual-composer/references/result-grids.md",
+        "ccf-visual-composer/references/demo-video.md",
+        "ccf-visual-composer/references/poster.md",
+        "ccf-visual-composer/resources/presentation/poster.html",
+        "ccf-visual-composer/resources/presentation/print_poster.cjs",
+        "ccf-visual-composer/resources/presentation/demo_video.py",
+        "ccf-visual-composer/resources/presentation/motion_study.py",
+        "ccf-visual-composer/resources/python/ccfa_results.py",
         "ccf-visual-composer/references/python-plot-recipes.md",
         "ccf-visual-composer/references/plot-inspiration-map.md",
         "ccf-visual-composer/references/architecture-diagram-generation.md",
@@ -864,6 +881,16 @@ def check_artifact_regressions(errors: list[str]) -> None:
         fail(errors, f"artifact regression failed: {type(exc).__name__}: {exc}")
 
 
+@contextlib.contextmanager
+def temporary_git_fixture(prefix: str):
+    """Keep temporary git init/add calls out of the caller's index and object store."""
+    with patch.dict(os.environ), tempfile.TemporaryDirectory(prefix=prefix) as folder:
+        for key in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+                    "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
+            os.environ.pop(key, None)
+        yield Path(folder)
+
+
 def check_path_privacy_regressions(errors: list[str]) -> None:
     """Scan release candidates, preserving tracked files and Unicode paths."""
     try:
@@ -879,8 +906,7 @@ def check_path_privacy_regressions(errors: list[str]) -> None:
                 if any(pattern.search(privacy["read_text"](path) or "") for _, pattern in patterns)
             }
 
-        with tempfile.TemporaryDirectory(prefix="ccfa-privacy-validation-") as temporary:
-            work = Path(temporary)
+        with temporary_git_fixture("ccfa-privacy-validation-") as work:
             exported = work / "导出目录"
             exported.mkdir()
             (exported / "文档.md").write_text(private_text, encoding="utf-8")
@@ -933,8 +959,7 @@ def check_markdown_link_regressions(errors: list[str]) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
 
-        with tempfile.TemporaryDirectory(prefix="ccfa-links-validation-") as temporary:
-            work = Path(temporary)
+        with temporary_git_fixture("ccfa-links-validation-") as work:
             exported = work / "导出𠮷"
             exported.mkdir()
             put(exported, "文档.md", "[目标](目标.md)\n")

@@ -11,7 +11,7 @@ When evidence is missing or stale, choose the verification needed by the task:
 - Checkpoint evaluation can establish inference/evaluation behavior when training reproduction is not the question.
 - An original training recipe can establish the training baseline; retain preprocessing, initialization, optimizer/schedule, effective batch, steps or data exposure, and checkpoint-selection rule that affect its meaning.
 - A short run or reduced configuration can diagnose execution, learning signals, memory, or a specific controlled hypothesis. Identify the changed scale and what it can establish; do not report its metric as the unexecuted full-method baseline.
-- Full retraining or repeated seeds are needed when the requested claim or unresolved variance depends on them. Reuse valid evidence for a local code repair and avoid imposing this cost automatically.
+- Reuse valid evidence for a local repair. Route decisions about independent training runs to the designer's [repeat criteria](../../ccf-experiment-designer/references/evidence-design.md#when-would-another-seed-help). A repeated command may reuse the same seed, so inspect the actual randomness before counting independent training runs.
 
 For the local sequential helper, `replicate --of <measured-attempt-id|best> --reason <specific-purpose>` can repeat identical baseline/incumbent or earlier candidate bytes under the existing budget. It saves a fresh raw measurement and its source identity, restores the retained incumbent after an older-candidate repeat, and never promotes from a single favorable sample. The protocol still owns seeds, aggregation and interpretation; a frozen multi-seed evaluator is another valid route. Ordinary `run` keeps its unchanged-candidate guard, so do not edit irrelevant bytes just to obtain a repeat.
 
@@ -51,6 +51,8 @@ Measure the bottleneck that matters: step time or examples/tokens per second, da
 Compare the change against the relevant baseline on equivalent inputs and a stated timing scope, then recheck affected loss/gradient/convergence behavior. Effective-batch changes may require retuning learning rate, schedule or regularization and revisiting the comparison budget. A short numerical check can validate a kernel replacement locally; it cannot establish unchanged final convergence when that remains in question. Make quality/cost tradeoffs explicit and return protocol changes to the designer.
 
 ## Execute And Deliver Within The Actual Resources
+
+For parallel or costly workloads use the designer's [compute plan](../../ccf-experiment-designer/references/compute-planning.md) when available. Translate it into the current launcher or scheduler, validate live allocations and update estimates with actual throughput. Keep dependent jobs waiting for a successful, usable input. Never share a mutable worktree, checkpoint destination, campaign lock or write port between concurrent jobs.
 
 Inspect the real command, working directory, environment, data access, output paths and execution allowance before launching. Reuse a supplied budget; when a material allowance or required resource is missing, continue independent code/protocol work and identify that dependency. Do not invent unlimited retries or estimate GPU-hours from wall time without known device allocation. Track measured and estimated consumption separately, including failed runs and required verification.
 

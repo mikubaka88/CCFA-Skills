@@ -100,6 +100,9 @@ def _load(path, campaign_id, project):
                     or not isinstance(item.get("content_hash"), str) or len(item["content_hash"]) != 64
                     or not isinstance(item.get("workdirs"), list) or any(not isinstance(v, str) for v in item["workdirs"])):
                 raise CampaignError("Invalid shared task-set identity")
+            if "file_hashes" in item and (not isinstance(item["file_hashes"], list)
+                    or not item["file_hashes"] or any(not isinstance(v, str) or len(v) != 64 for v in item["file_hashes"])):
+                raise CampaignError("Invalid declared split file identities")
         # Older records did not track whether a final score had already been
         # viewed. Never turn that missing history into a fresh held-out use.
         if "final_uses" not in data:
@@ -213,6 +216,12 @@ def register(path, campaign_id, project, workdir, evaluation=None, validate_only
                 previous = data["task_sets"][identity]
             elif previous.get("content_hash") != content_hash:
                 raise CampaignError("A task_set_id is already bound to different task content")
+            if evaluation.get("task_file_hashes"):
+                previous["file_hashes"] = evaluation["task_file_hashes"]
+            if role == "selection":
+                previous["used_for_selection"] = True
+            if evaluation.get("transfer"):
+                previous["transfer_family"] = evaluation["transfer"]["family"]
             if relative not in previous["workdirs"]:
                 previous["workdirs"].append(relative)
         if not validate_only:

@@ -1,13 +1,39 @@
 # Changelog
 
-## Unreleased
+<a id="v0270"></a>
+
+## v0.27.0 - 2027-01-01
+
+Happy New Year! This release keeps all 18 skills and existing preferences. It brings research handoffs, experiment planning and presentation tools together in one install. The [Codex marketplace guide](docs/getting-started/CODEX.md) covers installation, updates and natural-language routing.
+
+### Installation and documentation
+
+- Install the family from the native Codex marketplace or the lean release package. Both support the same 18 skill entry points. The local preflight provides routing guidance for natural-language requests.
+- Find the quick start, release notes and working examples directly from the New Year home page in Simplified Chinese, Traditional Chinese and English.
+
+### Coordinating research across sessions and models · 2026-12-31
+
+- Give one owner the scientific question. Exchange discoveries that change decisions. Use the optional [dependency check](ccf-common/references/continuity.md#which-work-can-proceed) to identify affected outputs, available work and shared writes after a correction.
+- [Resume a study](ccf-pipeline-orchestrator/references/research-learning.md) from current observations and remaining resources. The read-only `next` view can show progress, hide old recommendations or compare an independent proposal with matched development tasks. A model change preserves measurements and sets aside prior preferences.
+- Use the verified `python` interpreter name in a Windows local marketplace export when available. This keeps the research guide visible when `python3` resolves to a store alias. The remote plugin retains its portable `python3` command.
+- [Replay the synthetic turn experiment and M4 Hourly comparison](evaluation/behavioral/README.md#research-organization). Extra policy experiments remain off by default. No new model service, storage process or mandatory script.
+
+### Experiments, tables and presentations · 2026-12-31
+
+- Check recent and established comparisons, independent benchmarks and transfer tasks. Use competing predictions to choose ablations. Repeat training when the question or protocol needs it. An optional offline scheduler estimates useful parallel work from supplied resource limits.
+- Develop an idea from a surprising result and its alternatives. Lead the results paragraph with the comparison that explains the pattern. Check units, denominators, aggregates and uncertainty across media.
+- Generate grouped, monochrome or in-cell bar LaTeX tables and aligned dot plots from a shared measurement grid. Compare compatible rows and preserve ties, missing entries and precision.
+- Produce editable poster sources with checked PDFs and playable demo videos. The [synthetic study](ccf-visual-composer/resources/presentation/motion_study.py) drives both formats from measured simulated turns.
+- Refresh the ICML 2027 bundle from the [official author kit](https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip) and check the submission and camera-ready PDF sizes separately. Remove four redundant, unreferenced local copies and verify the source inventory.
+- Retain 18 skill entrypoints. Distinguish the output requested in 26 [routing cases](evaluation/behavioral/tasks-routing.json). Source and design notes are in the [registry](ccf-common/references/source-registry.yaml).
+- Return a clear error for oversized local settings uploads on Windows. Keep temporary installation tests isolated from the caller's Git index.
 
 ### Experiment artifacts and idea explanations · 2026-12-13
 
 - Plan experiment outputs by their actual use before launch. Keep proposed comparisons in the current plan, reuse shared inputs, and carry the same artifact references across design, engineering and coordination.
 - Preserve continuation state, selected models, scientific measurements and active readers when managing replaceable products. Account for external checkpoint references, immutable best/last objects, asynchronous/sharded completion, training-end rotation and real restart segments.
 - Explain ideas in connected scientific language while keeping internal status cards out of ordinary responses. Preserve formal derivations, legitimate technical terms and requested formats; do not invent concrete task details to simplify an explanation.
-- Validate existing filesystem and research helpers with isolated regression tests, checkpoint-retention source tests and a small development comparison. These checks do not establish a general quality gain or long-term training-storage saving. Keep version 0.13.0, the 18 public skills, existing settings and runtime APIs.
+- Validate existing filesystem and research helpers with isolated regression tests, checkpoint-retention source tests and a small development comparison. The comparison covers the tested cases. Existing settings and runtime APIs remain compatible.
 
 <a id="v0130"></a>
 

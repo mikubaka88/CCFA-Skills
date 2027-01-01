@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>When the wheel turns backward | Synthetic study</title>
+<style>
+/* Editable A0 example. motion_study.py supplies the two local figures and computed values. */
+:root{--ink:#102d38;--rust:#b73c20;--teal:#00786e;--rule:#88a3a0;--paper:#f8f6ee}
+*{box-sizing:border-box;margin:0}
+body{font-family:Arial,"Liberation Sans",sans-serif;color:var(--ink);background:#eef1ef}
+.poster{container:sheet / size;width:1189mm;height:841mm;background:var(--paper);padding:30mm 42mm 28mm;display:grid;
+ grid-template-rows:auto auto 1fr auto auto;row-gap:16mm;font-size:34pt;line-height:1.26}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:20mm}
+header{border-bottom:1.1mm solid;padding-bottom:7mm;font-size:26pt;letter-spacing:.1em;font-weight:700}
+header span{color:var(--rust)}
+h1,h2,strong{font-family:"Times New Roman","Liberation Serif",serif}
+h1{font-size:190pt;letter-spacing:-.035em;line-height:1.16}
+h1 i{color:var(--rust)}
+.lead{text-wrap:balance;font-size:51pt;margin-top:4mm;max-width:950mm;line-height:1.22}
+section{min-height:0;display:grid;grid-template-columns:1.06fr 1fr;gap:26mm}
+article{min-width:0}
+.figures article{display:grid;grid-template-rows:auto 1fr auto;row-gap:6mm;min-height:0}
+h2{font-size:62pt;line-height:1.08;letter-spacing:-.02em}
+h2 b{color:var(--rust);font:700 27pt Arial,sans-serif;letter-spacing:.02em;vertical-align:middle;margin-right:6mm}
+img{width:100%;height:100%;min-height:0;object-fit:contain}
+.figures img{display:block}
+.figures p{font-size:36pt;max-width:97%}
+.detail{border-top:1mm solid;padding-top:11mm}
+.detail strong{color:var(--teal);font-size:105pt;line-height:1.16;letter-spacing:-.03em;display:block;margin-bottom:5mm}
+table{border-collapse:collapse;width:100%;font-size:34pt;text-align:right;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:bold;font-size:31pt;margin-bottom:3mm}
+th,td{padding:3.4mm 3mm;border-bottom:.45mm solid var(--rule)}
+tr>:first-child{text-align:left}
+tr>:last-child{color:var(--teal);font-weight:700;background:#dfeee7}
+footer{border-top:.6mm solid var(--rule);padding-top:7mm;color:#30515a;font-size:25pt}
+footer b{white-space:nowrap}
+@container sheet (max-aspect-ratio:1/1){
+ h1{font-size:142pt}
+ h2{font-size:48pt}
+ .lead{font-size:45pt}
+ .figures{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14mm}
+ .figures article{grid-template-columns:3.4fr 1.2fr;grid-template-rows:auto auto;align-content:center;column-gap:12mm;align-items:center}
+ .figures img{grid-row:1/3;height:auto;align-self:center}
+ .figures h2{grid-column:2;align-self:end}
+ .figures p{align-self:start;font-size:34pt}
+ .detail{grid-template-columns:1fr 1.3fr;gap:14mm;font-size:32pt}
+ .detail strong{font-size:66pt}
+ table,caption{font-size:25pt}
+ header,footer{font-size:23pt}
+}
+</style>
+<main class="poster">
+<header data-block><span data-required>CCFA-SKILLS &nbsp; / &nbsp; SYNTHETIC STUDY</span><div>MOTION PERCEPTION &nbsp; · &nbsp; SAMPLING</div></header>
+<article data-block>
+ <h1 data-required>When the wheel turns <i>backward</i></h1>
+ <p class="lead">Two frames show where a mark on the rim started and stopped. How often does the shorter arc give the right direction?</p>
+</article>
+<section class="figures">
+ <article data-block>
+  <h2><b>01</b>One endpoint, two directions</h2>
+  <img src="turn.png" alt="A 240 degree clockwise turn ends where a 120 degree counterclockwise turn would end.">
+  <p>The wheel turns 240° clockwise. From just the two frames, a 120° turn the other way looks exactly the same.</p>
+ </article>
+ <article data-block>
+  <h2><b>02</b>Take the next frame sooner</h2>
+  <img src="response.png" alt="Direction score at each of 36 rotation rates with two frame intervals.">
+  <p>At half the interval, the mark travels less than 180° at every speed we tested. Rounding to 30° still causes ties.</p>
+ </article>
+</section>
+<section class="detail">
+ <article data-block>
+  <strong data-required>$full% → $half%</strong>
+  <p>Halving the interval raises the mean score. Halve it again and the mean stays the same. At low speeds, the mark often stays in one sector. At high speeds, the shorter gap helps.</p>
+ </article>
+ <article data-block>
+  <table>
+   <caption>Direction score (%) by rotation per base interval T</caption>
+   <thead><tr><th>Gap</th><th>0–90°</th><th>90–180°</th><th>180–270°</th><th>270–360°</th><th>All</th></tr></thead>
+   <tbody>$rows</tbody>
+  </table>
+ </article>
+</section>
+<footer data-block><div>36 rates from 5° to 355° per T, 360 starting positions and both directions. We divide the wheel into 12 sectors and give half credit when the two positions coincide or lie opposite each other.</div><b data-required>25,920 trials per gap</b></footer>
+</main>
+</html>

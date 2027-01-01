@@ -1,5 +1,5 @@
 schema_version: 4
-generated_at: 2026-11-26
+generated_at: 2026-12-31
 authority: SKILL.md wins if this registry conflicts with a skill body.
 naming_policy: canonical runtime names use ccf-<object>-<role/action>; ccf-common is the governance exception.
 runtime_skill_count: 18
@@ -15,7 +15,7 @@ skills:
     exclude: "Does not plan workflow stages/gates only, coordinate handoffs, or create research content."
     handoff: "ccf-pipeline-orchestrator, ccf-paper-writer, ccf-submission-checker, ccf-research-engineer"
   - name: ccf-pipeline-orchestrator
-    trigger: "Plan or coordinate CCF research stages, goals, gates, artifacts, and ccfa.yaml state. Use for 任务拆解, 流程规划, project status, end-to-end coordination, and explicitly requested autonomous research, autoresearch, or 自主科研迭代. Coordinate hypotheses, engineering, experiments, and feedback within the task budget; research engineer owns code and training."
+    trigger: "Coordinate research stages, gates, artifacts and ccfa.yaml. Use for 任务拆解, 流程规划, project status, end-to-end coordination, autoresearch, 自主科研迭代, 复用实验经验 and 换模型继续研究. Plan or inspect without running experiments unless execution is requested. Research engineer owns implementation and training."
     exclude: "Does not replace specialist scientific ownership, create templates as the main task, or execute experiments for a plan-only request."
     handoff: "All owning workflow skills"
   - name: ccf-idea-optimizer
@@ -35,7 +35,7 @@ skills:
     exclude: "Does not own supplied-result table schemas, experiment evidence structure, full manuscript review, already-cited-only audits, or manuscript writing."
     handoff: "ccf-idea-optimizer, ccf-idea-reviewer, ccf-experiment-designer, ccf-paper-writer, ccf-paper-reviewer, ccf-integrity-auditor"
   - name: ccf-experiment-designer
-    trigger: "Design and interpret CCF experiments: datasets, baselines, metrics, ablations, run requirements, observed feedback, and result-table contents. Use for 设计实验, 消融, benchmark planning, 实验结果分析, and research evidence design. Research engineer owns code implementation, reproduction, and training diagnostics; orchestrator coordinates campaigns."
+    trigger: "Plan and interpret research comparisons, recent and classic baselines, task and benchmark coverage, mechanism ablations, seed decisions, compute schedules and result schemas. Use for 实验设计, 消融, 算力排程, 跨任务对比 and 实验结果分析. Code and profiling belong to ccf-research-engineer, campaign control to the orchestrator."
     exclude: "Does not invent results, draw docs diagrams, search literature as the main deliverable, or improve layout/colors/readability of an already specified table/figure."
     handoff: "ccf-humanization, ccf-literature-searcher, ccf-visual-composer, ccf-paper-writer, ccf-paper-reviewer, ccf-integrity-auditor, ccf-submission-checker, ccf-research-engineer"
   - name: ccf-research-engineer
@@ -43,7 +43,7 @@ skills:
     exclude: "Does not own scientific comparison protocols, ordinary application coding, concept judgment, or campaign budgets. Plan-only work does not start training."
     handoff: "ccf-idea-optimizer, ccf-experiment-designer, ccf-pipeline-orchestrator, ccf-literature-searcher, ccf-project-scaffolder"
   - name: ccf-visual-composer
-    trigger: "Render data analyses with Python and create or redraw scientific method, architecture and flow diagrams through a three-stage GPT Image workflow. Use for 数据分析图, quantitative and ablation plots, 绘图美化, 流程图, 架构图, 重绘, 排版 and existing-figure edits. Preserve selected templates, values and topology. Experiment protocols and manuscript prose have separate owners."
+    trigger: "Render scientific plots in Python, style LaTeX tables, produce academic posters and demo videos, and create or redraw conceptual diagrams in three GPT Image stages. Use for 数据分析图, 消融图, 表格美化, 流程图, 架构图, 重绘, 论文海报, poster PDF, demo 视频 and existing visual edits. Preserve selected templates, data and topology. Text-only work belongs to the writer."
     exclude: "Does not design experiments, invent results/components, write manuscript prose, convert PDFs into writing exemplars, or perform final submission compliance."
     handoff: "ccf-experiment-designer, ccf-idea-optimizer, ccf-paper-writer, ccf-integrity-auditor, ccf-submission-checker"
   - name: ccf-paper-to-exemplar
@@ -51,7 +51,7 @@ skills:
     exclude: "Does not draft manuscripts or create cards for ordinary reading or one-time reference adaptation. Scientific review and visual reconstruction have separate owners."
     handoff: "ccf-paper-writer"
   - name: ccf-paper-writer
-    trigger: "Draft, revise, polish, compress, or presentation-adapt CCF manuscript prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, sections, and slides. Draft content before fitting pages; preserve evidence and format. Assessment without rewriting belongs to ccf-paper-reviewer; rebuttal belongs to ccf-rebuttal-writer."
+    trigger: "Draft, revise, polish, compress or adapt research prose. Use for 写作, 润色论文, research documents to complete papers, 完整初稿, 实验留空, 改写, 压缩论文, abstracts, slides, 海报文案 and demo 脚本. Preserve meaning and format. Visual composer owns poster and film production. Assessment without rewriting belongs to ccf-paper-reviewer, rebuttal to ccf-rebuttal-writer."
     exclude: "Does not perform full review, scientific review, scoring, assessment-only diagnosis, evidence audit, package check, or rebuttal."
     handoff: "ccf-humanization, ccf-literature-monitor, ccf-literature-searcher, ccf-experiment-designer, ccf-visual-composer, ccf-paper-reviewer, ccf-integrity-auditor, ccf-submission-checker, ccf-rebuttal-writer, ccf-paper-to-exemplar"
   - name: ccf-paper-reviewer
@@ -87,5 +87,5 @@ merged_runtime_entries:
   ccf-artifact-packager: ccf-submission-checker
   ccf-venue-format-guide: ccf-submission-checker
   ccf-resubmission-adapter: ccf-rebuttal-writer
-  ccf-paper-presenter: ccf-paper-writer
+  ccf-paper-presenter: ccf-paper-writer + ccf-visual-composer
   ccf-doc-diagram-designer: ccf-skill-forger

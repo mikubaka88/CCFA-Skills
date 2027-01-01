@@ -38,6 +38,7 @@ class VenuePolicy:
     sections_may_follow_references: frozenset[str] = frozenset()
     other_style_pattern: str | None = None
     extra_anonymous_metadata: frozenset[str] = frozenset()
+    pdf_limits_mb: dict[str, int] | None = None
 
 
 def check_source(tex, project, policy, stage, add):
@@ -143,6 +144,16 @@ def check_pdf(pdf, main_pages, limit, policy, stage, add):
     if not pdf.is_file():
         add("pdf", "fail", "PDF not found")
         return
+    size_limit = (policy.pdf_limits_mb or {}).get(stage)
+    if size_limit:
+        size = pdf.stat().st_size
+        # The upload system may count MB in powers of 1000 or 1024.
+        status = "pass" if size <= size_limit * 1_000_000 else (
+            "fail" if size > size_limit * 1_048_576 else "not_verified")
+        detail = f"{stage} PDF is {size:,} bytes. The published limit is {size_limit} MB."
+        if status == "not_verified":
+            detail += " Check the upload service's unit convention near the boundary."
+        add("pdf_size", status, detail)
     pdfinfo = shutil.which("pdfinfo")
     if not pdfinfo:
         add("pdf", "not_verified", "pdfinfo unavailable")

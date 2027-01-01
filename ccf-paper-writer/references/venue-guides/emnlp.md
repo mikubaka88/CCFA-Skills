@@ -118,7 +118,7 @@ In **review mode**, `acl.sty` automatically replaces the author block with "Anon
 - EMNLP increasingly emphasizes **reproducibility**. Include:
   - Hyperparameters and training details in appendices.
   - Links to code repositories (anonymized if submitted as supplementary).
-  - Results averaged over multiple random seeds where applicable.
+  - Describe the unit of variation and aggregation used in the reported results.
 
 ### Conflicts of Interest
 
@@ -254,12 +254,7 @@ All scores are computed using the official evaluation scripts.
 
 #### Statistical Significance
 
-```latex
-\subsection{Statistical Significance}
-We assess statistical significance using paired t-tests
-(5 seeds, $\alpha = 0.05$) following \citet{berg2012empirical}.
-Results marked with $\dagger$ indicate $p < 0.05$ vs. the best baseline.
-```
+When reporting an actual test, state its comparison, independent unit, observed sample count, decision rule and result. Match any significance marker to that test. A venue example supplies no default seed count, test, threshold or outcome. Keep training variability distinct from variation across test examples.
 
 #### Error Analysis
 
@@ -284,7 +279,7 @@ We manually analyze 200 randomly sampled errors.
 
 - **Datasets:** Describe source, size, language, domain, preprocessing, licensing. Include data splits (train/dev/test).
 - **Baselines:** Compare against strong, well-established baselines (not strawmen).
-- **Metrics:** Report standard NLP metrics (accuracy, F1, BLEU, ROUGE-L, BERTScore, etc.). Include confidence intervals or statistical significance tests.
+- **Metrics:** Report standard NLP metrics (accuracy, F1, BLEU, ROUGE-L, BERTScore, etc.). Report uncertainty appropriate to the claim, comparison and evaluation protocol.
 - **Ablation:** Include ablation studies to isolate the effect of each component.
 - **Error Analysis:** Provide qualitative examples of successes and failures. Show representative errors.
 - **Limitations:** Discuss limitations honestly (model assumptions, computational cost, generalizability, bias).
@@ -362,6 +357,6 @@ Our code is available at [anonymous URL].
 - [ ] Limitations section if required
 - [ ] Dataset descriptions complete
 - [ ] Baseline methods properly cited
-- [ ] Statistical significance tested
+- [ ] Reported uncertainty and any significance marks match the actual comparisons and independent units
 - [ ] Error analysis included
 - [ ] Camera-ready: switch to `\usepackage{acl}`, restore authors and self-citations

@@ -128,15 +128,11 @@ For visible overflow or poor spacing, choose an appropriate fix below. Inspect c
 | Zero and small values | Distinguish an exact zero from a rounded value or reporting threshold; use scientific notation when needed |
 | Mixed quantities | Format each quantity according to its units and supported precision; never round the entire table by majority convention |
 
-## Bold Best Results
+## Emphasis Within Comparable Groups
 
-Use `\textbf{}` to highlight the best result in each column:
+Follow any supplied convention. For a new results table, group by protocol first and rank only comparable measured cells of the same metric in the stated direction. Give exact ties the same emphasis. Leave an all-equal column or an isolated value neutral. Do not infer ranks from rounded ties, pending values or overlapping uncertainty alone. Bold can mark numerical leaders and an underline the next distinct value when the legend explains both. These are descriptive ranks. Significance requires a separate test.
 
-```latex
-\textbf{28.4} % best BLEU
-```
-
-Alternatively, underline second-best with `\underline{}`. Do not bold AND underline — pick one convention and apply it consistently.
+Use the visual composer's [table layout](../../ccf-visual-composer/references/figure-table-layout.md#table-composition) for grouped headings, restrained color or a matching data graphic. A color-only edit preserves the table's existing cells and emphasis.
 
 ## Column-Width Awareness
 
@@ -176,7 +172,7 @@ Follow the venue and established user style for caption placement. State the con
 Examples:
 
 - **Weak**: `\caption{Results.}` — says nothing.
-- **Good**: `\caption{Translation quality (BLEU) on WMT2014 English-German newstest2014. The Transformer big model outperforms the previous best single-model result by2.4 BLEU.}`
+- **Good**: `\caption{Translation quality (BLEU) on WMT2014 English-German newstest2014. The Transformer big model outperforms the previous best single-model result by 2.4 BLEU.}`
 - **Concise**: `\caption{Translation quality (BLEU) on WMT2014 English-German.}` — states what and where.
 
 ## Table Notes
